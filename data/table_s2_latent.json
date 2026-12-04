@@ -1,0 +1,133 @@
+{
+ "_provenance": {
+  "source": "Camera-ready paper (neurips_2026.tex), appendix 'Additional Results Tables' :: tab:latent_metrics",
+  "status": "paper_table",
+  "note": "Values as printed in the paper (3 decimals). '--' indicates missing data (null).",
+  "exported_at": "2026-11-24"
+ },
+ "table_id": "tokenizer:S2",
+ "title": "Latent space structure and robustness metrics for a subset of tokenizers",
+ "caption": "Pop. RSA: Population RSA (unnormalized), SNR (unnormalized), robustness to window shifts of the input and to jittering a fraction of spikes by a small amount. -- indicates missing data.",
+ "columns": [
+  {
+   "id": "pop_rsa",
+   "label": "Pop. RSA",
+   "metric_id": "population_structure_preservation",
+   "direction": "higher",
+   "note": "unnormalized"
+  },
+  {
+   "id": "snr",
+   "label": "SNR",
+   "metric_id": "repeats_snr",
+   "direction": "higher",
+   "note": "unnormalized"
+  },
+  {
+   "id": "shift_robustness",
+   "label": "Shift-robustness",
+   "metric_id": "robustness_input",
+   "direction": "higher",
+   "note": "robustness to window shifts of the input (soft retention)"
+  },
+  {
+   "id": "jitter_robustness",
+   "label": "Jitter-robustness",
+   "metric_id": "robustness_input",
+   "direction": "higher",
+   "note": "robustness to jittering a fraction of spikes by a small amount (soft retention)"
+  }
+ ],
+ "rows": [
+  {
+   "tokenizer_id": "poisson_100ms",
+   "label": "Poisson (100 ms)",
+   "values": {
+    "pop_rsa": 0.54,
+    "snr": 0.412,
+    "shift_robustness": 0.983,
+    "jitter_robustness": 0.999
+   }
+  },
+  {
+   "tokenizer_id": "pca_k1",
+   "label": "PCA (1 s)",
+   "values": {
+    "pop_rsa": 0.52,
+    "snr": null,
+    "shift_robustness": 0.999,
+    "jitter_robustness": 1.0
+   }
+  },
+  {
+   "tokenizer_id": "compressed_sensing_100",
+   "label": "Compressed Sensing",
+   "values": {
+    "pop_rsa": 0.017,
+    "snr": 0.01,
+    "shift_robustness": 0.37,
+    "jitter_robustness": 0.827
+   }
+  },
+  {
+   "tokenizer_id": "transformer_vq_100",
+   "label": "Transformer-VQ",
+   "values": {
+    "pop_rsa": 0.342,
+    "snr": 0.053,
+    "shift_robustness": 0.525,
+    "jitter_robustness": 0.856
+   }
+  },
+  {
+   "tokenizer_id": "wavelet_fsq",
+   "label": "Wavelet-FSQ",
+   "values": {
+    "pop_rsa": 0.099,
+    "snr": 0.033,
+    "shift_robustness": 0.47,
+    "jitter_robustness": 0.916
+   }
+  },
+  {
+   "tokenizer_id": "conv_rfsq_100",
+   "label": "Conv-RFSQ",
+   "values": {
+    "pop_rsa": 0.286,
+    "snr": 0.091,
+    "shift_robustness": 0.724,
+    "jitter_robustness": 0.977
+   }
+  },
+  {
+   "tokenizer_id": "conv_vae_100",
+   "label": "Conv-VAE",
+   "values": {
+    "pop_rsa": 0.11,
+    "snr": 0.041,
+    "shift_robustness": 0.505,
+    "jitter_robustness": 0.874
+   }
+  },
+  {
+   "tokenizer_id": "ldns",
+   "label": "LDNS",
+   "values": {
+    "pop_rsa": 0.055,
+    "snr": 0.036,
+    "shift_robustness": 0.617,
+    "jitter_robustness": 0.921
+   }
+  },
+  {
+   "tokenizer_id": "perceiver_ldns",
+   "label": "LDNS-Perceiver",
+   "values": {
+    "pop_rsa": 0.47,
+    "snr": 0.031,
+    "shift_robustness": 0.899,
+    "jitter_robustness": 0.987
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "_provenance": {
+  "source": "Camera-ready paper (neurips_2026.tex), appendix 'Additional Results Tables' :: tab:results-encoding",
+  "status": "paper_table",
+  "note": "Values as printed in the paper. null = the paper prints '--'.",
+  "exported_at": "2026-11-24"
+ },
+ "table_id": "tokenizer:S5",
+ "title": "Downstream encoding",
+ "caption": "Forward modeling of neural activity from images using tokenizer latents as the prediction target, scored by reconstruction quality on held-out images and responses.",
+ "note": "Tokenizer-decoded responses are resampled at 100 Hz before computing the metrics, except those of the Wavelet tokenizers, which are scored at the data's native 1 ms resolution.",
+ "groups": {
+  "roundtrip": "Encoding-decoding roundtrip",
+  "encoding": "Stimulus → neural encoding (Cowley et al., 2026)"
+ },
+ "columns": [
+  {
+   "tokenizer_id": "poisson_10ms",
+   "label": "Poisson @ 10 ms"
+  },
+  {
+   "tokenizer_id": "conv_fsq_6",
+   "label": "Conv-FSQ (6 dims)"
+  },
+  {
+   "tokenizer_id": "transformer_vq_100",
+   "label": "Transformer-VQ"
+  },
+  {
+   "tokenizer_id": "compressed_sensing_100",
+   "label": "Compressed Sensing"
+  },
+  {
+   "tokenizer_id": "conv_vae_100",
+   "label": "Conv-VAE"
+  },
+  {
+   "tokenizer_id": "conv_rfsq_100",
+   "label": "Conv-RFSQ"
+  },
+  {
+   "tokenizer_id": "wavelet_fsq",
+   "label": "Wavelet-FSQ"
+  },
+  {
+   "tokenizer_id": "wavelet_ae",
+   "label": "Wavelet-AE"
+  },
+  {
+   "tokenizer_id": "ldns",
+   "label": "LDNS"
+  },
+  {
+   "tokenizer_id": "perceiver_ldns",
+   "label": "LDNS-Perceiver"
+  }
+ ],
+ "rows": [
+  {
+   "metric_id": "tokenizer_roundtrip_temporal_r",
+   "label": "Roundtrip temporal correlation",
+   "score": "Pearson r",
+   "direction": "higher",
+   "group": "roundtrip",
+   "values": {
+    "poisson_10ms": 1.0,
+    "conv_fsq_6": 0.872,
+    "transformer_vq_100": 0.749,
+    "compressed_sensing_100": 0.965,
+    "conv_vae_100": 0.989,
+    "conv_rfsq_100": null,
+    "wavelet_fsq": null,
+    "wavelet_ae": null,
+    "ldns": null,
+    "perceiver_ldns": 0.545
+   },
+   "bold": [],
+   "underline": []
+  },
+  {
+   "metric_id": "tokenizer_roundtrip_rate_r",
+   "label": "Roundtrip rate correlation",
+   "score": "Pearson r",
+   "direction": "higher",
+   "group": "roundtrip",
+   "values": {
+    "poisson_10ms": 1.0,
+    "conv_fsq_6": 0.95,
+    "transformer_vq_100": 0.828,
+    "compressed_sensing_100": 0.992,
+    "conv_vae_100": 0.994,
+    "conv_rfsq_100": null,
+    "wavelet_fsq": null,
+    "wavelet_ae": null,
+    "ldns": null,
+    "perceiver_ldns": 0.566
+   },
+   "bold": [],
+   "underline": []
+  },
+  {
+   "metric_id": "encoding_temp_pearson_psth",
+   "label": "PSTH temporal correlation",
+   "score": "Pearson r",
+   "direction": "higher",
+   "group": "encoding",
+   "values": {
+    "poisson_10ms": 0.462,
+    "conv_fsq_6": 0.368,
+    "transformer_vq_100": 0.361,
+    "compressed_sensing_100": 0.369,
+    "conv_vae_100": 0.323,
+    "conv_rfsq_100": 0.187,
+    "wavelet_fsq": 0.059,
+    "wavelet_ae": 0.086,
+    "ldns": 0.268,
+    "perceiver_ldns": 0.366
+   },
+   "bold": [
+    "poisson_10ms"
+   ],
+   "underline": [
+    "compressed_sensing_100"
+   ]
+  },
+  {
+   "metric_id": "encoding_rate_pearson_psth",
+   "label": "PSTH rate correlation",
+   "score": "Pearson r",
+   "direction": "higher",
+   "group": "encoding",
+   "values": {
+    "poisson_10ms": 0.236,
+    "conv_fsq_6": 0.005,
+    "transformer_vq_100": 0.315,
+    "compressed_sensing_100": 0.403,
+    "conv_vae_100": 0.38,
+    "conv_rfsq_100": 0.377,
+    "wavelet_fsq": 0.201,
+    "wavelet_ae": 0.255,
+    "ldns": -0.001,
+    "perceiver_ldns": 0.198
+   },
+   "bold": [
+    "compressed_sensing_100"
+   ],
+   "underline": [
+    "conv_vae_100"
+   ]
+  },
+  {
+   "metric_id": "encoding_nc_r2",
+   "label": "Noise-corrected response fit",
+   "score": "R²_NC",
+   "direction": "higher",
+   "group": "encoding",
+   "values": {
+    "poisson_10ms": 0.128,
+    "conv_fsq_6": 0.01,
+    "transformer_vq_100": 0.205,
+    "compressed_sensing_100": 0.347,
+    "conv_vae_100": 0.329,
+    "conv_rfsq_100": 0.325,
+    "wavelet_fsq": 0.137,
+    "wavelet_ae": 0.176,
+    "ldns": 0.003,
+    "perceiver_ldns": 0.117
+   },
+   "bold": [
+    "compressed_sensing_100"
+   ],
+   "underline": [
+    "conv_vae_100"
+   ]
+  }
+ ]
+}

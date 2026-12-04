@@ -1,0 +1,150 @@
+/* Home page story stages (the overview figure and "NTT figure by figure"): stage + quiet transport controls.
+   Same control language as the title animation (src/hero.css). Built to site/assets/ntt-story.css. */
+
+/* Play and pause: one labeled button in a row right above the timeline, with the replay button beside it.
+   Shared with the title animation (ntt-hero.js), which uses the same markup. */
+.anim-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+.anim-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 var(--fs-sm) / 1 var(--font-body);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.anim-play-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding-left: 2px; /* the triangle's optical centre */
+  border-radius: 50%;
+  background: var(--royal);
+  color: var(--surface);
+  transition: transform var(--dur) var(--ease);
+}
+.anim-play.is-playing .anim-play-icon {
+  padding-left: 0;
+}
+.anim-play-icon svg {
+  display: block;
+}
+/* "Play" and "Pause" take the same width, so the row does not move when the label changes */
+.anim-play-text {
+  min-width: 2.9em;
+  text-align: left;
+}
+.anim-play:hover {
+  border-color: var(--royal);
+}
+.anim-play:hover .anim-play-icon {
+  transform: scale(1.06);
+}
+.anim-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.anim-play:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.story-anim {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  container-name: story;
+}
+.story-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.35 / 1; /* the engine sets the exact ratio of the scene once it has measured */
+  border-radius: var(--radius-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+.story-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.story-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* transport: play and replay in one row, then the scrubber */
+.story-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2px;
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+}
+.story-btn.icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.story-btn.icon-btn:hover,
+.story-anim:hover .story-btn.icon-btn,
+.story-anim:focus-within .story-btn.icon-btn {
+  color: var(--ink);
+}
+.story-btn.icon-btn:hover {
+  background: var(--surface-2);
+}
+.story-btn svg {
+  display: block;
+}
+.story-scrub {
+  width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  /* quiet until the stage is hovered or focused: the elapsed part is drawn in muted ink */
+  --accent: var(--ink-muted);
+}
+.story-anim:hover .story-scrub,
+.story-anim:focus-within .story-scrub {
+  --accent: var(--royal);
+}
+.story-scrub::-webkit-slider-runnable-track {
+  height: 2px;
+}
+.story-scrub::-moz-range-track {
+  height: 2px;
+}
+.story-scrub::-webkit-slider-thumb {
+  width: 11px;
+  height: 11px;
+  margin-top: -4.5px;
+  box-shadow: none;
+}
+.story-scrub::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  box-shadow: none;
+}
+/* narrow: the taller composition */
+@container story (max-width: 639.98px) {
+  .story-stage {
+    aspect-ratio: 4 / 5;
+  }
+}

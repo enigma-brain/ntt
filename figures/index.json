@@ -1,0 +1,65 @@
+{
+ "_provenance": {
+  "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex",
+  "status": "final",
+  "note": "Paper figures rendered from the camera-ready figure PDFs (figures/*_camera_ready_v2.pdf). Captions transcribed from the paper.",
+  "exported_at": "2026-11-24"
+ },
+ "figures": [
+  {
+   "paper": "tokenizer",
+   "file": "tokenizer/fig1.png",
+   "figure_id": "Figure 1",
+   "source_file": "figures/fig1_camera_ready_v2.pdf",
+   "present": true,
+   "width": 2360,
+   "height": 714,
+   "bytes": 92107,
+   "caption": "The neural spike tokenization problem. A. A tokenizer maps a population spike train to a latent token sequence and back. Two objectives trade off: the reconstructed spike train should resemble the input, and the latents should expose structure useful to downstream tasks. B. We propose explicit desiderata for neural tokenizers. C. We introduce a multi-axis evaluation framework providing diagnostic views for different use cases and failure modes in tokenization for neural data, shown here for two example tokenizers (a VAE and compressed sensing architecture) across all axes."
+  },
+  {
+   "paper": "tokenizer",
+   "file": "tokenizer/fig2.png",
+   "figure_id": "Figure 2",
+   "source_file": "figures/fig2_camera_ready_v2.pdf",
+   "present": true,
+   "width": 1500,
+   "height": 396,
+   "bytes": 30740,
+   "caption": "Tokenizer design space. The design space of tokenizers in our evaluation framework covers latent types, population, resolution, and window sizes."
+  },
+  {
+   "paper": "tokenizer",
+   "file": "tokenizer/fig3.png",
+   "figure_id": "Figure 3",
+   "source_file": "figures/fig3_camera_ready_v2.pdf",
+   "present": true,
+   "width": 2097,
+   "height": 1069,
+   "bytes": 97660,
+   "caption": "Reconstruction results. A. Schematic of the spike-tokenization reconstruction task. B. Autocorrelogram (ACG) of an example neuron, original (black) and reconstruction (orange), for the Conv-VAE (100:1). C. Held-out population spike rasters for the same tokenizer; ground truth (left) and reconstruction (right) align in spike timing over multi-second windows. D. Reconstruction score of a Conv-VAE (100:1) trained on increasing amounts of data (Small, Medium: 30%, 60% of training sessions), per held-out category; 95% bootstrap CIs over test sessions. E. Reconstruction retention across the zoo (one dot per tokenizer), relative to held-out-time (xT) sessions. Reconstruction generalizes well across sessions and subjects, but degrades across held-out datasets."
+  },
+  {
+   "paper": "tokenizer",
+   "file": "tokenizer/fig4_poyo_evals.png",
+   "figure_id": "Figure 4",
+   "source_file": "figures/fig4_poyo_camera_ready_v2.pdf",
+   "present": true,
+   "width": 2231,
+   "height": 767,
+   "bytes": 51512,
+   "caption": "Tokenized data supports POYO (Azabou et al., 2023)-style temporal decoding. We compare the native spike-time baseline, a frozen single-unit tokenizer, and a frozen population-level tokenizer on reaching sessions from the Perich–Miller dataset (Perich et al., 2018). Error bars indicate sample standard deviations across runs. A. Single-session scratch decoding with mean held-out test R² over eight sessions and two seeds, training on half (light bars) or all (dark bars) of each session's training trials. B. Single-session calibration from two base sessions to held-out sessions over different budgets of target-session trials. C. Multi-session training with four sessions over two seeds. D. Calibration to held-out sessions over different budgets of target-session trials."
+  },
+  {
+   "paper": "tokenizer",
+   "file": "tokenizer/fig5.png",
+   "figure_id": "Figure 5",
+   "source_file": "figures/fig5_camera_ready_v2.pdf",
+   "present": true,
+   "width": 2380,
+   "height": 539,
+   "bytes": 39699,
+   "caption": "Tokenizer dissociations. Each point is a tokenizer in the zoo, colored by bottleneck type (discrete, pink; continuous, green); axes are the composite scores of Table 2, and A, B, D omit the 1 s-token tokenizers. A. Reconstruction quality alone does not determine behavioral decoding. B. Likewise, high-fidelity reconstruction does not guarantee latents that support neural encoding. C. Latent structure preservation is not highest for the best single-neuron reconstructions, suggesting that fine spike-level fidelity and population geometry are distinct objectives. D. Tokenizers with strong decoding span nearly the full range of encoding performance."
+  }
+ ]
+}

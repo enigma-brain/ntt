@@ -1,0 +1,339 @@
+{
+ "_note": "Author list for the home-page title block (the Authors page was removed on 2026-11-23). Source: the paper's \\author block supplied by K. F. Willeke on 2026-11-10. To hide names again set `anonymous` to true. Since 2026-12-03 the title block shows the names with their shared-authorship marks and the institution logos listed in `logos`, and the venue logo `status_logo` at the left of the status line; the numbered affiliations stay in this file but are not shown.",
+ "anonymous": false,
+ "paper_title": "Evaluating Neural Data Tokenizers",
+ "paper_subtitle": "A framework for assessing learned representations of spiking activity",
+ "venue": "NeurIPS 2026 Evaluations & Datasets Track",
+ "status": "Oral, NeurIPS 2026 Evaluations & Datasets Track",
+ "status_logo": {
+  "name": "NeurIPS (Neural Information Processing Systems)",
+  "file": "assets/logos/neurips.svg",
+  "width": 597,
+  "height": 267
+ },
+ "authors": [
+  {
+   "name": "Federico D'Agostino",
+   "affiliations": [
+    1,
+    2,
+    4
+   ],
+   "mark": "*"
+  },
+  {
+   "name": "Alex Gilbert",
+   "affiliations": [
+    3,
+    4
+   ],
+   "mark": "*"
+  },
+  {
+   "name": "Susanne Keller",
+   "affiliations": [
+    1,
+    2
+   ],
+   "mark": "*"
+  },
+  {
+   "name": "Jaivardhan Kapoor",
+   "affiliations": [
+    1,
+    9
+   ],
+   "mark": "†"
+  },
+  {
+   "name": "Nicolas Reategui",
+   "affiliations": [
+    1,
+    9
+   ],
+   "mark": "†"
+  },
+  {
+   "name": "Vedang Lad",
+   "affiliations": [
+    3,
+    4
+   ]
+  },
+  {
+   "name": "Matthias Kümmerer",
+   "affiliations": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Jai Bhagat",
+   "affiliations": [
+    3,
+    4
+   ]
+  },
+  {
+   "name": "Emin Orhan",
+   "affiliations": [
+    8
+   ]
+  },
+  {
+   "name": "Hasan Atakan Bedel",
+   "affiliations": [
+    3
+   ]
+  },
+  {
+   "name": "Nikos Karantzas",
+   "affiliations": [
+    3
+   ]
+  },
+  {
+   "name": "Fabian H. Sinz",
+   "affiliations": [
+    6
+   ]
+  },
+  {
+   "name": "Surya Ganguli",
+   "affiliations": [
+    3
+   ]
+  },
+  {
+   "name": "Jakob H. Macke",
+   "affiliations": [
+    1,
+    2,
+    9,
+    10
+   ]
+  },
+  {
+   "name": "Alexander S. Ecker",
+   "affiliations": [
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Katrin Franke",
+   "affiliations": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "name": "Sophia Sanborn",
+   "affiliations": [
+    3,
+    4,
+    5
+   ],
+   "mark": "‡"
+  },
+  {
+   "name": "Matthias Bethge",
+   "affiliations": [
+    1,
+    2
+   ],
+   "mark": "‡"
+  },
+  {
+   "name": "Andreas S. Tolias",
+   "affiliations": [
+    3,
+    4,
+    5
+   ],
+   "mark": "‡"
+  },
+  {
+   "name": "Konstantin F. Willeke",
+   "affiliations": [
+    3,
+    4
+   ],
+   "mark": "‡"
+  }
+ ],
+ "affiliations": [
+  {
+   "id": 1,
+   "name": "University of Tübingen"
+  },
+  {
+   "id": 2,
+   "name": "Tübingen AI Center"
+  },
+  {
+   "id": 3,
+   "name": "Stanford University"
+  },
+  {
+   "id": 4,
+   "name": "Metamorphic"
+  },
+  {
+   "id": 5,
+   "name": "Enigma Project"
+  },
+  {
+   "id": 6,
+   "name": "CIDAS, University of Göttingen"
+  },
+  {
+   "id": 7,
+   "name": "MPI for Dynamics and Self-Organization, Göttingen"
+  },
+  {
+   "id": 8,
+   "name": "ORNL"
+  },
+  {
+   "id": 9,
+   "name": "ELLIS Institute Tübingen"
+  },
+  {
+   "id": 10,
+   "name": "MPI for Intelligent Systems, Tübingen"
+  }
+ ],
+ "footnotes": [
+  {
+   "mark": "*",
+   "text": "Co-first authors"
+  },
+  {
+   "mark": "†",
+   "text": "Co-second authors"
+  },
+  {
+   "mark": "‡",
+   "text": "Co-senior authors"
+  }
+ ],
+ "logos": [
+  {
+   "name": "University of Tübingen",
+   "file": "assets/logos/uni-tuebingen.png",
+   "width": 499,
+   "height": 128,
+   "scale": 1.05
+  },
+  {
+   "name": "Tübingen AI Center",
+   "file": "assets/logos/tue-ai-center.png",
+   "width": 217,
+   "height": 160,
+   "scale": 1.3
+  },
+  {
+   "name": "Stanford University",
+   "file": "assets/logos/stanford.png",
+   "width": 458,
+   "height": 96,
+   "scale": 0.7
+  },
+  {
+   "name": "Metamorphic",
+   "file": "assets/logos/metamorphic.png",
+   "width": 539,
+   "height": 100,
+   "scale": 0.78
+  },
+  {
+   "name": "Enigma Project",
+   "file": "assets/logos/enigma.png",
+   "width": 497,
+   "height": 96,
+   "scale": 0.62
+  },
+  {
+   "name": "University of Göttingen",
+   "file": "assets/logos/uni-goettingen.png",
+   "width": 606,
+   "height": 108,
+   "scale": 0.85
+  },
+  {
+   "name": "International Max Planck Research School for Intelligent Systems (IMPRS-IS)",
+   "file": "assets/logos/imprs-is.png",
+   "width": 424,
+   "height": 100,
+   "scale": 0.8
+  },
+  {
+   "name": "Robust Vision",
+   "file": "assets/logos/robust-vision.png",
+   "width": 136,
+   "height": 160,
+   "scale": 1.3
+  }
+ ],
+ "links": [
+  {
+   "label": "Paper",
+   "url": "https://arxiv.org/abs/2611.38540",
+   "note": "Paper on arXiv",
+   "icon": "paper"
+  },
+  {
+   "label": "Code",
+   "url": "https://github.com/enigma-brain/ntt",
+   "note": "Code on GitHub",
+   "icon": "github"
+  },
+  {
+   "label": "Hugging Face",
+   "url": "https://huggingface.co/the-enigma-project/ntt-tokenizers",
+   "note": "Models on Hugging Face",
+   "icon": "huggingface"
+  }
+ ],
+ "_schema": {
+  "authors[]": {
+   "name": "Full name (required; shown in the order listed)",
+   "affiliations": [
+    1,
+    2
+   ],
+   "mark": "optional footnote symbol (*, †, ‡) explained in footnotes[]",
+   "url": "optional link",
+   "equal_contribution": false,
+   "corresponding": false,
+   "email": "optional, shown for corresponding authors",
+   "role": "optional short contribution note"
+  },
+  "affiliations[]": {
+   "id": 1,
+   "name": "Institution",
+   "url": "optional"
+  },
+  "status_logo": "optional venue logo shown at the left of the status line: name, file, width, height (as in logos[])",
+  "logos[]": {
+   "name": "Institution (the alternative text of the image)",
+   "file": "path of the image from the site root, e.g. assets/logos/x.png (transparent background)",
+   "width": "pixel width of the file",
+   "height": "pixel height of the file",
+   "scale": "display height relative to the row's base height (1 by default); wordmarks sit below 1, stacked logos above"
+  },
+  "footnotes[]": {
+   "mark": "symbol used on author names",
+   "text": "what it means"
+  },
+  "links[]": {
+   "label": "link label",
+   "url": "https://… or #route",
+   "note": "optional"
+  },
+  "citation / bibtex": "optional: replace the generated citation",
+  "venue / status": "venue line and review status shown under the byline and used in the citation; set status to \"\" to drop it"
+ }
+}

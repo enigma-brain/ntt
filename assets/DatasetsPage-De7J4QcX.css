@@ -1,0 +1,294 @@
+/* Datasets: overview page (.ds-*) and dataset pages (.dc-*). Shared pieces (.seg, .tv-table, .swatch, .btn)
+   come from the main stylesheet and are only positioned here. Colours are tokens; data colours are set
+   inline from the palette module. */
+.ds-page > section {
+  margin-top: 3.5rem;
+}
+.viz-tip .ds-tip-sub {
+  color: var(--ink-muted);
+}
+
+/* corpus table */
+.ds-table tbody th {
+  min-width: 15rem;
+  font-weight: 400;
+  white-space: normal;
+}
+.ds-name {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ds-name:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.ds-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.ds-table .ds-role {
+  padding-left: 32px;
+  padding-right: 0;
+}
+
+/* spikes and hours: two bar panels side by side */
+.ds-charts-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px 28px;
+}
+.ds-panel-title {
+  margin: 4px 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+
+/* held-out tiers: selector, nesting diagram, definition and per-dataset shares */
+.tiers-steps {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+}
+.tier-btn {
+  display: inline-flex;
+  align-items: center;
+}
+.tier-btn .swatch {
+  margin-right: 7px;
+}
+.tier-btn-name {
+  margin-left: 7px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.tiers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.tiers-svg {
+  width: 100%;
+  max-width: 560px; /* one-column layout: the 460-unit drawing stops growing, its text stays near 11px */
+  height: auto;
+  display: block;
+  font-family: var(--font-body);
+}
+.tiers-svg .box {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.tiers-svg .box.is-dim {
+  stroke: var(--grid);
+}
+.tiers-svg .timebar {
+  fill: var(--surface-2);
+  stroke: var(--line);
+}
+.tiers-svg .box.on-held,
+.tiers-svg .timebar.on-held {
+  fill: color-mix(in srgb, var(--surface) 30%, transparent);
+  stroke: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+/* --tier-fs is set by the component from the measured width: 11px on screen, in drawing units */
+.tiers-svg .lbl {
+  fill: var(--ink-muted);
+  font-size: var(--tier-fs, 10.8px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tiers-svg.is-narrow .lbl {
+  letter-spacing: 0;
+}
+.tiers-svg .lbl-strong {
+  fill: var(--ink);
+  font-size: var(--tier-fs, 11px);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tiers-svg .train {
+  fill: var(--surface-3);
+}
+.tiers-svg .held {
+  transition:
+    fill var(--dur) var(--ease),
+    stroke var(--dur) var(--ease);
+}
+.tiers-svg .held.is-off {
+  fill: var(--grid);
+}
+.tiers-def {
+  margin: 0 0 16px;
+}
+.tiers-def p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.tiers-def-name {
+  font-weight: 500;
+  color: var(--ink);
+}
+.tiers-def-plain {
+  min-height: 3em; /* two lines: the list below does not jump when the tier changes */
+  color: var(--ink-muted);
+}
+.tier-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.tier-list li {
+  display: grid;
+  grid-template-columns: 8.75em minmax(0, 1fr) 7.25em;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--grid);
+  font-size: var(--fs-xs);
+}
+.tier-list li:last-child {
+  border-bottom: 0;
+}
+.tier-list .tier-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tier-list .tier-track {
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tier-list .tier-track > i {
+  display: block;
+  height: 100%;
+  border-radius: 0 2px 2px 0;
+  transition: width 0.25s var(--ease-smooth);
+}
+.tier-list .tier-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+
+/* example raster: a small title with the readout of the hovered unit, the raster, per-unit rate bars */
+.rg .cf-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+.rg-readout {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.rg-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  gap: 8px;
+}
+.rg-hist {
+  display: block;
+  width: 92px;
+  overflow: visible;
+}
+.rg-hist rect.bar {
+  transition: opacity var(--dur) var(--ease);
+}
+.rg-hist text {
+  fill: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.rg-hist .axis-line {
+  stroke: var(--line);
+}
+.rg-hist .row-hit {
+  fill: transparent;
+}
+.rg-hist .row-hit:hover {
+  fill: var(--accent-soft);
+}
+
+
+/* dataset page: fact list */
+.dc-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  max-width: var(--maxw-prose);
+  margin: var(--space-6) 0 0;
+  font-size: var(--fs-sm);
+}
+.dc-fact {
+  display: contents;
+}
+.dc-fact dt,
+.dc-fact dd {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--grid);
+}
+.dc-fact dt {
+  padding-right: 32px;
+  color: var(--ink-muted);
+}
+.dc-fact dd {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dc-fact:last-child dt,
+.dc-fact:last-child dd {
+  border-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .tiers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .tier-btn-name {
+    display: none;
+  }
+  .ds-table tbody th {
+    min-width: 10.5rem;
+  }
+  .dc-fact dt {
+    padding-right: 20px;
+  }
+}
+@media (max-width: 520px) {
+  .rg-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rg-hist {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier-list .tier-track > i,
+  .tiers-svg .held {
+    transition: none;
+  }
+}

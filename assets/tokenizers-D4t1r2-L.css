@@ -1,0 +1,584 @@
+/* Tokenizers: the zoo page with its family disclosures, the bottleneck playground and their demos.
+   Text in the shared column, figures directly on the page, controls in one quiet row above the graphic.
+   Every colour is a foundation token; data colours arrive from the palette module as inline styles. */
+
+/* 1. PAGE ------------------------------------------------------------------- */
+.tk > * + * {
+  margin-top: var(--space-8);
+}
+.tk-fade {
+  animation: tk-fade 0.22s var(--ease) both;
+}
+@keyframes tk-fade {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tk-ext {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: 0.02em;
+  color: var(--ink-muted);
+}
+a:hover > .tk-ext {
+  color: currentColor;
+}
+/* one line of live values under an interactive graphic */
+.tk-readline {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* 2. DISCLOSURES: the families and the playground open in place (.disc is in the foundation sheet) ----- */
+.tk-discs {
+  margin-top: var(--space-5);
+}
+/* family names share one column, so their one-line descriptions start on the same edge */
+.tk-discs .disc-title {
+  flex: 0 0 196px;
+}
+.tk-discs .disc-hint {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+/* content of an open disclosure: the parts of a family or of the playground */
+.tk-detail {
+  padding-top: var(--space-3);
+}
+.tk-detail > * + * {
+  margin-top: var(--space-7);
+}
+.tk-h {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.006em;
+}
+@media (max-width: 720px) {
+  .tk-discs .disc-title {
+    flex: 1 1 auto;
+  }
+}
+
+/* 2b. LISTS: models, bottlenecks -------------------------------------------- */
+.tk-models,
+.tk-kinds {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-5) 0 0;
+}
+.tk-models {
+  max-width: var(--maxw-prose);
+}
+.tk-models li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-4);
+  padding: 8px 0;
+  border-top: 1px solid var(--grid);
+  font-size: 0.9375rem;
+}
+.tk-models li:last-child {
+  border-bottom: 1px solid var(--grid);
+}
+.tk-models code {
+  padding: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+.tk-kinds {
+  max-width: var(--maxw-prose);
+  display: grid;
+  gap: var(--space-5);
+}
+.tk-kinds li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.tk-kinds h5 {
+  margin: 2px 0 4px;
+  font-size: var(--fs-base);
+}
+.tk-kinds p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.tk-sketch {
+  display: block;
+}
+.tk-sk-frame {
+  fill: none;
+  stroke: var(--grid);
+}
+.tk-sk-dot {
+  fill: var(--ink-muted);
+}
+.tk-sk-axis {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+/* the load snippet and its copy button */
+.tk-code {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--maxw-prose);
+  margin-top: var(--space-4);
+}
+.tk-code pre {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+}
+.tk-copy {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 3. CONTROLS: one quiet row above the graphic ------------------------------ */
+.tk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 28px;
+  margin-bottom: var(--space-4);
+}
+.tk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px 20px;
+}
+.tk .cf-controls .tk-controls {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.tk .cf-controls .tk-controls .tk-slider {
+  width: 100%;
+}
+.tk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tk-field.tk-field-inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 10px;
+}
+.tk-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tk-label {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.tk-label i {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25em;
+  color: var(--ink-2);
+  line-height: 1;
+}
+.tk-value {
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.tk-value small {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.tk-slider {
+  width: 196px; /* the longest label and its read-out fit on the head line */
+  max-width: 100%;
+}
+.tk-slider input[type="range"] {
+  width: 100%;
+}
+.tk-field select {
+  min-width: 132px;
+  max-width: 100%;
+}
+.tk .seg {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.tk .btn-sm {
+  min-height: 32px;
+}
+
+/* 4. LEGENDS ---------------------------------------------------------------- */
+.tk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 0 0 6px;
+}
+.tk-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 12px 2px 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tk-key svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.tk-glyph {
+  flex: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tk-c, var(--ink-muted));
+}
+.tk-glyph-square {
+  border-radius: 2px;
+}
+.tk-ramp {
+  display: inline-block;
+  width: 84px;
+  height: 8px;
+  border-radius: 2px;
+}
+.viz-tip .tk-tip-note {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-muted);
+}
+.tk-formula {
+  margin: var(--space-3) 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.tk-formula .math-display {
+  margin: 0.5em 0;
+}
+.tk-caption {
+  margin: 10px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* 5. COMPRESSION CALCULATOR -------------------------------------------------- */
+.tk-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--space-6) var(--space-7);
+  align-items: start;
+}
+.tk-calc-form {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.tk-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.tk-fieldset legend {
+  float: left;
+  width: 100%;
+  grid-column: 1 / -1;
+  padding: 0;
+  margin: 0 0 -2px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.tk-fieldset legend small {
+  font-weight: 400;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+.tk-fieldset .tk-span {
+  grid-column: 1 / -1;
+}
+.tk-fieldset input[type="number"],
+.tk-fieldset select {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tk-result {
+  min-width: 0;
+}
+.tk-result-ratio {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+.tk-result-ratio b {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+.tk-result-io {
+  margin: 2px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .tk-calc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 6. PLAYGROUND -------------------------------------------------------------- */
+.tk-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
+  align-items: start;
+}
+.tk-play > * {
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .tk-play {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tk-plot {
+  position: relative;
+}
+.tk-plot svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tk-plot text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  fill: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  /* halo: the labels sit on top of the cloud */
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.tk-plot .tk-axis-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  fill: var(--ink-2);
+}
+.tk-svg-grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.tk-svg-zero,
+.tk-svg-line {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.tk-svg-ink {
+  fill: var(--ink);
+}
+.tk-svg-muted {
+  fill: var(--ink-muted);
+}
+.tk-svg-lattice {
+  fill: var(--line);
+}
+.tk-svg-ring {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.tk-svg-label {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-family: var(--font-body);
+}
+.tk-pt,
+.tk-err,
+.tk-code-mark,
+.tk-bar {
+  transition: opacity var(--dur) var(--ease);
+}
+.tk-code-mark,
+.tk-bar {
+  cursor: default;
+}
+.tk-plot .viz-tip {
+  white-space: nowrap;
+}
+.tk-hist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.tk-hist .tk-readline {
+  margin-top: 0;
+}
+.tk-hist-plot svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tk-hist-plot text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  fill: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* formulas in the narrow column are set a step smaller so the longest one fits */
+.tk-hist .tk-formula .katex {
+  font-size: 1.05em;
+}
+/* the cloud is drawn in a 420-unit box that shrinks on phones; keep its text at 11px or more */
+@media (max-width: 480px) {
+  .tk-plot text {
+    font-size: 13.5px;
+  }
+  .tk-plot .tk-axis-name {
+    font-size: 18px;
+  }
+}
+
+/* 7. DEMOS: rasters and the sensing matrix ----------------------------------- */
+.tk-rasters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+.tk-raster-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.tk-raster-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+.tk-raster-title .muted {
+  font-weight: 400;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.tk-cs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+/* the hover read-out is positioned in a box outside the scroller, so it is not clipped */
+.tk-cs-hover {
+  position: relative;
+}
+.tk-cs-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+.tk-cs svg {
+  width: 100%;
+  min-width: 890px; /* 968-unit drawing: keeps its 12-unit text at 11px; narrower boxes scroll */
+  height: auto;
+}
+.tk-cs svg text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tk-cs svg .tk-cs-sym {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  fill: var(--ink);
+}
+.tk-cs-missed {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+.tk-cs svg rect[data-tip]:hover {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+/* 8. PHONE ------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .tk > * + * {
+    margin-top: var(--space-7);
+  }
+  .tk-detail > * + * {
+    margin-top: var(--space-6);
+  }
+  .tk-kinds li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .tk-sketch {
+    width: 72px;
+    height: 72px;
+  }
+  .tk-code {
+    flex-direction: column;
+  }
+  .tk-toolbar {
+    gap: 12px 18px;
+  }
+  .tk-slider {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}

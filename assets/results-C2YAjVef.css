@@ -1,0 +1,732 @@
+/* Results (#results): an h1 with one sentence, Table 2, then "Detailed Results": six parts that open in place
+   under a disclosure row (.disc, index stylesheet). A part is its finding in one sentence, then sections of a
+   heading (h4), a few sentences and one figure or table. */
+.res > section {
+  margin-top: 3.5rem;
+}
+.res > header + p {
+  margin-top: var(--space-5);
+}
+/* a part inside its disclosure row */
+.res-detailed > h2 {
+  margin-bottom: 0.75em;
+}
+.res-part-lede {
+  max-width: var(--maxw-prose);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.res-part > section {
+  margin-top: 2.25rem;
+}
+.res-part > .res-part-lede + section {
+  margin-top: 1.5rem;
+}
+/* prose inside a part keeps to the text column, as on every page; figures and tables use the full width */
+.res-part > section > :where(h4, p, ul:not([class]), ol:not([class])) {
+  max-width: var(--maxw-prose);
+}
+.res-part h4 {
+  font-size: var(--fs-lg);
+}
+.res-part .res-next {
+  margin-top: 2rem;
+}
+/* the link under the table, and the last line of a part */
+.res-more,
+.res-next {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+.res-more {
+  margin: 0;
+}
+.res-next {
+  margin: 3.5rem 0 0;
+}
+/* a figure of the paper, shown as printed: on a white ground in the dark theme too */
+.res-paperfig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:root[data-theme="dark"] .res-paperfig img {
+  background: #fff;
+  border-radius: var(--radius-1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .res-paperfig img {
+    background: #fff;
+    border-radius: var(--radius-1);
+  }
+}
+.res .res-paperfig .res-scroll-inner {
+  min-width: 560px;
+}
+/* number columns of the plain table */
+.res table .res-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* wide plot that scrolls inside its own box on narrow screens */
+.res-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.res-scroll-inner {
+  min-width: 640px;
+}
+/* controls ---------------------------------------------------------------------- */
+.res-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.res-ctl-label,
+.res-controls label {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.res-seg {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.res-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.res-select {
+  min-height: 30px;
+  font-size: var(--fs-xs);
+}
+/* a control row inside the figure body, directly above the plot */
+.res-ctl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 0 4px 12px;
+}
+/* heat table ------------------------------------------------------------------------ */
+.heat-wrap {
+  min-width: 0;
+}
+.heat {
+  overflow: auto;
+  max-height: 760px;
+  overscroll-behavior-x: contain;
+}
+.heat-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-sm);
+}
+.heat-table th,
+.heat-table td {
+  padding: 7px 7px;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.heat-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  text-align: right;
+  vertical-align: bottom;
+  padding-top: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink);
+}
+.heat-table thead th.heat-key {
+  text-align: left;
+  z-index: 3;
+  left: 0;
+}
+/* long column names wrap instead of pushing the table past its frame */
+.heat-table thead th {
+  white-space: normal;
+}
+.heat-table thead .heat-col-label {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  text-align: right;
+  line-height: 1.35;
+}
+.heat-table thead .heat-key .heat-col-label {
+  justify-content: flex-start;
+}
+.heat-table tbody th.heat-key {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg);
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--grid);
+  padding-right: 16px;
+  transition: background var(--dur) var(--ease);
+}
+.heat-table tbody tr:last-child th.heat-key {
+  border-bottom-color: transparent;
+}
+.heat-table tbody th.heat-key .swatch {
+  margin-right: 8px;
+}
+/* leading text columns (latent type, token duration): plain cells between the row name and the shaded scores */
+.heat-table th.heat-lead,
+.heat-table td.heat-lead {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.heat-table td.heat-lead {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--grid);
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: background var(--dur) var(--ease);
+}
+.heat-table tbody tr:last-child td.heat-lead {
+  border-bottom-color: transparent;
+}
+.heat-table .heat-lead.is-center {
+  text-align: center;
+}
+.heat-table .heat-lead.is-right {
+  text-align: right;
+}
+.heat-table td.heat-lead:has(+ .heat-cell),
+.heat-table td.heat-lead:has(+ .heat-null) {
+  padding-right: 14px;
+}
+.heat-lead.is-center .heat-sort {
+  align-items: center;
+}
+.heat-lead.is-center .heat-col-label {
+  justify-content: center;
+}
+.heat tbody tr:hover td.heat-lead {
+  background: var(--accent-soft);
+}
+/* latent type marks: circle = continuous, diamond = discrete (the marks of the Tokenizer zoo explorer) */
+.latent-mark {
+  display: inline-block;
+  vertical-align: -1px;
+}
+.heat-scale-legend {
+  margin-right: 12px;
+}
+.latent-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.latent-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.heat-sort {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  color: inherit;
+  text-align: right;
+  font-weight: inherit;
+}
+button.heat-sort:hover .heat-col-label {
+  color: var(--ink);
+}
+.heat-key .heat-sort {
+  align-items: flex-start;
+  text-align: left;
+}
+.heat-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--dur) var(--ease);
+}
+.heat-col-label .swatch {
+  margin-right: 2px;
+}
+.heat-sub {
+  display: block;
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+thead .heat-sub {
+  white-space: nowrap;
+}
+tbody .heat-sub {
+  display: inline;
+  margin-left: 7px;
+}
+.heat-ind {
+  color: var(--ink-muted);
+  font-size: 0.95em;
+  width: 0.7em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.heat-sort:hover .heat-ind,
+.heat-sort:focus-visible .heat-ind,
+th[aria-sort="ascending"] .heat-ind,
+th[aria-sort="descending"] .heat-ind {
+  opacity: 1;
+}
+th[aria-sort="ascending"] .heat-ind,
+th[aria-sort="descending"] .heat-ind {
+  color: var(--accent);
+}
+.heat-dir {
+  margin-left: 6px;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+/* cells are tiles separated by a 2px gap in the page colour */
+.heat-cell,
+.heat-null {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums lining-nums;
+  border: 1px solid var(--bg);
+  border-radius: 4px;
+  background-clip: padding-box;
+}
+.heat-cell {
+  font-weight: 400;
+  transition: box-shadow var(--dur) var(--ease);
+}
+/* text on a shaded cell follows the shade, not the theme: white on dark shades, dark ink on light ones */
+.heat {
+  --heat-on-dark: #fff;
+  --heat-on-light: #0c1230;
+}
+.heat-cell.on-dark {
+  color: var(--heat-on-dark);
+}
+.heat-cell.on-light {
+  color: var(--heat-on-light);
+}
+.heat-cell:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.heat-cell.is-bold {
+  font-weight: 600;
+}
+.heat-cell.is-italic {
+  font-style: italic;
+}
+.heat-cell.is-underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.heat-null {
+  color: var(--ink-muted);
+  cursor: help;
+}
+.heat-group th {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+  padding: 16px 10px 6px;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-muted);
+  white-space: normal;
+  border-bottom: 1px solid var(--grid);
+}
+.heat-group th > span {
+  position: sticky;
+  left: 10px;
+  display: inline-block;
+  max-width: min(72ch, 76vw);
+}
+.heat tbody tr:hover th.heat-key {
+  background: var(--accent-soft);
+}
+.heat tr.is-clickable {
+  cursor: pointer;
+}
+.heat tr.is-clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.heat tr.is-selected th.heat-key {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--accent);
+}
+.heat-compact .heat-table th,
+.heat-compact .heat-table td {
+  padding: 4px 8px;
+  font-size: var(--fs-xs);
+}
+.heat-compact .heat-table thead th {
+  font-size: var(--fs-2xs);
+}
+.heat-scale {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 10px 2px;
+  font-size: var(--fs-2xs);
+  color: var(--ink-muted);
+}
+.heat-scale-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.heat-scale-ramp {
+  display: inline-flex;
+  gap: 2px;
+}
+.heat-scale-ramp > span {
+  width: 18px;
+  height: 8px;
+  border-radius: 2px;
+}
+.heat-scale-note {
+  margin-left: 6px;
+}
+@media (max-width: 640px) {
+  .heat-scale-note {
+    margin-left: 0;
+  }
+}
+.heat-note,
+.gal-status {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.heat-note {
+  padding: 8px 10px 0;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .heat-table tbody th.heat-key {
+    max-width: 46vw;
+    white-space: normal;
+    box-shadow: 1px 0 0 var(--grid);
+    
+  }
+  .heat-table thead th.heat-key {
+    box-shadow: 1px 0 0 var(--grid);
+    
+  }
+  .heat-table th,
+  .heat-table td {
+    padding: 6px 7px;
+    
+  }
+}
+/* legends ----------------------------------------------------------------------------- */
+.rlegend {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 4px;
+}
+.rlegend li {
+  margin: 0;
+}
+.rlegend .legend-item {
+  gap: 0;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.rlegend button.legend-item {
+  cursor: pointer;
+}
+.rlegend .legend-item[aria-pressed="true"]:not(:hover):not(.is-active) {
+  border-color: transparent;
+}
+.rlegend .legend-item.is-static:hover {
+  background: none;
+  border-color: transparent;
+  color: var(--ink-2);
+}
+.rlegend-key {
+  background: var(--key);
+}
+.rlegend-key.is-line,
+.rlegend-key.is-dash {
+  width: 16px;
+  height: 0;
+  border-radius: 0;
+  background: none;
+  border-top: 2px solid var(--key);
+  vertical-align: 3px;
+}
+.rlegend-key.is-dash {
+  border-top-style: dashed;
+}
+.rlegend-key.is-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.rlegend-note {
+  margin-left: 7px;
+  color: var(--ink-muted);
+}
+.rlegend .legend-item.is-hidden {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+.rlegend .legend-item.is-hidden .rlegend-key {
+  opacity: 0.3;
+}
+/* the chart wrapper gives its tooltip element a border before it has content: keep it out of sight until then */
+.res .echart-tip:empty {
+  display: none !important;
+}
+/* chart tooltip content (inside the ECharts tooltip box) */
+.rtip-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.rtip-key {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.rtip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.rtip-label {
+  color: var(--ink-muted);
+}
+.rtip-value {
+  font-weight: 500;
+}
+/* small multiples -------------------------------------------------------------------- */
+.res-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+.res-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-4);
+}
+.res-panel {
+  min-width: 0;
+}
+.res-panel-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 4px 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.res-panel-title.is-row {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.res-panel-title .num {
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.res-panel-id {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .res-grid-2,
+  .res-grid-4 {
+    grid-template-columns: 1fr;
+    
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .res-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    
+  }
+}
+/* reconstruction gallery ------------------------------------------------------------- */
+.gal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: 0 4px;
+}
+.gal-pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gal-pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink);
+}
+.gal-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  gap: 6px;
+  align-items: start;
+}
+.gal-f1 {
+  display: block;
+  width: 34px;
+}
+.gal-f1 rect.f1-bar {
+  fill: var(--ink-2);
+}
+.gal-f1 rect.f1-track {
+  fill: var(--surface-3);
+}
+.gal-f1 text {
+  fill: var(--ink-muted);
+  font-size: 9.5px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.gal-status {
+  padding: 8px 4px 14px;
+  min-height: 18px;
+}
+@media (max-width: 760px) {
+  .gal {
+    grid-template-columns: 1fr;
+    
+  }
+}
+/* heat tables: sub-labels at 11px, group captions on one line where the table is wide enough */
+.res .heat .heat-sub {
+  font-size: var(--fs-2xs);
+}
+.res .heat .heat-ind {
+  font-size: var(--fs-2xs);
+}
+.res .heat .heat-group th > span {
+  max-width: min(120ch, 76vw);
+}
+/* rows that open a detail carry a chevron; the direction arrow would read as a control there and
+   is the same for every row */
+.res .heat tr.is-clickable .heat-dir {
+  display: none;
+}
+.res .heat tr.is-clickable th.heat-key::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 10px;
+  border-right: 1.5px solid var(--ink-muted);
+  border-bottom: 1.5px solid var(--ink-muted);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform var(--dur) var(--ease);
+}
+.res .heat tr.is-clickable:hover th.heat-key::after {
+  border-color: var(--accent);
+}
+.res .heat tr.is-selected th.heat-key::after {
+  border-color: var(--accent);
+  transform: translateY(0) rotate(-135deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .res .heat tr.is-clickable th.heat-key::after {
+    transition: none;
+    
+  }
+}
+/* four panels with shared tokenizer names: the first panel carries the tokenizer names for all four, so it is wider by the
+   width of that column and the four bar areas come out equal. */
+@media (min-width: 1101px) {
+  .res .res-grid-4.is-shared-y {
+    grid-template-columns: minmax(0, 267fr) repeat(3, minmax(0, 192fr));
+    column-gap: var(--space-4);
+    
+  }
+}
+/* the two charts under the rasters sit on the raster columns; margin labels at 11px */
+.res .res-grid-2.gal-charts {
+  gap: var(--space-5);
+  padding: 0 4px;
+}
+.res .gal-charts .res-panel-title {
+  padding-left: 0;
+}
+.res .gal-f1 text {
+  font-size: 11px;
+}
+/* heat tables show all their rows (the longest has 24): no inner vertical scroll with a cut-off row */
+.res .heat {
+  max-height: none;
+}
+/* the chevron of an expandable row stays on the line of its label */
+.res .heat tr.is-clickable th.heat-key {
+  white-space: nowrap;
+}
+/* Table 2 on narrow screens: the sticky name column is wide enough for one-word names next to their dot
+   ("Transformer-VQ"); only "Compressed Sensing" wraps */
+@media (max-width: 640px) {
+  .res-t2 .heat-table tbody th.heat-key {
+    min-width: 148px;
+  }
+}
+/* on narrow screens a long tokenizer name wraps inside its sticky column instead of running under the cells */
+@media (max-width: 640px) {
+  .res .heat tr.is-clickable th.heat-key {
+    white-space: normal;
+  }
+}

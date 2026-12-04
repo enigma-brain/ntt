@@ -1,0 +1,1907 @@
+{
+ "_provenance": {
+  "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex (Appendix A, B); context/ntt/config/evaluation/metrics/*.yaml; context/ntt/src/ntt/evaluation/metrics/*.py; camera-ready result export v3 (ntt_camera_ready_results_v3)",
+  "status": "partial",
+  "note": "Registry of the paper metrics (has_demo marks the ones with an interactive demo), the downstream decoding/encoding task metrics, auxiliary registered metrics and the 7 composite axes. Defaults come from the ntt configs; where a config differs from the paper, notes say so. Formulas are transcribed from the paper appendix. viewer_columns name the columns of the camera-ready result export v3. Composite definitions and in_aggregate follow the paper's Table 2 metrics details.",
+  "exported_at": "2026-10-05"
+ },
+ "axes": [
+  "single_neuron_recon",
+  "population_stats",
+  "downstream_decoding",
+  "downstream_encoding",
+  "latent_robustness",
+  "generalization",
+  "compression"
+ ],
+ "desiderata": {
+  "1": "Reconstruction fidelity",
+  "2": "Downstream utility",
+  "3": "Cross-instance generalization",
+  "4": "Compression"
+ },
+ "n_paper_metrics": 39,
+ "count_discrepancy_note": "The paper's metric-level analysis counts 39 metrics, after averaging each over the bin sizes we evaluate it at and counting variants (strict spike-detection F1, individual input-corruption types, downstream targets) separately. This registry has one entry per metric family plus the registered variants.",
+ "metrics": [
+  {
+   "id": "spike_detection_f1",
+   "display_name": "Spike-detection F1",
+   "paper_name": "Spike-detection F1",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {
+    "spike_match_tolerance_ms": 1.0
+   },
+   "definition_md": "Each original spike is a true positive if a reconstructed spike lies within ±1 ms (greedy one-to-one matching); unmatched originals are false negatives and unmatched reconstructed spikes false positives. F1 is the harmonic mean of precision and recall.",
+   "formula_latex": "\\mathrm{F1}=\\frac{2PR}{P+R}=\\frac{2\\,\\mathrm{TP}}{2\\,\\mathrm{TP}+\\mathrm{FP}+\\mathrm{FN}},\\qquad P=\\frac{\\mathrm{TP}}{\\mathrm{TP}+\\mathrm{FP}},\\; R=\\frac{\\mathrm{TP}}{\\mathrm{TP}+\\mathrm{FN}}",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/spike_detection.py::SpikeDetectionF1",
+   "config_path": "ntt/config/evaluation/metrics/spike_detection_f1.yaml",
+   "viewer_columns": [
+    "temporal_fidelity/spike_detection_f1"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.1",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "spike_detection_f1_strict",
+   "display_name": "Spike-detection F1 (strict)",
+   "paper_name": "strict F1",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {
+    "spike_match_tolerance_ms": 0.5
+   },
+   "definition_md": "Spike-detection F1 with a stricter matching tolerance of ±0.5 ms instead of ±1 ms; matching and scoring are otherwise the same.",
+   "formula_latex": "\\mathrm{F1}_{\\text{strict}}=\\frac{2\\,\\mathrm{TP}}{2\\,\\mathrm{TP}+\\mathrm{FP}+\\mathrm{FN}},\\qquad \\text{spikes matched within }\\pm0.5\\,\\mathrm{ms}",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/spike_detection.py::SpikeDetectionF1",
+   "config_path": null,
+   "viewer_columns": [
+    "temporal_fidelity/spike_detection_f1_strict"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.1",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "temporal_precision",
+   "display_name": "Temporal precision",
+   "paper_name": "Temporal precision",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "ms",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {
+    "spike_match_tolerance_ms": 5.0
+   },
+   "definition_md": "Median absolute timing error of matched spikes, using the F1 matching with a wider ±5 ms tolerance so the value stays informative on data quantized to a few-millisecond bin. We report it only for single-neuron tokenizers.",
+   "formula_latex": "\\mathrm{TP}_{\\text{prec}}=\\operatorname{median}_{\\text{matched }i}\\,|t_i-\\hat t_i|\\quad[\\mathrm{ms}]",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/spike_detection.py::TemporalPrecision",
+   "config_path": "ntt/config/evaluation/metrics/temporal_precision.yaml",
+   "viewer_columns": [
+    "temporal_fidelity/temporal_precision"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.2",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "firing_rate_error",
+   "display_name": "Firing-rate error",
+   "paper_name": "Firing-rate error",
+   "axis": "single_neuron_recon",
+   "code_category": "single_unit_statistics",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "Hz",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Per-unit absolute error of the mean firing rate in Hz. A rate-matched Poisson tokenizer matches this metric by construction (its error is only sampling noise), so it is the one reconstruction metric that we do not normalize against the Poisson floor: the reference gives every unit the mean rate of its population, and the normalized score is 1 − m/m_ref.",
+   "formula_latex": "\\mathrm{FRE}=\\left|\\bar r_{x}-\\bar r_{\\hat x}\\right|\\;[\\mathrm{Hz}],\\qquad m_{\\text{ref}}=\\frac{1}{N}\\sum_{u}\\Bigl|\\bar r_u-\\frac{1}{N}\\sum_{u'}\\bar r_{u'}\\Bigr|,\\qquad \\tilde m=1-\\frac{m_{\\text{model}}}{m_{\\text{ref}}}",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/single_unit.py::FiringRateError",
+   "config_path": "ntt/config/evaluation/metrics/firing_rate_error.yaml",
+   "viewer_columns": [
+    "single_unit_statistics/firing_rate_error"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.3",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "binned_rate_difference",
+   "display_name": "Binned rate difference",
+   "paper_name": "Binned rate difference",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "Hz",
+   "level": "per_unit",
+   "timescales_ms": [
+    5.0,
+    10.0,
+    25.0,
+    50.0
+   ],
+   "params": {
+    "bin_size_ms": 5.0,
+    "normalize": false
+   },
+   "definition_md": "Per-unit mean absolute difference between binned rates (Hz) of original and reconstruction, averaged over bin widths of 1, 5, 10, 25 and 50 ms. We use it in place of spike-time metrics for population tokenizers whose outputs do not preserve sub-bin timing.",
+   "formula_latex": "\\mathrm{BRD}_\\Delta=\\frac{1}{T'}\\sum_{t'}\\left|r_{x}(t')-r_{\\hat x}(t')\\right|",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/spike_detection.py::BinnedRateDifference",
+   "config_path": "ntt/config/evaluation/metrics/binned_rate_difference.yaml",
+   "viewer_columns": [
+    "temporal_fidelity/binned_rate_difference",
+    "temporal_fidelity/binned_rate_difference_10ms",
+    "temporal_fidelity/binned_rate_difference_25ms",
+    "temporal_fidelity/binned_rate_difference_50ms",
+    "temporal_fidelity/binned_rate_difference_5ms"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.4",
+   "has_demo": true,
+   "notes": "Config default: a single 5 ms bin. The appendix table of population-tokenizer reconstruction (10 ms bins) reports it at 10 and 50 ms."
+  },
+  {
+   "id": "smoothed_squared_error",
+   "display_name": "Smoothed squared error",
+   "paper_name": "Smoothed squared error",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "fraction of spikes",
+   "level": "per_unit",
+   "timescales_ms": [
+    5.0,
+    10.0,
+    50.0,
+    100.0
+   ],
+   "params": {
+    "sigma_ms": 10.0,
+    "filter_type": "gaussian",
+    "causal": false
+   },
+   "definition_md": "Normalized summed squared error between Gaussian-smoothed traces, averaged over kernel widths σ = 1, 5, 10, 50 and 100 ms. We L2-normalize the kernel so one missed or spurious spike contributes ≈1 unit; dividing by the original spike count gives a 'fraction of mislocalized spikes'. The metric relates to the van Rossum distance with a Gaussian kernel.",
+   "formula_latex": "\\mathrm{SSE}_\\sigma=\\frac{\\left\\|g_\\sigma * x - g_\\sigma * \\hat x\\right\\|_2^2}{\\sum_t x_t},\\qquad \\|g_\\sigma\\|_2=1",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/spike_detection.py::SmoothSE",
+   "config_path": "ntt/config/evaluation/metrics/smoothed_squared_error.yaml",
+   "viewer_columns": [
+    "temporal_fidelity/smoothed_squared_error",
+    "temporal_fidelity/smoothed_squared_error_100ms",
+    "temporal_fidelity/smoothed_squared_error_10ms",
+    "temporal_fidelity/smoothed_squared_error_50ms",
+    "temporal_fidelity/smoothed_squared_error_5ms"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.5",
+   "has_demo": true,
+   "notes": "Config default: a single σ = 10 ms."
+  },
+  {
+   "id": "spike_count_correlation",
+   "display_name": "Spike-count correlation",
+   "paper_name": "Spike count correlation",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "per_unit",
+   "timescales_ms": [
+    5.0,
+    10.0,
+    25.0,
+    50.0
+   ],
+   "params": {
+    "bin_sizes_ms": [
+     1.0,
+     5.0,
+     10.0,
+     50.0,
+     100.0
+    ]
+   },
+   "definition_md": "Pearson correlation between the binned spike-count sequences of original and reconstruction, per unit, averaged over bin widths of 1, 5, 10, 25 and 50 ms.",
+   "formula_latex": "\\rho_\\Delta=\\operatorname{corr}\\!\\bigl(c^{(\\Delta)}_{x},\\,c^{(\\Delta)}_{\\hat x}\\bigr)",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/spike_detection.py::SpikeCountCorrelation",
+   "config_path": "ntt/config/evaluation/metrics/spike_count_correlation.yaml",
+   "viewer_columns": [
+    "temporal_fidelity/spike_count_correlation",
+    "temporal_fidelity/spike_count_correlation_10ms",
+    "temporal_fidelity/spike_count_correlation_25ms",
+    "temporal_fidelity/spike_count_correlation_50ms",
+    "temporal_fidelity/spike_count_correlation_5ms"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.6",
+   "has_demo": true,
+   "notes": "Config bin sizes: [1, 5, 10, 50, 100] ms; viewer columns: 1 (base), 5, 10, 25, 50 ms."
+  },
+  {
+   "id": "mutual_information",
+   "display_name": "Normalized mutual information",
+   "paper_name": "Mutual information",
+   "axis": "single_neuron_recon",
+   "code_category": "temporal_fidelity",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "",
+   "level": "per_unit",
+   "timescales_ms": [
+    5.0,
+    10.0,
+    25.0,
+    50.0
+   ],
+   "params": {
+    "bin_sizes_ms": [
+     1.0,
+     5.0,
+     10.0,
+     50.0,
+     100.0
+    ],
+    "min_samples": 50,
+    "unreliable_if_sample_to_cell_ratio_below": 5
+   },
+   "definition_md": "Entropy-normalized mutual information between binned spike counts of original and reconstruction, estimated from a contingency table with the Miller–Madow bias correction and averaged over bin sizes of 1, 5, 10, 25 and 50 ms. We mark it NaN when the sample-to-occupied-cell ratio falls below five.",
+   "formula_latex": "\\mathrm{NMI}=\\frac{\\mathrm{MI}(x,\\hat x)}{H(x)}\\in[0,1]",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/information.py::MutualInformation",
+   "config_path": "ntt/config/evaluation/metrics/mutual_information.yaml",
+   "viewer_columns": [
+    "temporal_fidelity/mutual_information",
+    "temporal_fidelity/mutual_information_10ms",
+    "temporal_fidelity/mutual_information_25ms",
+    "temporal_fidelity/mutual_information_50ms",
+    "temporal_fidelity/mutual_information_5ms"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.7",
+   "has_demo": true,
+   "notes": "Config bin sizes: [1, 5, 10, 50, 100] ms."
+  },
+  {
+   "id": "isi_divergence",
+   "display_name": "ISI divergence",
+   "paper_name": "ISI divergence",
+   "axis": "single_neuron_recon",
+   "code_category": "single_unit_statistics",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "ms",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {
+    "isi_smoothing_kernel": 1
+   },
+   "definition_md": "1-Wasserstein (earth mover's) distance between the empirical inter-spike-interval distributions of original and reconstruction, per unit. Requires fine-resolution spike data.",
+   "formula_latex": "W_1(P_{\\mathrm{ISI}},\\hat P_{\\mathrm{ISI}})=\\int_0^\\infty\\left|F_{\\mathrm{ISI}}(s)-\\hat F_{\\mathrm{ISI}}(s)\\right|\\,ds",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/single_unit.py::ISIDistributionDivergence",
+   "config_path": "ntt/config/evaluation/metrics/isi_divergence.yaml",
+   "viewer_columns": [
+    "single_unit_statistics/isi_divergence"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.8",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "cv_error",
+   "display_name": "ISI CV error",
+   "paper_name": "ISI CV error",
+   "axis": "single_neuron_recon",
+   "code_category": "single_unit_statistics",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Absolute error in the global coefficient of variation of inter-spike intervals.",
+   "formula_latex": "\\mathrm{CV}=\\frac{\\operatorname{std}(\\mathrm{ISI})}{\\operatorname{mean}(\\mathrm{ISI})},\\qquad \\mathrm{CVE}=|\\mathrm{CV}_x-\\mathrm{CV}_{\\hat x}|",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/single_unit.py::CoefficientOfVariation",
+   "config_path": "ntt/config/evaluation/metrics/isi_cv_error.yaml",
+   "viewer_columns": [
+    "single_unit_statistics/isi_cv_error"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.9",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "cv2_error",
+   "display_name": "ISI CV2 error",
+   "paper_name": "ISI CV$_2$ error",
+   "axis": "single_neuron_recon",
+   "code_category": "single_unit_statistics",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "",
+   "level": "per_unit",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Absolute error in the local irregularity statistic CV2, which compares adjacent ISIs and is therefore insensitive to slow rate fluctuations.",
+   "formula_latex": "\\mathrm{CV}_2=\\frac{1}{N-1}\\sum_{i=1}^{N-1}\\frac{2\\,|\\mathrm{ISI}_{i+1}-\\mathrm{ISI}_i|}{\\mathrm{ISI}_{i+1}+\\mathrm{ISI}_i},\\qquad \\mathrm{CV}_2\\text{E}=|\\mathrm{CV}_{2,x}-\\mathrm{CV}_{2,\\hat x}|",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/single_unit.py::CV2LocalIrregularity",
+   "config_path": "ntt/config/evaluation/metrics/isi_cv2_error.yaml",
+   "viewer_columns": [
+    "single_unit_statistics/isi_cv2_error"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.10",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "fano_factor_error",
+   "display_name": "Fano factor error",
+   "paper_name": "Fano factor error",
+   "axis": "single_neuron_recon",
+   "code_category": "single_unit_statistics",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "",
+   "level": "per_unit",
+   "timescales_ms": [
+    5.0,
+    10.0,
+    25.0,
+    50.0
+   ],
+   "params": {
+    "fano_bin_size_ms": 100.0
+   },
+   "definition_md": "Per-unit absolute error of the Fano factor (variance over mean of binned spike counts), averaged over window sizes of 1, 5, 10, 25 and 50 ms. F = 1 for Poisson, < 1 for sub-Poisson regularity, > 1 for bursty/over-dispersed firing.",
+   "formula_latex": "F=\\frac{\\operatorname{Var}(c)}{\\mathbb{E}[c]},\\qquad \\mathrm{FFE}=|F_x-F_{\\hat x}|",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/single_unit.py::FanoFactorError",
+   "config_path": "ntt/config/evaluation/metrics/fano_factor_error.yaml",
+   "viewer_columns": [
+    "single_unit_statistics/fano_factor_error",
+    "single_unit_statistics/fano_factor_error_10ms",
+    "single_unit_statistics/fano_factor_error_25ms",
+    "single_unit_statistics/fano_factor_error_50ms",
+    "single_unit_statistics/fano_factor_error_5ms"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.11",
+   "has_demo": true,
+   "notes": "Config default: a single 100 ms window. The appendix table of population-tokenizer reconstruction (10 ms bins) reports it at 10 and 50 ms."
+  },
+  {
+   "id": "acg_correlation",
+   "display_name": "Autocorrelogram correlation",
+   "paper_name": "Autocorrelogram (ACG) correlation",
+   "axis": "single_neuron_recon",
+   "code_category": "single_unit_statistics",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "per_unit",
+   "timescales_ms": [
+    5.0,
+    10.0
+   ],
+   "params": {
+    "correlogram_bin_size_ms": 1.0,
+    "correlogram_max_lag_ms": 100.0,
+    "acg_smoothing_kernel": 1
+   },
+   "definition_md": "Pearson correlation between the per-unit autocorrelograms of original and reconstruction, computed from binned counts at 1, 5 and 10 ms resolution out to ±100 bins (±100, ±500 and ±1000 ms).",
+   "formula_latex": "\\mathrm{ACG}_x(\\ell)=\\sum_t x_t\\,x_{t+\\ell},\\quad |\\ell|\\le 100\\,\\Delta,\\ \\Delta\\in\\{1,5,10\\}\\,\\mathrm{ms};\\qquad \\rho_{\\mathrm{ACG}}=\\operatorname{corr}\\bigl(\\mathrm{ACG}_x,\\mathrm{ACG}_{\\hat x}\\bigr)",
+   "poisson_floor_defined": true,
+   "in_aggregate": "sn_recon",
+   "code_path": "ntt/src/ntt/evaluation/metrics/single_unit.py::ACGCorrelation",
+   "config_path": "ntt/config/evaluation/metrics/acg_correlation.yaml",
+   "viewer_columns": [
+    "single_unit_statistics/acg_correlation",
+    "single_unit_statistics/acg_correlation_10ms",
+    "single_unit_statistics/acg_correlation_5ms"
+   ],
+   "paper_section": "Appendix A.1 Single-neuron reconstruction statistics / A.1.12",
+   "has_demo": true,
+   "notes": "Also the readout for latent-corruption robustness."
+  },
+  {
+   "id": "subspace_overlap",
+   "display_name": "Subspace overlap",
+   "paper_name": "Subspace overlap",
+   "axis": "population_stats",
+   "code_category": "population_structure",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "",
+   "level": "population",
+   "timescales_ms": [
+    5.0,
+    10.0
+   ],
+   "params": {
+    "pca_n_components": 20,
+    "population_bin_size_ms": 10.0,
+    "subspace_overlap_measure": "chordal"
+   },
+   "definition_md": "Chordal overlap of the principal angles between the top-K PCA subspaces of original and reconstructed population activity (K = 20), averaged over population bins of 1, 5 and 10 ms. We use the chordal form 1 − sqrt((1/K) Σ sin²θ) in place of the mean cosine of the angles, which saturates near perfect overlap.",
+   "formula_latex": "V_1^{\\top}V_2=U\\Sigma V^{\\top},\\quad \\theta_i=\\arccos\\sigma_i,\\qquad \\mathrm{SO}=1-\\sqrt{\\frac{1}{K}\\sum_{i=1}^{K}\\sin^2\\theta_i}",
+   "poisson_floor_defined": true,
+   "in_aggregate": "pop_stats",
+   "code_path": "ntt/src/ntt/evaluation/metrics/population.py::SubspaceOverlap",
+   "config_path": "ntt/config/evaluation/metrics/subspace_overlap.yaml",
+   "viewer_columns": [
+    "population_structure/subspace_overlap",
+    "population_structure/subspace_overlap_10ms",
+    "population_structure/subspace_overlap_5ms"
+   ],
+   "paper_section": "Appendix A.2 Population firing statistics / A.2.1",
+   "has_demo": true,
+   "notes": "Config default: a single 10 ms bin."
+  },
+  {
+   "id": "ccg_correlation",
+   "display_name": "Cross-correlogram correlation",
+   "paper_name": "Cross-correlogram (CCG) correlation",
+   "axis": "population_stats",
+   "code_category": "population_structure",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "per_pair",
+   "timescales_ms": [
+    5.0,
+    10.0
+   ],
+   "params": {
+    "correlogram_bin_size_ms": 1.0,
+    "correlogram_max_lag_ms": 100.0,
+    "max_pairs_to_compute": 50
+   },
+   "definition_md": "Pearson correlation between original and reconstructed pairwise cross-correlograms for a sampled set of 50 neuron pairs (1, 5 and 10 ms bins, lags up to ±100 bins), averaged over pairs per session, then over sessions and bin sizes.",
+   "formula_latex": "\\mathrm{CCG}_{uv}(\\ell)=\\sum_t x_{u,t}\\,x_{v,t+\\ell};\\qquad \\rho_{\\mathrm{CCG}}=\\frac{1}{|\\mathcal P|}\\sum_{(u,v)\\in\\mathcal P}\\operatorname{corr}\\bigl(\\mathrm{CCG}_{uv},\\widehat{\\mathrm{CCG}}_{uv}\\bigr)",
+   "poisson_floor_defined": true,
+   "in_aggregate": "pop_stats",
+   "code_path": "ntt/src/ntt/evaluation/metrics/pairwise.py::CCGCorrelation",
+   "config_path": "ntt/config/evaluation/metrics/ccg_correlation.yaml",
+   "viewer_columns": [
+    "population_structure/ccg_correlation",
+    "population_structure/ccg_correlation_10ms",
+    "population_structure/ccg_correlation_5ms"
+   ],
+   "paper_section": "Appendix A.2 Population firing statistics / A.2.2",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "connectivity_f1",
+   "display_name": "Functional-connectivity F1",
+   "paper_name": "Functional-connectivity F1",
+   "axis": "population_stats",
+   "code_category": "population_structure",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "",
+   "level": "population",
+   "timescales_ms": [],
+   "params": {
+    "ccg_significance_threshold": 3.0,
+    "correlogram_bin_size_ms": 1.0,
+    "correlogram_max_lag_ms": 100.0,
+    "max_pairs_to_compute": 50
+   },
+   "definition_md": "A unit pair is 'functionally connected' if its CCG has a peak with |z| above 3. The metric is the F1 between the connected-pair sets identified from original and reconstruction.",
+   "formula_latex": "\\mathcal C_x=\\{(u,v):\\max_\\ell |z_{uv}(\\ell)|>3\\},\\qquad \\mathrm{F1}=\\frac{2|\\mathcal C_x\\cap\\mathcal C_{\\hat x}|}{2|\\mathcal C_x\\cap\\mathcal C_{\\hat x}|+|\\mathcal C_x\\setminus\\mathcal C_{\\hat x}|+|\\mathcal C_{\\hat x}\\setminus\\mathcal C_x|}",
+   "poisson_floor_defined": true,
+   "in_aggregate": "pop_stats",
+   "code_path": "ntt/src/ntt/evaluation/metrics/pairwise.py::FunctionalConnectivityF1",
+   "config_path": "ntt/config/evaluation/metrics/functional_connectivity_f1.yaml",
+   "viewer_columns": [
+    "population_structure/functional_connectivity_f1"
+   ],
+   "paper_section": "Appendix A.2 Population firing statistics / A.2.3",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "population_coupling",
+   "display_name": "Population coupling preservation",
+   "paper_name": "Population coupling preservation",
+   "axis": "population_stats",
+   "code_category": "population_structure",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "CCC",
+   "level": "population",
+   "timescales_ms": [],
+   "params": {
+    "population_bin_size_ms": 1.0,
+    "coupling_agreement": "ccc"
+   },
+   "definition_md": "Following Okun et al. (2015), each neuron's population coupling is its correlation with the population-summed activity excluding itself. The metric is the concordance correlation coefficient between the coupling vectors of original and reconstruction, averaged over 1 and 5 ms bins.",
+   "formula_latex": "c_u=\\operatorname{corr}\\bigl(x_u,\\textstyle\\sum_{v\\neq u}x_v\\bigr),\\qquad \\mathrm{PCP}=\\operatorname{CCC}(c,\\hat c)",
+   "poisson_floor_defined": true,
+   "in_aggregate": "pop_stats",
+   "code_path": "ntt/src/ntt/evaluation/metrics/population.py::PopulationCouplingPreservation",
+   "config_path": "ntt/config/evaluation/metrics/population_coupling_preservation.yaml",
+   "viewer_columns": [
+    "population_structure/population_coupling_preservation",
+    "population_structure/population_coupling_preservation_5ms"
+   ],
+   "paper_section": "Appendix A.2 Population firing statistics / A.2.4",
+   "has_demo": true,
+   "notes": "Config pins the bin to 1 ms; the paper averages over 1 and 5 ms."
+  },
+  {
+   "id": "dimensionality_error",
+   "display_name": "Participation-ratio error",
+   "paper_name": "Participation ratio error",
+   "axis": "population_stats",
+   "code_category": "population_structure",
+   "desiderata": [
+    1
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "",
+   "level": "population",
+   "timescales_ms": [],
+   "params": {
+    "population_bin_size_ms": 10.0
+   },
+   "definition_md": "Absolute error of the participation ratio of the population covariance, a continuous scale-invariant estimate of effective linear dimensionality.",
+   "formula_latex": "\\mathrm{PR}=\\frac{\\left(\\sum_i\\lambda_i\\right)^2}{\\sum_i\\lambda_i^2},\\qquad \\mathrm{PRE}=|\\mathrm{PR}_x-\\mathrm{PR}_{\\hat x}|",
+   "poisson_floor_defined": true,
+   "in_aggregate": "pop_stats",
+   "code_path": "ntt/src/ntt/evaluation/metrics/population.py::PopulationDimensionality",
+   "config_path": "ntt/config/evaluation/metrics/participation_ratio_error.yaml",
+   "viewer_columns": [
+    "population_structure/participation_ratio_error",
+    "population_structure/participation_ratio_error_10ms",
+    "population_structure/participation_ratio_error_5ms"
+   ],
+   "paper_section": "Appendix A.2 Population firing statistics / A.2.5",
+   "has_demo": true,
+   "notes": "Registered name dimensionality_error; we aggregate it at 1, 5 and 10 ms bins."
+  },
+  {
+   "id": "population_structure_preservation",
+   "display_name": "Population RSA",
+   "paper_name": "Population RSA (latent-space structure preservation)",
+   "axis": "latent_robustness",
+   "code_category": "latent_quality",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Spearman ρ",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "input_metric": "correlation",
+    "latent_metric": "euclidean",
+    "comparison_method": "spearman",
+    "max_samples": 100,
+    "smoothing_sigma_bins": 25
+   },
+   "definition_md": "Representational similarity analysis over time windows: we compare an RDM over windows in input space (concatenated, Gaussian-smoothed spike counts, correlation distance) with one in latent space (flattened per-window latents, Euclidean) by the Spearman correlation of their upper triangles.",
+   "formula_latex": "\\mathrm{RSA}=\\operatorname{corr}_{\\text{Spearman}}\\!\\bigl(\\operatorname{vec}_{i<j}(M_x),\\operatorname{vec}_{i<j}(M_z)\\bigr),\\quad M_{ij}=d(X_{i,:},X_{j,:})",
+   "poisson_floor_defined": true,
+   "in_aggregate": "latent",
+   "code_path": "ntt/src/ntt/evaluation/metrics/structure_preservation.py::PopulationStructurePreservation",
+   "config_path": "ntt/config/evaluation/metrics/population_structure_preservation.yaml",
+   "viewer_columns": [
+    "latent_quality/population_structure_preservation"
+   ],
+   "paper_section": "Appendix A.7 Robustness and signal fidelity of tokens / A.7.4",
+   "has_demo": true,
+   "notes": "Paper: subsample to N_max = 200 entities; config max_samples 100. Sessions with < 10 windows return NaN. The 'Pop. RSA' column of the appendix table of latent structure and robustness metrics."
+  },
+  {
+   "id": "per_unit_structure_preservation",
+   "display_name": "Single-neuron RSA",
+   "paper_name": "Single-neuron RSA",
+   "axis": "latent_robustness",
+   "code_category": "latent_quality",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Spearman ρ",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "input_metric": "correlation",
+    "latent_metric": "euclidean",
+    "comparison_method": "spearman",
+    "max_samples": 100,
+    "smoothing_sigma_bins": 25
+   },
+   "definition_md": "RSA over neurons: tests whether neurons whose temporal activity patterns were similar in input space remain similar in latent space. It applies only to per-neuron tokenizers whose latent has a neuron axis and is NaN for population tokenizers.",
+   "formula_latex": "\\mathrm{RSA}_{\\text{SN}}=\\operatorname{corr}_{\\text{Spearman}}\\!\\bigl(\\operatorname{vec}_{u<v}(M^{U\\times U}_x),\\operatorname{vec}_{u<v}(M^{U\\times U}_z)\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": "latent",
+   "code_path": "ntt/src/ntt/evaluation/metrics/structure_preservation.py::PerUnitStructurePreservation",
+   "config_path": "ntt/config/evaluation/metrics/per_unit_structure_preservation.yaml",
+   "viewer_columns": [
+    "latent_quality/per_unit_structure_preservation"
+   ],
+   "paper_section": "Appendix A.7 Robustness and signal fidelity of tokens / A.7.4",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "knn_neighborhood_overlap",
+   "display_name": "k-NN neighborhood overlap",
+   "paper_name": "$k$-NN neighborhood overlap",
+   "axis": "latent_robustness",
+   "code_category": "latent_quality",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "fraction",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Fraction of each entity's k nearest neighbors (under the input RDM) that are also among its k nearest neighbors under the latent RDM, as a function of k. The RSA pipeline returns it as diagnostic metadata rather than a scalar score.",
+   "formula_latex": "\\mathrm{NO}(k)=\\frac{1}{N}\\sum_i\\frac{|\\mathcal N_k^{x}(i)\\cap\\mathcal N_k^{z}(i)|}{k}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/structure_preservation.py::neighborhood_preservation",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix A.7 Robustness and signal fidelity of tokens / A.7.4 (subsampling and reliability)",
+   "has_demo": true,
+   "notes": "Section 3 lists it as one of the latent-structure measures; it is not a scalar column in the viewer."
+  },
+  {
+   "id": "repeats_snr",
+   "display_name": "Repeat-trial SNR",
+   "paper_name": "Signal-to-noise ratio based on stimulus repeats",
+   "axis": "latent_robustness",
+   "code_category": "latent_quality",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "ratio",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "grouping_field": "image_id",
+    "session": "cowley_v4_compact_2024 / PE_201018",
+    "repeats_per_image": "11-12"
+   },
+   "definition_md": "Signal variance (variance across stimulus-mean token sequences, corrected for finite-repeat bias) over noise variance (mean within-stimulus variance across repeats) in latent space, on a stimulus-locked session with repeated images.",
+   "formula_latex": "\\mathrm{SNR}=\\frac{\\sigma^2_{\\mathrm{sig}}}{\\sigma^2_{\\mathrm{noise}}},\\qquad \\sigma^2_{\\mathrm{sig}}=\\max\\!\\Bigl(0,\\;\\sigma^2_{\\mathrm{sig,raw}}-\\sigma^2_{\\mathrm{noise}}\\cdot\\frac{1}{S}\\sum_{i=1}^{S}\\frac{1}{R_i}\\Bigr)",
+   "poisson_floor_defined": true,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/repeats.py::RepeatsSNR",
+   "config_path": "ntt/config/evaluation/metrics/repeats_snr.yaml",
+   "viewer_columns": [
+    "latent_snr/repeats_snr"
+   ],
+   "paper_section": "Appendix A.7 Robustness and signal fidelity of tokens / A.7.1",
+   "has_demo": true,
+   "notes": "The 'SNR' column of the appendix table of latent structure and robustness metrics."
+  },
+  {
+   "id": "robustness_input",
+   "display_name": "Input-corruption robustness",
+   "paper_name": "Input-corruption robustness",
+   "axis": "latent_robustness",
+   "code_category": "latent_quality",
+   "desiderata": [
+    2,
+    3
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "normalized squared token displacement",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "n_replicas": 10,
+    "corruptions": {
+     "window_shift": {
+      "max_shift_ms": [
+       5.0,
+       3.0,
+       1.0,
+       0.0
+      ]
+     },
+     "jitter": {
+      "k_ms": [
+       0.0,
+       1.0,
+       3.0
+      ],
+      "p": 0.2
+     },
+     "drop_and_add": {
+      "fraction": [
+       0.0,
+       0.02,
+       0.05
+      ]
+     },
+     "drop_neurons": {
+      "fraction": [
+       0.0,
+       0.15
+      ]
+     },
+     "permute_neurons": {}
+    },
+    "max_eval_seconds": 300,
+    "sessions": [
+     "ibl_brainwide_2023 / ibl_witten_17_20200723_ibl_witten_17 (first 5 min)",
+     "c4_dataset_cerebellum_2025 / hausser_18-08-30_YC001_probe1 (first 5 min)",
+     "cowley_v4_compact_2024 / PE_201014 (first 5 min)",
+     "perich_miller_population_2018 / t_20130830_random_target_reaching (first 5 min)"
+    ]
+   },
+   "definition_md": "Mean squared Euclidean distance between the latents of clean and corrupted inputs, normalized by the joint token variance of the session, averaged over 10 random corruptions per type and over the first 5 minutes of four test sessions (IBL, C4 cerebellum, Cowley V4, Perich–Miller random-target reaching). Corruptions: window shifts of up to 3 ms, jittering 20% of spikes by up to 1 ms, and adding and removing 2% of spikes. The Latent Rob. axis averages the distance over the three corruptions into d and maps it to the soft retention 1/(1+d).",
+   "formula_latex": "\\varepsilon=\\frac{\\frac{1}{W}\\sum_{w=1}^{W}\\frac{1}{T_w}\\sum_{t=1}^{T_w}\\|z^t_{w,c}-z^t_{w,0}\\|_2^2}{\\sigma^2_{\\mathrm{joint}}},\\qquad s=\\frac{1}{1+d},\\quad d=\\text{mean of }\\varepsilon\\text{ over the three corruptions}",
+   "poisson_floor_defined": false,
+   "in_aggregate": "latent",
+   "code_path": "ntt/src/ntt/evaluation/metrics/robustness_input.py::InputCorruptionRobustness",
+   "config_path": "ntt/config/evaluation/metrics/robustness_input.yaml",
+   "viewer_columns": [
+    "robustness/robustness_input/drop_and_add|fraction=0.0",
+    "robustness/robustness_input/drop_and_add|fraction=0.02",
+    "robustness/robustness_input/drop_and_add|fraction=0.05",
+    "robustness/robustness_input/drop_neurons|fraction=0.0",
+    "robustness/robustness_input/drop_neurons|fraction=0.15",
+    "robustness/robustness_input/jitter|k_ms=0.0|p=0.2",
+    "robustness/robustness_input/jitter|k_ms=1.0|p=0.2",
+    "robustness/robustness_input/jitter|k_ms=3.0|p=0.2",
+    "robustness/robustness_input/permute_neurons",
+    "robustness/robustness_input/window_shift|max_shift_ms=0.0",
+    "robustness/robustness_input/window_shift|max_shift_ms=1.0",
+    "robustness/robustness_input/window_shift|max_shift_ms=3.0",
+    "robustness/robustness_input/window_shift|max_shift_ms=5.0",
+    "robustness/robustness_input_per_dim/drop_and_add|fraction=0.0",
+    "robustness/robustness_input_per_dim/drop_and_add|fraction=0.02",
+    "robustness/robustness_input_per_dim/drop_and_add|fraction=0.05",
+    "robustness/robustness_input_per_dim/drop_neurons|fraction=0.0",
+    "robustness/robustness_input_per_dim/drop_neurons|fraction=0.15",
+    "robustness/robustness_input_per_dim/jitter|k_ms=0.0|p=0.2",
+    "robustness/robustness_input_per_dim/jitter|k_ms=1.0|p=0.2",
+    "robustness/robustness_input_per_dim/jitter|k_ms=3.0|p=0.2",
+    "robustness/robustness_input_per_dim/permute_neurons",
+    "robustness/robustness_input_per_dim/window_shift|max_shift_ms=0.0",
+    "robustness/robustness_input_per_dim/window_shift|max_shift_ms=1.0",
+    "robustness/robustness_input_per_dim/window_shift|max_shift_ms=3.0",
+    "robustness/robustness_input_per_dim/window_shift|max_shift_ms=5.0"
+   ],
+   "paper_section": "Appendix A.7 Robustness and signal fidelity of tokens / A.7.2",
+   "has_demo": true,
+   "notes": "The config sweep is wider than the paper text (shift up to 5 ms, jitter 3 ms, drop/add 5%, drop_neurons 15%, permute_neurons); the result browser carries each level as its own column plus a per-dimension variant. The paper scores the three corruptions above."
+  },
+  {
+   "id": "robustness_latent",
+   "display_name": "Latent-corruption robustness",
+   "paper_name": "Latent-space corruption robustness",
+   "axis": "latent_robustness",
+   "code_category": "latent_quality",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "ACG correlation",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "epsilons": [
+     0.0,
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0
+    ],
+    "n_samples_per_epsilon": 10,
+    "noise_distribution": "gaussian",
+    "n_eval_windows": 300,
+    "paper_epsilon": 0.1,
+    "paper_windows": "up to 300 x 1 s"
+   },
+   "definition_md": "We perturb latents (pre-discretization for discrete tokenizers) with Gaussian noise of standard deviation 0.1 × the per-dimension token standard deviation, decode, and report the ACG correlation between unperturbed and perturbed reconstructions (we average the ACGs of up to 300 one-second windows before correlating). We use the same four sessions as for input-corruption robustness.",
+   "formula_latex": "\\tilde z_i=z_i+\\eta_i,\\quad \\eta_i\\sim\\mathcal N\\!\\bigl(0,\\;(0.1\\,\\sigma_{i,\\mathrm{tok}})^2\\bigr);\\qquad \\rho_{\\mathrm{lat}}=\\operatorname{corr}\\bigl(\\overline{\\mathrm{ACG}}(D(z)),\\overline{\\mathrm{ACG}}(D(\\tilde z))\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": "latent",
+   "code_path": "ntt/src/ntt/evaluation/metrics/robustness_latent.py::evaluate_pair",
+   "config_path": "ntt/config/evaluation/metrics/robustness_latent.yaml",
+   "viewer_columns": [
+    "robustness_latent/acg_correlation/eps_0",
+    "robustness_latent/acg_correlation/eps_0.01",
+    "robustness_latent/acg_correlation/eps_0.03",
+    "robustness_latent/acg_correlation/eps_0.1",
+    "robustness_latent/acg_correlation/eps_0.3",
+    "robustness_latent/acg_correlation/eps_1",
+    "robustness_latent/acg_correlation_10ms/eps_0",
+    "robustness_latent/acg_correlation_10ms/eps_0.01",
+    "robustness_latent/acg_correlation_10ms/eps_0.03",
+    "robustness_latent/acg_correlation_10ms/eps_0.1",
+    "robustness_latent/acg_correlation_10ms/eps_0.3",
+    "robustness_latent/acg_correlation_10ms/eps_1",
+    "robustness_latent/acg_correlation_5ms/eps_0",
+    "robustness_latent/acg_correlation_5ms/eps_0.01",
+    "robustness_latent/acg_correlation_5ms/eps_0.03",
+    "robustness_latent/acg_correlation_5ms/eps_0.1",
+    "robustness_latent/acg_correlation_5ms/eps_0.3",
+    "robustness_latent/acg_correlation_5ms/eps_1",
+    "robustness_latent/binned_rate_difference/eps_0",
+    "robustness_latent/binned_rate_difference/eps_0.01",
+    "robustness_latent/binned_rate_difference/eps_0.03",
+    "robustness_latent/binned_rate_difference/eps_0.1",
+    "robustness_latent/binned_rate_difference/eps_0.3",
+    "robustness_latent/binned_rate_difference/eps_1",
+    "robustness_latent/ccg_correlation/eps_0",
+    "robustness_latent/ccg_correlation/eps_0.01",
+    "robustness_latent/ccg_correlation/eps_0.03",
+    "robustness_latent/ccg_correlation/eps_0.1",
+    "robustness_latent/ccg_correlation/eps_0.3",
+    "robustness_latent/ccg_correlation/eps_1",
+    "robustness_latent/ccg_correlation_10ms/eps_0",
+    "robustness_latent/ccg_correlation_10ms/eps_0.01",
+    "robustness_latent/ccg_correlation_10ms/eps_0.03",
+    "robustness_latent/ccg_correlation_10ms/eps_0.1",
+    "robustness_latent/ccg_correlation_10ms/eps_0.3",
+    "robustness_latent/ccg_correlation_10ms/eps_1",
+    "robustness_latent/ccg_correlation_5ms/eps_0",
+    "robustness_latent/ccg_correlation_5ms/eps_0.01",
+    "robustness_latent/ccg_correlation_5ms/eps_0.03",
+    "robustness_latent/ccg_correlation_5ms/eps_0.1",
+    "robustness_latent/ccg_correlation_5ms/eps_0.3",
+    "robustness_latent/ccg_correlation_5ms/eps_1",
+    "robustness_latent/fano_factor_error/eps_0",
+    "robustness_latent/fano_factor_error/eps_0.01",
+    "robustness_latent/fano_factor_error/eps_0.03",
+    "robustness_latent/fano_factor_error/eps_0.1",
+    "robustness_latent/fano_factor_error/eps_0.3",
+    "robustness_latent/fano_factor_error/eps_1",
+    "robustness_latent/firing_rate_error/eps_0",
+    "robustness_latent/firing_rate_error/eps_0.01",
+    "robustness_latent/firing_rate_error/eps_0.03",
+    "robustness_latent/firing_rate_error/eps_0.1",
+    "robustness_latent/firing_rate_error/eps_0.3",
+    "robustness_latent/firing_rate_error/eps_1",
+    "robustness_latent/functional_connectivity_f1/eps_0",
+    "robustness_latent/functional_connectivity_f1/eps_0.01",
+    "robustness_latent/functional_connectivity_f1/eps_0.03",
+    "robustness_latent/functional_connectivity_f1/eps_0.1",
+    "robustness_latent/functional_connectivity_f1/eps_0.3",
+    "robustness_latent/functional_connectivity_f1/eps_1",
+    "robustness_latent/mutual_information/eps_0",
+    "robustness_latent/mutual_information/eps_0.01",
+    "robustness_latent/mutual_information/eps_0.03",
+    "robustness_latent/mutual_information/eps_0.1",
+    "robustness_latent/mutual_information/eps_0.3",
+    "robustness_latent/mutual_information/eps_1",
+    "robustness_latent/participation_ratio_error/eps_0",
+    "robustness_latent/participation_ratio_error/eps_0.01",
+    "robustness_latent/participation_ratio_error/eps_0.03",
+    "robustness_latent/participation_ratio_error/eps_0.1",
+    "robustness_latent/participation_ratio_error/eps_0.3",
+    "robustness_latent/participation_ratio_error/eps_1",
+    "robustness_latent/population_coupling_preservation/eps_0",
+    "robustness_latent/population_coupling_preservation/eps_0.01",
+    "robustness_latent/population_coupling_preservation/eps_0.03",
+    "robustness_latent/population_coupling_preservation/eps_0.1",
+    "robustness_latent/population_coupling_preservation/eps_0.3",
+    "robustness_latent/population_coupling_preservation/eps_1",
+    "robustness_latent/smoothed_squared_error/eps_0",
+    "robustness_latent/smoothed_squared_error/eps_0.01",
+    "robustness_latent/smoothed_squared_error/eps_0.03",
+    "robustness_latent/smoothed_squared_error/eps_0.1",
+    "robustness_latent/smoothed_squared_error/eps_0.3",
+    "robustness_latent/smoothed_squared_error/eps_1",
+    "robustness_latent/spike_count_correlation/eps_0",
+    "robustness_latent/spike_count_correlation/eps_0.01",
+    "robustness_latent/spike_count_correlation/eps_0.03",
+    "robustness_latent/spike_count_correlation/eps_0.1",
+    "robustness_latent/spike_count_correlation/eps_0.3",
+    "robustness_latent/spike_count_correlation/eps_1",
+    "robustness_latent/spike_detection_f1/eps_0",
+    "robustness_latent/spike_detection_f1/eps_0.01",
+    "robustness_latent/spike_detection_f1/eps_0.03",
+    "robustness_latent/spike_detection_f1/eps_0.1",
+    "robustness_latent/spike_detection_f1/eps_0.3",
+    "robustness_latent/spike_detection_f1/eps_1",
+    "robustness_latent/subspace_overlap/eps_0",
+    "robustness_latent/subspace_overlap/eps_0.01",
+    "robustness_latent/subspace_overlap/eps_0.03",
+    "robustness_latent/subspace_overlap/eps_0.1",
+    "robustness_latent/subspace_overlap/eps_0.3",
+    "robustness_latent/subspace_overlap/eps_1",
+    "robustness_latent/temporal_precision/eps_0",
+    "robustness_latent/temporal_precision/eps_0.01",
+    "robustness_latent/temporal_precision/eps_0.03",
+    "robustness_latent/temporal_precision/eps_0.1",
+    "robustness_latent/temporal_precision/eps_0.3",
+    "robustness_latent/temporal_precision/eps_1"
+   ],
+   "paper_section": "Appendix A.7 Robustness and signal fidelity of tokens / A.7.3",
+   "has_demo": true,
+   "notes": "The config sweeps six noise levels from 0 to 1 and the full reconstruction metric pack; the paper reports the ε = 0.1 ACG readout."
+  },
+  {
+   "id": "generalization_retention",
+   "display_name": "Generalization retention",
+   "paper_name": "Generalization retention metric",
+   "axis": "generalization",
+   "code_category": "framework",
+   "desiderata": [
+    3
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "ratio",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "reference_tier": "xtime",
+    "held_out_tiers": [
+     "xsession",
+     "xsubject",
+     "xsource"
+    ],
+    "clip": [
+     0,
+     1
+    ],
+    "epsilon": 0.001,
+    "aggregation": "geometric mean",
+    "scored_tier": "xsource"
+   },
+   "definition_md": "For each reconstruction metric and held-out session, the direction-aware ratio of the session's value to the mean over the held-out-time (xT) sessions of its dataset, clipped to [0, 1] and averaged over the sessions of a tier. A cross-source (xSrc) session has no xT session from its dataset, so its reference is the mean over all xT sessions.",
+   "formula_latex": "r_{m,s}=\\frac{x_{m,s}}{b_m(s)}\\;(\\uparrow)\\;\\text{or}\\;\\frac{b_m(s)}{x_{m,s}}\\;(\\downarrow),\\quad \\tilde r_{m,s}=\\min(1,\\max(0,r_{m,s})),\\qquad \\tilde r_{m,t}=\\frac{1}{|\\mathcal S_t(m)|}\\sum_{s\\in\\mathcal S_t(m)}\\tilde r_{m,s}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/generalization.py",
+   "config_path": "ntt/scripts/compute_generalization_score.py",
+   "viewer_columns": [
+    "generalization"
+   ],
+   "paper_section": "Appendix A.6 Generalization retention metric",
+   "has_demo": true,
+   "notes": "Only the xSrc term enters the Generalization axis; we report xS and xSub retention but do not score them."
+  },
+  {
+   "id": "compression_rate",
+   "display_name": "Compression rate",
+   "paper_name": "Compression rate",
+   "axis": "compression",
+   "code_category": "framework",
+   "desiderata": [
+    4
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "× (input bits / output bits)",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "input_bits": "U·T·log2(Δ+1)",
+    "output_bits_discrete": "log2(V) per patch",
+    "output_bits_continuous": "16·D per patch",
+    "arithmetic_coding_reference": 2.1
+   },
+   "definition_md": "Ratio of input bits to output bits per tokenizer patch: input bits U·T·log2(Δ+1) (U neurons, T bins of Δ ms, ≤1 spike/ms), output bits log2 V for discrete codebooks or 16·D for continuous 16-bit latents. The near-optimal lossless rate with arithmetic coding is ≈2.1× in the single-neuron setting.",
+   "formula_latex": "\\text{compression}=\\frac{B_{\\text{in}}}{B_{\\text{out}}},\\qquad B_{\\text{in}}=U\\,T\\log_2(\\Delta+1),\\quad B_{\\text{out}}=\\begin{cases}\\log_2 V&\\text{discrete}\\\\16\\,D&\\text{continuous}\\end{cases}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/compression.py",
+   "config_path": "ntt/scripts/estimate_compression_rate.py",
+   "viewer_columns": [
+    "compression"
+   ],
+   "paper_section": "Appendix A.5 Compression; Appendix B Compression",
+   "has_demo": true,
+   "notes": ""
+  },
+  {
+   "id": "token_dims_per_second",
+   "display_name": "Token dimensions per second",
+   "paper_name": "token_dims_per_second (auxiliary)",
+   "axis": "compression",
+   "code_category": "latent_quality",
+   "desiderata": [
+    4
+   ],
+   "direction": "lower",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "latent values / s / neuron",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Number of latent scalar values emitted per second of input (per neuron for single-neuron tokenizers). An accounting metric that we use for rate–distortion plots and exclude from the generalization retention aggregate.",
+   "formula_latex": "\\mathrm{TDPS}=\\frac{T_{\\text{lat}}\\,D}{W}\\quad[\\text{values}\\cdot\\mathrm{s}^{-1}]",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/compression.py::TokenDimsPerSecond",
+   "config_path": "ntt/config/evaluation/metrics/token_dims_per_second.yaml",
+   "viewer_columns": [
+    "latent_quality/token_dims_per_second"
+   ],
+   "paper_section": "Appendix A.6 (excluded auxiliary metrics)",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "behavioral_regression_cursor_pos",
+   "display_name": "Cursor position R² (linear probe)",
+   "paper_name": "Cursor position $R^2$",
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    null,
+    1
+   ],
+   "unit": "R²",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "target_field": "cursor_pos",
+    "segment_ms": 200,
+    "train_include_phases": [
+     "reach_period",
+     "random_period",
+     "inter_trial",
+     "return_period"
+    ],
+    "eval_include_phases": [
+     "reach_period",
+     "random_period"
+    ],
+    "cv": "3-fold trial-grouped",
+    "regularisation": "GCV-selected ridge"
+   },
+   "definition_md": "We fit a ridge regression from 200 ms segments of concatenated frozen latents to 10 ms cursor position, train it on all phases and score it by R² on reach and random-target phases of valid trials.",
+   "formula_latex": "R^2=1-\\frac{\\sum_t\\|y_t-\\hat y_t\\|^2}{\\sum_t\\|y_t-\\bar y\\|^2}",
+   "poisson_floor_defined": false,
+   "in_aggregate": "decoding",
+   "code_path": "ntt/src/ntt/evaluation/metrics/downstream_prediction.py::BehavioralRegressionMetric",
+   "config_path": "ntt/config/evaluation/metrics/behavioral_regression_cursor_pos.yaml",
+   "viewer_columns": [
+    "downstream_decoding/behavioral_regression_cursor_pos"
+   ],
+   "paper_section": "Appendix D.1 Linear probes",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "behavioral_regression_cursor_vel",
+   "display_name": "Cursor velocity R² (linear probe)",
+   "paper_name": "Cursor velocity $R^2$",
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    null,
+    1
+   ],
+   "unit": "R²",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "target_field": "cursor_vel",
+    "segment_ms": 200,
+    "eval_include_phases": [
+     "reach_period",
+     "random_period"
+    ],
+    "cv": "3-fold trial-grouped"
+   },
+   "definition_md": "As cursor position, with cursor velocity as the regression target.",
+   "formula_latex": "R^2=1-\\frac{\\sum_t\\|v_t-\\hat v_t\\|^2}{\\sum_t\\|v_t-\\bar v\\|^2}",
+   "poisson_floor_defined": false,
+   "in_aggregate": "decoding",
+   "code_path": "ntt/src/ntt/evaluation/metrics/downstream_prediction.py::BehavioralRegressionMetric",
+   "config_path": "ntt/config/evaluation/metrics/behavioral_regression_cursor_vel.yaml",
+   "viewer_columns": [
+    "downstream_decoding/behavioral_regression_cursor_vel"
+   ],
+   "paper_section": "Appendix D.1 Linear probes",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "behavioral_classification_trial_target_id",
+   "display_name": "Trial-target accuracy (probe)",
+   "paper_name": "Trial target ID acc.",
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "accuracy",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "target_field": "trial_target_id",
+    "include_phases": [
+     "reach_period",
+     "random_period"
+    ],
+    "majority_vote_min": 0.75,
+    "max_missing": 0.25,
+    "cv": "3-fold stratified trial-grouped"
+   },
+   "definition_md": "We classify the reach target identity from 200 ms latent segments (majority-vote labels; we drop segments when the majority is below 75% or more than 25% of values are missing).",
+   "formula_latex": "\\mathrm{acc}=\\frac{1}{N}\\sum_i\\mathbb 1[\\hat y_i=y_i]",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/downstream_prediction.py::BehavioralClassificationMetric",
+   "config_path": "ntt/config/evaluation/metrics/behavioral_classification_trial_target_id.yaml",
+   "viewer_columns": [
+    "downstream_decoding/behavioral_classification_trial_target_id"
+   ],
+   "paper_section": "Appendix D.1 Linear probes",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "behavioral_classification_movement_phase",
+   "display_name": "Movement-phase accuracy (probe)",
+   "paper_name": "Movement-phase acc.",
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "accuracy",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "target_field": "movement_phase",
+    "balance_classes": true
+   },
+   "definition_md": "We classify the movement phase (inter-trial, reach, return, random) from latent segments, with balanced classes.",
+   "formula_latex": "\\mathrm{acc}=\\frac{1}{N}\\sum_i\\mathbb 1[\\hat y_i=y_i]",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/downstream_prediction.py::BehavioralClassificationMetric",
+   "config_path": "ntt/config/evaluation/metrics/behavioral_classification_movement_phase.yaml",
+   "viewer_columns": [
+    "downstream_decoding/behavioral_classification_movement_phase"
+   ],
+   "paper_section": "Appendix D.1 Linear probes",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "behavioral_classification_trial_result",
+   "display_name": "Trial-result accuracy (probe)",
+   "paper_name": null,
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "accuracy",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "target_field": "trial_result",
+    "include_phases": [
+     "return_period"
+    ],
+    "filter_values": [
+     0,
+     2
+    ]
+   },
+   "definition_md": "We classify trial outcome (success vs failure) from return-period latent segments. This metric is in the ntt registry; the paper tables do not report it.",
+   "formula_latex": "\\mathrm{acc}=\\frac{1}{N}\\sum_i\\mathbb 1[\\hat y_i=y_i]",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/downstream_prediction.py::BehavioralClassificationMetric",
+   "config_path": "ntt/config/evaluation/metrics/behavioral_classification_trial_result.yaml",
+   "viewer_columns": [],
+   "paper_section": "Appendix D.1 Linear probes",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "behavioral_temporal_decoder_cursor_vel",
+   "display_name": "Cursor velocity R² (small temporal decoder)",
+   "paper_name": null,
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    null,
+    1
+   ],
+   "unit": "R²",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "hidden_channels": 32,
+    "kernel_size": 5,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "num_epochs": 50,
+    "early_stopping_patience": 5,
+    "sample_trial_count": 4
+   },
+   "definition_md": "A small temporal convolutional decoder maps latents to cursor velocity (ntt built-in). It is not the POYO decoder of the paper.",
+   "formula_latex": "R^2=1-\\frac{\\sum_t\\|v_t-\\hat v_t\\|^2}{\\sum_t\\|v_t-\\bar v\\|^2}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/metrics/downstream_prediction.py::BehavioralTemporalDecoderMetric",
+   "config_path": "ntt/config/evaluation/metrics/behavioral_temporal_decoder_cursor_vel.yaml",
+   "viewer_columns": [],
+   "paper_section": "Appendix D.1 Linear probes",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "poyo_r2",
+   "display_name": "POYO cursor-velocity R²",
+   "paper_name": "Temporal decoder (POYO) cursor velocity $R^2$",
+   "axis": "downstream_decoding",
+   "code_category": "downstream_decoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    null,
+    1
+   ],
+   "unit": "R²",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {
+    "decoder": "POYO 1.3M (d = 64, 6 layers, 8 self-attention heads, 2 cross-attention heads)",
+    "sessions": "12 held-out Perich–Miller sessions (6 from monkey C, Chewie, and 6 from monkey T; center-out and random-target reaching)",
+    "seeds": [
+     42,
+     43
+    ],
+    "steps": {
+     "single_session": 3400,
+     "multi_session": 6800,
+     "calibration": 800
+    }
+   },
+   "definition_md": "We trained a POYO-style transformer on frozen tokenizer latents (adapter → decoder cross-attention only; the spike-times baseline keeps encoder cross-attention) and report its stitched held-out R² of cursor velocity, divided by 20 as in POYO. The POYO cell of Table 2 is the mean over 12 Perich–Miller sessions, six from monkey C (Chewie) and six from monkey T, with center-out and random-target reaching.",
+   "formula_latex": "R^2=1-\\frac{\\sum_t\\|v_t-\\hat v_t\\|^2}{\\sum_t\\|v_t-\\bar v\\|^2},\\qquad v=v_{\\text{cursor}}/20",
+   "poisson_floor_defined": false,
+   "in_aggregate": "decoding",
+   "code_path": "ntt-downstream/src/ntt_downstream/decoding/",
+   "config_path": null,
+   "viewer_columns": [
+    "decoding/test_r2",
+    "downstream_decoding"
+   ],
+   "paper_section": "Appendix D.2 Temporal decoder (POYO); Appendix B Decoding",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "encoding_nc_r2",
+   "display_name": "Noise-corrected R² (encoding)",
+   "paper_name": "Noise-corrected response fit $R^2_{\\mathrm{NC}}$",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    null,
+    1
+   ],
+   "unit": "R²",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Pospisil & Bair ER estimator of the squared correlation between predicted conditional-mean responses and recorded single-trial responses, corrected for trial-to-trial noise; we compute it per neuron on validation images with repeats, then average.",
+   "formula_latex": "",
+   "poisson_floor_defined": false,
+   "in_aggregate": "encoding",
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/final_eval.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix E.6 Metrics and aggregation",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "encoding_rate_pearson",
+   "display_name": "Rate Pearson (encoding)",
+   "paper_name": "Rate Pearson",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Cross-image Pearson correlation between predicted and observed time-summed responses, per neuron.",
+   "formula_latex": "r_{\\text{rate}}=\\operatorname{corr}_{\\text{images}}\\bigl(\\textstyle\\sum_t\\hat r_t(x),\\;\\sum_t y_t\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/final_eval.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix E.6 Metrics and aggregation",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "encoding_temp_pearson",
+   "display_name": "Temporal Pearson (encoding)",
+   "paper_name": "Temporal Pearson",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Per-image Pearson correlation between predicted and observed response time courses, averaged over images.",
+   "formula_latex": "r_{\\text{temp}}=\\frac{1}{S}\\sum_s\\operatorname{corr}_t\\bigl(\\hat r_{s,t},\\,y_{s,t}\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/final_eval.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix E.6 Metrics and aggregation",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "encoding_rate_pearson_psth",
+   "display_name": "PSTH rate correlation",
+   "paper_name": "PSTH rate correlation",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Rate Pearson against repeat-averaged PSTH validation data (the empirical repeat average represents each unique image).",
+   "formula_latex": "r_{\\text{rate,PSTH}}=\\operatorname{corr}_{\\text{images}}\\bigl(\\textstyle\\sum_t\\hat r_t(x),\\;\\sum_t\\bar y_t\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/final_eval.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix E.6 Metrics and aggregation",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "encoding_temp_pearson_psth",
+   "display_name": "PSTH temporal correlation",
+   "paper_name": "PSTH temporal correlation",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Temporal Pearson against repeat-averaged PSTHs. We re-sample tokenizer-decoded responses at 100 Hz before computing the metric, except those of the Wavelet tokenizers, which we score at the data's native 1 ms resolution.",
+   "formula_latex": "r_{\\text{temp,PSTH}}=\\frac{1}{S}\\sum_s\\operatorname{corr}_t\\bigl(\\hat r_{s,t},\\,\\bar y_{s,t}\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/final_eval.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix E.6 Metrics and aggregation",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "tokenizer_roundtrip_temporal_r",
+   "display_name": "Roundtrip temporal correlation",
+   "paper_name": "Roundtrip temporal correlation",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Correlation between the time course of a recorded response and its reconstruction through the frozen tokenizer (decode(encode(y))), bypassing any encoding model; measures the tokenizer ceiling for PSTH prediction.",
+   "formula_latex": "r_{\\text{rt,temp}}=\\operatorname{corr}_t\\bigl(D(E(y))_t,\\;y_t\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/tokenizer_startup_roundtrip.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix table of downstream encoding (encoding-decoding roundtrip rows); Appendix E.7 Caveat: tokenizer fidelity",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "tokenizer_roundtrip_rate_r",
+   "display_name": "Roundtrip rate correlation",
+   "paper_name": "Roundtrip rate correlation",
+   "axis": "downstream_encoding",
+   "code_category": "downstream_encoding",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Pearson r",
+   "level": "session",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Correlation across trials/images between window counts of the recorded response and of its tokenizer reconstruction.",
+   "formula_latex": "r_{\\text{rt,rate}}=\\operatorname{corr}_{\\text{trials}}\\bigl(\\textstyle\\sum_t D(E(y))_t,\\;\\sum_t y_t\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt-downstream/src/ntt_downstream/encoding/training/tokenizer_startup_roundtrip.py",
+   "config_path": null,
+   "viewer_columns": [],
+   "paper_section": "Appendix table of downstream encoding (encoding-decoding roundtrip rows); Appendix E.7 Caveat: tokenizer fidelity",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "single_neuron_recon",
+   "display_name": "SN Recon",
+   "paper_name": "SN Recon",
+   "axis": "single_neuron_recon",
+   "code_category": "composite",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "normalized score",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Family-weighted mean of normalized scores over the single-neuron reconstruction metrics: spike detection (F1, strict F1, temporal precision), spike-count statistics (firing-rate error, Fano factor error at 1–50 ms, ISI CV, ISI CV2, ISI divergence), temporal fidelity (spike-count correlation and mutual information at 1–50 ms, smoothed squared error at σ = 1–100 ms, binned rate difference) and ACG correlation (1, 5, 10 ms). Each metric family has weight one, whatever its number of bin sizes, and we clip each per-metric score at −1 before averaging. We Poisson-normalize the scores, except firing-rate error, which we score against a reference that gives every unit its population's mean rate. Spike-detection and ISI metrics need spike times, so we omit them for tokenizers with rate outputs.",
+   "formula_latex": "\\tilde m=\\frac{m_{\\text{model}}-m_{\\text{Poisson}}}{m_{\\text{perfect}}-m_{\\text{Poisson}}},\\qquad \\tilde m_{\\text{FRE}}=1-\\frac{m_{\\text{model}}}{m_{\\text{ref}}}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "single_neuron_recon"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "population_stats",
+   "display_name": "Pop. Stats",
+   "paper_name": "Pop. Stats",
+   "axis": "population_stats",
+   "code_category": "composite",
+   "desiderata": [
+    1
+   ],
+   "direction": "higher",
+   "range": [
+    -1,
+    1
+   ],
+   "unit": "Poisson-normalized score",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Family-weighted mean of Poisson-normalized scores over the population-level metrics: CCG correlation (1, 5, 10 ms), functional-connectivity F1, participation-ratio error (1, 5, 10 ms), population coupling preservation (1, 5 ms, where available) and subspace overlap (1, 5, 10 ms). Each metric family has weight one, whatever its number of bin sizes, and we clip each per-metric score at −1 before averaging.",
+   "formula_latex": "\\tilde m=\\frac{m_{\\text{model}}-m_{\\text{Poisson}}}{m_{\\text{perfect}}-m_{\\text{Poisson}}}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "population_stats"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "downstream_decoding",
+   "display_name": "Decoding",
+   "paper_name": "Decoding",
+   "axis": "downstream_decoding",
+   "code_category": "composite",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "R²",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Equal-weighted mean of two cells. POYO is the mean cursor-velocity R² of a POYO-style transformer on the held-out test split of 12 Perich–Miller sessions (six from monkey C, six from monkey T; center-out and random-target reaching). Linear is the mean R² of the ridge probes for cursor velocity and cursor position on the Perich–Miller sessions of the reconstruction evaluation set (monkeys C and J); for the tokenizers with 1 s tokens only velocity enters. For these tokenizers each 1 s decoding window holds a single latent token, so their scores (†) are not directly comparable.",
+   "formula_latex": "\\text{Decoding}=\\tfrac{1}{2}\\bigl(R^2_{\\text{POYO}}+R^2_{\\text{Linear}}\\bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "downstream_decoding",
+    "decoding/test_r2"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "downstream_encoding",
+   "display_name": "Encoding",
+   "paper_name": "Encoding",
+   "axis": "downstream_encoding",
+   "code_category": "composite",
+   "desiderata": [
+    2
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "R²",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Mean noise-corrected R² (R²_NC) of the image-to-response encoding model on the Cowley V4 data: how well responses to held-out images, predicted in the tokenizer's latent space and decoded by its frozen decoder, match the recorded responses.",
+   "formula_latex": "\\text{Encoding}=\\overline{R^2_{\\mathrm{NC}}}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "downstream_encoding",
+    "encoding/nc_r2"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "latent_robustness",
+   "display_name": "Latent Rob.",
+   "paper_name": "Latent Rob.",
+   "axis": "latent_robustness",
+   "code_category": "composite",
+   "desiderata": [
+    2,
+    3
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "[0, 1] score",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Mean of up to four members, each mapped to [0, 1]: population RSA and single-neuron RSA (per-neuron tokenizers only), each as max(ρ, 0); input-corruption retention s = 1/(1+d), where d is the mean normalized latent distance over three corruptions (window shifts of up to 3 ms, 1 ms jitter of 20% of spikes, adding and removing 2% of spikes), so that s = 1 means no degradation; and latent-noise robustness, the ACG correlation between reconstructions from clean and perturbed latents, floored at 0.",
+   "formula_latex": "\\text{Latent Rob.}=\\operatorname{mean}\\Bigl(\\max(\\rho_{\\text{pop RSA}},0),\\ \\max(\\rho_{\\text{SN RSA}},0),\\ \\frac{1}{1+d},\\ \\max(\\rho_{\\text{ACG, latent noise}},0)\\Bigr)",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "latent_robustness"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "generalization",
+   "display_name": "Generalization",
+   "paper_name": "Generalization",
+   "axis": "generalization",
+   "code_category": "composite",
+   "desiderata": [
+    3
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    1
+   ],
+   "unit": "geometric-mean retention",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Geometric mean, over the reconstruction metrics, of the retention on the cross-source (xSrc) tier, the datasets unseen in training. We compare each held-out session with the mean over the held-out-time (xT) sessions of its own dataset (for xSrc sessions, over all of them); the ratio is direction-aware and we clip it to [0, 1], so a score of 1 means no degradation. We report cross-session and cross-subject retention separately but do not score them.",
+   "formula_latex": "G=\\exp\\!\\Bigl(\\frac{1}{|\\mathcal M|}\\sum_{m\\in\\mathcal M}\\log\\max(\\tilde r_{m,\\mathrm{xSrc}},\\epsilon)\\Bigr),\\qquad \\epsilon=10^{-3}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "generalization"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  },
+  {
+   "id": "compression",
+   "display_name": "Compression",
+   "paper_name": "Compression",
+   "axis": "compression",
+   "code_category": "composite",
+   "desiderata": [
+    4
+   ],
+   "direction": "higher",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "×",
+   "level": "run",
+   "timescales_ms": [],
+   "params": {},
+   "definition_md": "Input-to-output bit ratio of the tokenizer (see compression_rate). Values > 1 compress, < 1 expand.",
+   "formula_latex": "\\text{Compression}=\\frac{B_{\\text{in}}}{B_{\\text{out}}}",
+   "poisson_floor_defined": false,
+   "in_aggregate": null,
+   "code_path": "ntt/src/ntt/evaluation/aggregation/",
+   "config_path": "ntt/scripts/analysis/build_aggregation_tables.py",
+   "viewer_columns": [
+    "compression"
+   ],
+   "paper_section": "Appendix B Table 2 metrics details",
+   "has_demo": false,
+   "notes": ""
+  }
+ ]
+}

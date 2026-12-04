@@ -1,0 +1,312 @@
+/* Token palette layer: evaluation-axis hues, token mosaic bands, round data-series marks.
+   Loaded last, after the foundation and page stylesheets. Colors here are UI colors only:
+   chart and figure colors stay in ntt-palette.js.
+
+   An evaluation axis wears one of the site's two guiding hues, by what it measures:
+   - BLUE (data):    does the reconstruction match the recording? single-neuron reconstruction,
+                     population statistics, generalization;
+   - GREEN (tokens): are the tokens useful and compact? decoding, encoding, latent structure, compression.
+
+   Two rules keep the color systems apart:
+   - an evaluation axis is a pastel SQUARE or a tinted ground (chip, card, column header);
+   - a data series (tokenizer family, dataset, held-out tier) is a small saturated ROUND dot.
+
+   Contrast (WCAG): every --ax-*-ink on its --ax-*-bg and on --surface is at least 6:1 in light and 9:1 in dark.
+   The --ax-*-sq squares are decoration next to a text label and never carry meaning alone. */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+:root {
+  --ax-data-sq: #9db7d4;   --ax-data-bg: #edf2f8;   --ax-data-ink: #2b4872;
+  --ax-token-sq: #94d3c6;  --ax-token-bg: #e6f6f2;  --ax-token-ink: #136657;
+  --mosaic-ramp: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='624' height='143'><rect x='0' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='0' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='0' y='104' width='10' height='10' rx='2' opacity='0.46'/><rect x='0' y='130' width='10' height='10' rx='2' opacity='0.46'/><rect x='13' y='0' width='10' height='10' rx='2' opacity='0.46'/><rect x='13' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='13' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='13' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='13' y='65' width='10' height='10' rx='2' opacity='0.46'/><rect x='13' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='13' y='117' width='10' height='10' rx='2' opacity='0.46'/><rect x='13' y='130' width='10' height='10' rx='2' opacity='0.46'/><rect x='26' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='26' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='26' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='26' y='65' width='10' height='10' rx='2' opacity='0.68'/><rect x='26' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='26' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='26' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='26' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='26' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='39' y='39' width='10' height='10' rx='2' opacity='0.68'/><rect x='39' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='39' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='39' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='39' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='39' y='130' width='10' height='10' rx='2' opacity='0.68'/><rect x='52' y='13' width='10' height='10' rx='2' opacity='0.68'/><rect x='52' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='52' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='52' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='52' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='65' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='65' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='65' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='65' y='52' width='10' height='10' rx='2' opacity='0.28'/><rect x='65' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='65' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='78' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='78' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='78' y='39' width='10' height='10' rx='2' opacity='0.46'/><rect x='78' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='78' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='78' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='78' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='78' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='78' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='91' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='91' y='65' width='10' height='10' rx='2' opacity='0.46'/><rect x='91' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='91' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='91' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='104' y='0' width='10' height='10' rx='2' opacity='0.28'/><rect x='104' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='104' y='39' width='10' height='10' rx='2' opacity='0.68'/><rect x='104' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='104' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='104' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='117' y='0' width='10' height='10' rx='2' opacity='0.28'/><rect x='117' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='117' y='39' width='10' height='10' rx='2' opacity='0.46'/><rect x='117' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='117' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='117' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='117' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='130' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='130' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='130' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='130' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='130' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='130' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='130' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='130' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='143' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='143' y='13' width='10' height='10' rx='2' opacity='0.68'/><rect x='143' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='143' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='143' y='52' width='10' height='10' rx='2' opacity='0.28'/><rect x='143' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='143' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='143' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='143' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='156' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='156' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='156' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='156' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='156' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='156' y='78' width='10' height='10' rx='2' opacity='0.46'/><rect x='156' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='156' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='156' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='169' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='169' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='169' y='52' width='10' height='10' rx='2' opacity='0.28'/><rect x='169' y='65' width='10' height='10' rx='2' opacity='0.68'/><rect x='169' y='78' width='10' height='10' rx='2' opacity='0.46'/><rect x='169' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='169' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='169' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='182' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='182' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='182' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='182' y='52' width='10' height='10' rx='2' opacity='0.46'/><rect x='182' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='182' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='182' y='117' width='10' height='10' rx='2' opacity='0.46'/><rect x='195' y='0' width='10' height='10' rx='2' opacity='0.46'/><rect x='195' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='195' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='195' y='52' width='10' height='10' rx='2' opacity='0.28'/><rect x='195' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='195' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='195' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='195' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='195' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='195' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='208' y='0' width='10' height='10' rx='2' opacity='0.28'/><rect x='208' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='208' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='208' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='208' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='208' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='208' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='221' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='221' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='221' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='221' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='221' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='221' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='234' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='234' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='234' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='234' y='78' width='10' height='10' rx='2' opacity='0.46'/><rect x='234' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='234' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='234' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='247' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='247' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='247' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='247' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='247' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='247' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='247' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='247' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='260' y='26' width='10' height='10' rx='2' opacity='0.46'/><rect x='260' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='260' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='260' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='260' y='104' width='10' height='10' rx='2' opacity='0.46'/><rect x='260' y='117' width='10' height='10' rx='2' opacity='0.46'/><rect x='260' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='273' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='273' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='273' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='273' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='273' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='273' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='273' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='273' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='286' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='286' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='286' y='39' width='10' height='10' rx='2' opacity='0.46'/><rect x='286' y='104' width='10' height='10' rx='2' opacity='0.46'/><rect x='286' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='299' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='299' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='312' y='0' width='10' height='10' rx='2' opacity='0.68'/><rect x='312' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='312' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='312' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='312' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='312' y='91' width='10' height='10' rx='2' opacity='0.68'/><rect x='312' y='104' width='10' height='10' rx='2' opacity='0.68'/><rect x='312' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='312' y='130' width='10' height='10' rx='2' opacity='0.46'/><rect x='325' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='325' y='13' width='10' height='10' rx='2' opacity='0.46'/><rect x='325' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='325' y='39' width='10' height='10' rx='2' opacity='0.68'/><rect x='325' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='325' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='325' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='325' y='104' width='10' height='10' rx='2' opacity='0.68'/><rect x='325' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='338' y='13' width='10' height='10' rx='2' opacity='0.68'/><rect x='338' y='26' width='10' height='10' rx='2' opacity='0.46'/><rect x='338' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='338' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='338' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='338' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='338' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='351' y='0' width='10' height='10' rx='2' opacity='0.68'/><rect x='351' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='351' y='65' width='10' height='10' rx='2' opacity='0.68'/><rect x='351' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='351' y='130' width='10' height='10' rx='2' opacity='0.68'/><rect x='364' y='0' width='10' height='10' rx='2' opacity='0.68'/><rect x='364' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='364' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='364' y='39' width='10' height='10' rx='2' opacity='0.46'/><rect x='364' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='364' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='364' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='377' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='377' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='377' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='377' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='377' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='377' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='390' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='390' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='390' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='390' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='390' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='403' y='0' width='10' height='10' rx='2' opacity='0.28'/><rect x='403' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='403' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='403' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='403' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='403' y='91' width='10' height='10' rx='2' opacity='0.46'/><rect x='403' y='104' width='10' height='10' rx='2' opacity='0.68'/><rect x='403' y='130' width='10' height='10' rx='2' opacity='0.46'/><rect x='416' y='0' width='10' height='10' rx='2' opacity='0.68'/><rect x='416' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='416' y='52' width='10' height='10' rx='2' opacity='0.28'/><rect x='416' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='416' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='429' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='429' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='429' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='429' y='52' width='10' height='10' rx='2' opacity='0.46'/><rect x='429' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='442' y='0' width='10' height='10' rx='2' opacity='0.68'/><rect x='442' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='442' y='39' width='10' height='10' rx='2' opacity='0.46'/><rect x='442' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='442' y='65' width='10' height='10' rx='2' opacity='0.46'/><rect x='442' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='442' y='104' width='10' height='10' rx='2' opacity='0.68'/><rect x='442' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='442' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='455' y='13' width='10' height='10' rx='2' opacity='0.28'/><rect x='455' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='455' y='52' width='10' height='10' rx='2' opacity='0.46'/><rect x='455' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='455' y='104' width='10' height='10' rx='2' opacity='0.68'/><rect x='455' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='468' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='468' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='468' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='468' y='104' width='10' height='10' rx='2' opacity='0.46'/><rect x='481' y='39' width='10' height='10' rx='2' opacity='0.13'/><rect x='481' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='481' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='481' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='481' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='481' y='117' width='10' height='10' rx='2' opacity='0.68'/><rect x='481' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='494' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='494' y='26' width='10' height='10' rx='2' opacity='0.68'/><rect x='494' y='78' width='10' height='10' rx='2' opacity='0.46'/><rect x='494' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='494' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='507' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='507' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='507' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='507' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='507' y='117' width='10' height='10' rx='2' opacity='0.68'/><rect x='520' y='0' width='10' height='10' rx='2' opacity='0.68'/><rect x='520' y='13' width='10' height='10' rx='2' opacity='0.68'/><rect x='520' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='520' y='65' width='10' height='10' rx='2' opacity='0.68'/><rect x='520' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='520' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='520' y='104' width='10' height='10' rx='2' opacity='0.28'/><rect x='520' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='533' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='533' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='533' y='39' width='10' height='10' rx='2' opacity='0.28'/><rect x='533' y='52' width='10' height='10' rx='2' opacity='0.28'/><rect x='533' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='533' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='533' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='546' y='13' width='10' height='10' rx='2' opacity='0.13'/><rect x='546' y='26' width='10' height='10' rx='2' opacity='0.28'/><rect x='546' y='117' width='10' height='10' rx='2' opacity='0.28'/><rect x='546' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='559' y='13' width='10' height='10' rx='2' opacity='0.68'/><rect x='559' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='559' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='559' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='559' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='559' y='104' width='10' height='10' rx='2' opacity='0.13'/><rect x='572' y='0' width='10' height='10' rx='2' opacity='0.46'/><rect x='572' y='26' width='10' height='10' rx='2' opacity='0.46'/><rect x='572' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='572' y='78' width='10' height='10' rx='2' opacity='0.28'/><rect x='572' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='572' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='585' y='13' width='10' height='10' rx='2' opacity='0.68'/><rect x='585' y='26' width='10' height='10' rx='2' opacity='0.13'/><rect x='585' y='52' width='10' height='10' rx='2' opacity='0.68'/><rect x='585' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='585' y='91' width='10' height='10' rx='2' opacity='0.28'/><rect x='585' y='130' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='0' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='65' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='78' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='117' width='10' height='10' rx='2' opacity='0.13'/><rect x='598' y='130' width='10' height='10' rx='2' opacity='0.28'/><rect x='611' y='52' width='10' height='10' rx='2' opacity='0.13'/><rect x='611' y='65' width='10' height='10' rx='2' opacity='0.28'/><rect x='611' y='78' width='10' height='10' rx='2' opacity='0.68'/><rect x='611' y='91' width='10' height='10' rx='2' opacity='0.13'/><rect x='611' y='104' width='10' height='10' rx='2' opacity='0.68'/><rect x='611' y='117' width='10' height='10' rx='2' opacity='0.13'/></svg>");
+  --mosaic-hue: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='624' height='143'><rect x='0' y='0' width='10' height='10' rx='2'/><rect x='13' y='78' width='10' height='10' rx='2'/><rect x='26' y='52' width='10' height='10' rx='2'/><rect x='39' y='78' width='10' height='10' rx='2'/><rect x='52' y='65' width='10' height='10' rx='2'/><rect x='52' y='78' width='10' height='10' rx='2'/><rect x='91' y='26' width='10' height='10' rx='2'/><rect x='104' y='91' width='10' height='10' rx='2'/><rect x='117' y='26' width='10' height='10' rx='2'/><rect x='117' y='52' width='10' height='10' rx='2'/><rect x='117' y='117' width='10' height='10' rx='2'/><rect x='130' y='78' width='10' height='10' rx='2'/><rect x='208' y='26' width='10' height='10' rx='2'/><rect x='273' y='65' width='10' height='10' rx='2'/><rect x='286' y='117' width='10' height='10' rx='2'/><rect x='351' y='78' width='10' height='10' rx='2'/><rect x='377' y='117' width='10' height='10' rx='2'/><rect x='390' y='0' width='10' height='10' rx='2'/><rect x='429' y='104' width='10' height='10' rx='2'/><rect x='481' y='13' width='10' height='10' rx='2'/><rect x='494' y='39' width='10' height='10' rx='2'/><rect x='494' y='52' width='10' height='10' rx='2'/><rect x='546' y='78' width='10' height='10' rx='2'/><rect x='546' y='91' width='10' height='10' rx='2'/><rect x='559' y='130' width='10' height='10' rx='2'/></svg>");
+  --mosaic-hues: var(--ax-data-sq);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ax-data-sq: #5e80a7;   --ax-data-bg: #16264a;   --ax-data-ink: #c3d3e5;
+    --ax-token-sq: #45ab99;  --ax-token-bg: #0f302f;  --ax-token-ink: #92decf;
+  }
+}
+:root[data-theme="dark"] {
+  --ax-data-sq: #5e80a7;   --ax-data-bg: #16264a;   --ax-data-ink: #c3d3e5;
+  --ax-token-sq: #45ab99;  --ax-token-bg: #0f302f;  --ax-token-ink: #92decf;
+}
+
+/* 2. AXIS -> HUE (one place; every rule below reads --h-sq / --h-bg / --h-ink) ---------------- */
+/* blue: the axes that compare the reconstruction with the recording */
+[data-axis="single_neuron_recon"], [data-col="single_neuron_recon"], [data-node="recon"], #axis-single_neuron_recon,
+.side a[href="#results-reconstruction"], .side-mobile a[href="#results-reconstruction"],
+[data-axis="population_stats"], [data-col="population_stats"], #axis-population_stats,
+[data-axis="generalization"], [data-col="generalization"], #axis-generalization,
+.side a[href="#results-generalization"], .side-mobile a[href="#results-generalization"] {
+  --h-sq: var(--ax-data-sq); --h-bg: var(--ax-data-bg); --h-ink: var(--ax-data-ink);
+}
+/* green: the axes that score the tokens themselves */
+[data-axis="downstream_decoding"], [data-col="downstream_decoding"], [data-node="decoding"], #axis-downstream_decoding,
+.side a[href="#results-decoding"], .side-mobile a[href="#results-decoding"],
+[data-axis="downstream_encoding"], [data-col="downstream_encoding"], [data-node="encoding"], #axis-downstream_encoding,
+.side a[href="#results-encoding"], .side-mobile a[href="#results-encoding"],
+[data-axis="latent_robustness"], [data-col="latent_robustness"], [data-node="latent"], #axis-latent_robustness,
+.side a[href="#results-latent"], .side-mobile a[href="#results-latent"],
+[data-axis="compression"], [data-col="compression"], #axis-compression,
+.side a[href="#results-compression"], .side-mobile a[href="#results-compression"] {
+  --h-sq: var(--ax-token-sq); --h-bg: var(--ax-token-bg); --h-ink: var(--ax-token-ink);
+}
+
+/* 3. TOKEN MOSAIC ---------------------------------------------------------- */
+/* Page header band: every section except the home page, which keeps its logo mark. */
+.shell {
+  position: relative;
+  isolation: isolate;
+}
+.shell:not([data-section="home"])::before,
+.shell:not([data-section="home"])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 4px);
+  right: 0;
+  width: min(66%, 940px);
+  height: 143px;
+  pointer-events: none;
+  background: var(--royal);
+  -webkit-mask-image: var(--mosaic-ramp), linear-gradient(to bottom, #000 0, transparent 96%), linear-gradient(100deg, transparent 34%, #000 92%);
+  mask-image: var(--mosaic-ramp), linear-gradient(to bottom, #000 0, transparent 96%), linear-gradient(100deg, transparent 34%, #000 92%);
+  -webkit-mask-repeat: repeat-x, no-repeat, no-repeat;
+  mask-repeat: repeat-x, no-repeat, no-repeat;
+  -webkit-mask-position: right top, 0 0, 0 0;
+  mask-position: right top, 0 0, 0 0;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.shell:not([data-section="home"])::after {
+  background: var(--mosaic-hues);
+  -webkit-mask-image: var(--mosaic-hue), linear-gradient(to bottom, #000 0, transparent 96%), linear-gradient(100deg, transparent 34%, #000 92%);
+  mask-image: var(--mosaic-hue), linear-gradient(to bottom, #000 0, transparent 96%), linear-gradient(100deg, transparent 34%, #000 92%);
+}
+/* Section breaks: a plain hairline above every top-level section heading except the first of a page,
+   and on the home page above the overview figure (the figures after it are separated by their own
+   hairline in ntt-home.css). The previous/next links and the footer keep the foundation's hairline. */
+.main section + section > h2:first-child,
+.home-overview {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--grid);
+}
+
+/* 4. DATA-SERIES MARKS ARE ROUND -------------------------------------------- */
+.swatch,
+.plot-tip-key.is-block {
+  border-radius: 50%;
+}
+.side a > .swatch {
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+/* 5. AXIS HUES ------------------------------------------------------------ */
+/* the axis square: a token */
+.side a[href^="#results-"]:not([href="#results-compute"])::before,
+.side-mobile a[href^="#results-"]:not([href="#results-compute"])::before,
+.side-group[data-axis] > .side-group-btn > span::before,
+.axis-chip::before,
+.ev-page h3[id^="axis-"]::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--h-sq, var(--line));
+  vertical-align: 1px;
+}
+.ev-page h3[id^="axis-"]::before {
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+}
+/* metric pages: the axis as a chip above the title, the formula on the axis ground */
+.axis-chip {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--h-bg, var(--surface-2));
+  color: var(--h-ink, var(--ink-2));
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.ev-page[data-axis] > .metric-formula {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-2);
+  background: var(--h-bg, var(--surface-2));
+}
+/* results table: the column header carries the axis, the cells keep the single green ramp */
+.heat-table thead th[data-col] {
+  background: var(--h-bg, var(--bg));
+  color: var(--h-ink, var(--ink-muted));
+  border-bottom: 3px solid var(--h-sq, var(--ink));
+  padding-top: 7px;
+  padding-bottom: 6px;
+}
+.heat-table thead th[data-col] .heat-sub,
+.heat-table thead th[data-col] .heat-sort {
+  color: inherit;
+}
+/* overview: axis nodes of the framework map, evaluation stages of the pipeline */
+.dmap-node.kind-a[data-axis] rect.bg,
+.pipe-node.kind-eval[data-node] rect.bg {
+  fill: var(--h-bg, var(--surface));
+  stroke: color-mix(in srgb, var(--h-sq, var(--line)) 75%, var(--line));
+}
+.dmap-node.kind-a[data-axis] text {
+  fill: var(--h-ink, var(--ink));
+}
+
+/* 6. FAMILY DETAILS: the family's chart color as a quiet tint of its architecture diagram ---- */
+.tk-family .arch-kind-block .arch-node-bg {
+  fill: color-mix(in srgb, var(--fam) 9%, var(--surface));
+}
+.tk-family .arch-kind-latent .arch-node-bg {
+  fill: color-mix(in srgb, var(--fam) 20%, var(--surface));
+  stroke: color-mix(in srgb, var(--fam) 70%, var(--line));
+}
+
+@media (max-width: 720px) {
+  .shell:not([data-section="home"])::before,
+  .shell:not([data-section="home"])::after {
+    width: 78%;
+    height: 104px;
+  }
+}
+
+/* 7. MENU BAR --------------------------------------------------------------- */
+/* the current section is a tinted chip with its token (same language as the axis chips) */
+.nav ul {
+  align-items: center;
+}
+.nav a[aria-current="page"] {
+  height: 28px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px;
+}
+.nav a[aria-current="page"]::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--royal);
+}
+/* quick links (GitHub, Hugging Face) to the left of search */
+.quick-link-hf {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  -webkit-mask: url("./icon-huggingface.svg") center / contain no-repeat;
+  mask: url("./icon-huggingface.svg") center / contain no-repeat;
+}
+.util-sep {
+  width: 1px;
+  height: 16px;
+  margin-inline: 6px 4px;
+  background: var(--line);
+}
+@media (max-width: 560px) {
+  .quick-link,
+  .util-sep {
+    display: none;
+  }
+}
+
+/* 8. FAMILY PAGES: DESIGN CHOICES -------------------------------------------- */
+/* One row per choice of the paper's Figure 2; the family's option is highlighted. Glyphs are 48 x 32. */
+.ds {
+  display: grid;
+  max-width: 780px;
+  margin-top: var(--space-3);
+}
+.ds-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 6px var(--space-5);
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--grid);
+}
+.ds-row:last-child {
+  border-bottom: 1px solid var(--grid);
+}
+.ds-axis b {
+  display: block;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.ds-axis span {
+  display: block;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.ds-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ds-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 11px 5px 7px;
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+.ds-opt .ds-glyph-wrap {
+  display: inline-flex;
+  opacity: 0.45;
+}
+.ds-opt.is-on {
+  border-color: var(--royal);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.ds-opt.is-on .ds-glyph-wrap {
+  opacity: 1;
+}
+.ds-detail {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.ds-glyph {
+  display: block;
+}
+.ds-glyph .ink { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.ds-glyph .dash { stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2.5 2.5; fill: none; }
+.ds-glyph .box { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; }
+.ds-glyph .hl { fill: none; stroke: var(--royal); stroke-width: 1.8; }
+.ds-glyph .cont { fill: var(--bn-cont); }
+.ds-glyph .contbox { fill: color-mix(in srgb, var(--bn-cont) 12%, var(--surface)); stroke: color-mix(in srgb, var(--bn-cont) 55%, var(--line)); stroke-width: 1; }
+.ds-glyph .tile { fill: var(--bn-disc); }
+.ds-glyph .tile2 { fill: color-mix(in srgb, var(--bn-disc) 55%, var(--surface)); }
+.ds-glyph .tile3 { fill: color-mix(in srgb, var(--bn-disc) 28%, var(--surface)); }
+.ds-glyph .num { fill: #ffffff; font: 600 9px var(--font-body); text-anchor: middle; }
+@media (max-width: 620px) {
+  .ds-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

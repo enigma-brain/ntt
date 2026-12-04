@@ -1,0 +1,698 @@
+/* Evaluation: framework page, metric pages and the metric demos.
+   Text in the 700px column, figures directly on the page, hairlines only inside plots. */
+
+/* page ---------------------------------------------------------------------- */
+.ev-page > section {
+  margin-top: 3.5rem;
+}
+.ev-page > section > .cf:last-child {
+  margin-bottom: 0;
+}
+.ev-page > section > .cf:first-of-type {
+  margin-top: var(--space-6);
+}
+/* a formula is centred in the text column; one that is longer runs on into the margin and, on a
+   narrow screen, scrolls inside itself */
+.metric-formula {
+  width: max-content;
+  min-width: min(100%, var(--maxw-prose));
+  max-width: 100%;
+  margin: var(--space-6) 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ev-page h2 + h3 {
+  margin-top: 0.6em;
+}
+.metric-list {
+  list-style: none;
+  max-width: var(--maxw-prose);
+  margin: 0;
+  padding: 0;
+}
+.metric-list li {
+  margin: 0;
+  padding: 4px 0;
+  line-height: 1.5;
+}
+.metric-list-note {
+  color: var(--ink-2);
+}
+.ev-narrow {
+  max-width: var(--maxw-prose);
+}
+
+/* demo anatomy: controls, one quiet read-out line, the graphic ------------------- */
+.demo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ev-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: flex-end;
+}
+.ev-controls-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  align-items: flex-end;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.ev-controls-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.ev-label {
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+.ev-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 0 1 196px;
+  min-width: 0;
+}
+.ev-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.ev-slider-value {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ev-unit {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.ev-slider input[type="range"] {
+  width: 100%;
+}
+.ev-seg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ev-seg .seg {
+  flex-wrap: wrap;
+  align-self: flex-start;
+}
+/* sliders share one column grid, so rows line up; a segmented control spans the columns its text
+   needs; seed and reset stay at the end of the last row */
+.demo-body .ev-controls-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px 24px;
+  align-items: end;
+}
+.demo-body .ev-controls-main > .ev-seg {
+  grid-column: span 2;
+}
+.demo-body .ev-controls-main > .ev-span-1 {
+  grid-column: auto;
+}
+.demo-body .ev-controls-main > .ev-span-all {
+  grid-column: 1 / -1;
+}
+.demo-body .ev-controls-actions {
+  align-self: flex-end;
+  min-height: 30px;
+}
+.ev-seed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ev-seed input[type="number"] {
+  width: 74px;
+  min-height: 30px;
+  padding: 0 8px;
+}
+/* live read-out: "label value" pairs on one line, small and grey; only the values are ink */
+.ev-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.ev-readout-value {
+  color: var(--ink);
+  font-weight: 500;
+}
+.demo-grid {
+  display: grid;
+  gap: 22px 36px;
+}
+.demo-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.demo-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.demo-panel-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.demo-panel > p {
+  margin: 0;
+}
+
+/* radar: tokenizer toggles ----------------------------------------------------------- */
+.radar-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+.radar-pick-group {
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  margin: 0 0 5px;
+}
+.ev-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.ev-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 1px 10px 1px 8px;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--ink-muted);
+  background: none;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.ev-check:hover {
+  color: var(--ink);
+}
+.ev-check[aria-pressed="true"] {
+  border-color: var(--line);
+  color: var(--ink);
+}
+.ev-check[aria-pressed="false"] .swatch {
+  opacity: 0.45;
+}
+.ev-check:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* hand-drawn SVG plots (the shared primitives use these class names) ----------------- */
+.plot {
+  display: block;
+  font-family: var(--font-body);
+  overflow: visible;
+}
+.plot .plot-grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.plot .plot-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.plot .plot-tick {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.plot .plot-label {
+  fill: var(--ink-2);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+.plot .plot-value {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.plot .plot-ref {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+.plot .plot-ref.is-dashed {
+  stroke-dasharray: 3 3;
+}
+.plot .plot-ref-label {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-body);
+}
+.plot .plot-match {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.plot-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+.plot-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid;
+  border-radius: 0;
+}
+
+/* spike raster of the matching demo */
+.sr-wrap {
+  position: relative;
+}
+.sr {
+  width: 100%;
+  touch-action: pan-y;
+}
+.plot .sr-row-label {
+  fill: var(--ink-2);
+  font-size: 11.5px;
+}
+.sr-spike {
+  transition:
+    transform 0.22s var(--ease-smooth),
+    opacity var(--dur) var(--ease);
+}
+.sr-spike line {
+  stroke-width: 1.5;
+}
+.sr-orig line {
+  stroke: var(--ink);
+}
+.sr-recon line {
+  stroke: var(--accent);
+}
+.sr-orig.is-miss line,
+.sr-recon.is-extra line {
+  stroke: var(--bad);
+}
+.sr-orig.is-miss circle {
+  fill: var(--surface);
+  stroke: var(--bad);
+  stroke-width: 1.5;
+}
+.sr-recon.is-extra path {
+  fill: var(--bad);
+}
+.sr-link {
+  stroke: var(--line);
+  stroke-width: 1;
+  transition: opacity var(--dur) var(--ease);
+}
+.sr.is-hover .is-dim {
+  opacity: 0.28;
+}
+.sr-tip {
+  top: 4px;
+  transform: translate(-50%, -100%);
+}
+.sr-key {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.sr-key line {
+  stroke-width: 1.5;
+}
+.sr-key-orig {
+  stroke: var(--ink);
+}
+.sr-key-recon {
+  stroke: var(--accent);
+}
+.sr-key-bad {
+  stroke: var(--bad);
+}
+.sr-key-ring {
+  fill: var(--surface);
+  stroke: var(--bad);
+  stroke-width: 1.5;
+}
+.sr-key-fill {
+  fill: var(--bad);
+}
+
+/* number lines of the normalisation figure -------------------------------------------- */
+.nl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nl-box {
+  width: 100%;
+}
+.numberline {
+  display: block;
+  overflow: visible;
+}
+.nl-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.nl-tick {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.nl-anchor-label {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-body);
+}
+.nl-floor {
+  stroke: var(--ink-2);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.25;
+}
+.nl-ceiling {
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+}
+.nl-span {
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+.nl-clip {
+  fill: var(--bad-soft);
+}
+.nl-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: cx 0.2s var(--ease-smooth);
+}
+
+@media (max-width: 640px) {
+  .ev-controls {
+    gap: 12px 16px;
+  }
+  .ev-slider {
+    flex: 1 1 42%;
+    max-width: none;
+  }
+  .ev-controls-actions {
+    margin-left: 0;
+  }
+  .demo-grid {
+    gap: 20px;
+  }
+  .demo-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-body .ev-controls-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+  .demo-body .ev-controls-main > .ev-seg {
+    grid-column: 1 / -1;
+  }
+}
+
+/* DESIDERATA MAP (DesiderataMap.js): desiderata, axes and metrics ------------ */
+.dmap {
+  padding: 4px 4px 0;
+}
+.dmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+  overflow: visible;
+}
+.dmap-col-title {
+  fill: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dmap-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.dmap-node rect.ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.dmap-node rect.bg {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition:
+    stroke var(--dur) var(--ease),
+    fill var(--dur) var(--ease),
+    stroke-width var(--dur) var(--ease);
+}
+.dmap-node text {
+  fill: var(--ink);
+  font-size: 12.5px;
+  pointer-events: none;
+}
+.dmap-node.kind-a text {
+  font-weight: 550;
+}
+.dmap-node text.idx,
+.dmap-node tspan.idx {
+  fill: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.dmap-node.is-hot rect.bg {
+  stroke: var(--accent);
+}
+.dmap-node:hover rect.bg,
+.dmap-node.is-origin rect.bg {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: var(--accent-soft);
+}
+.dmap-node.is-pinned rect.bg {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  fill: var(--accent-soft);
+}
+.dmap-node:hover .idx,
+.dmap-node.is-origin .idx,
+.dmap-node.is-pinned .idx {
+  fill: var(--ink-2);
+}
+.dmap-node.is-pinned rect.ring {
+  opacity: 0.3;
+}
+.dmap-node:focus,
+.dmap-node:focus-visible,
+.dmap-node.kind-m a:focus,
+.dmap-node.kind-m a:focus-visible {
+  outline: none;
+}
+.dmap-node:focus-visible rect.ring {
+  opacity: 1;
+}
+.dmap-node.is-dim {
+  opacity: 0.3;
+}
+/* metrics are links: no box, a dot where the edge lands, a wash and an arrow on hover */
+.dmap-node.kind-m a {
+  outline: none;
+  cursor: pointer;
+}
+.dmap-node.kind-m rect.bg,
+.dmap-node.kind-m.is-hot rect.bg {
+  fill: transparent;
+  stroke: none;
+}
+.dmap-node.kind-m text {
+  fill: var(--ink-2);
+  font-size: 11.5px;
+  transition: fill var(--dur) var(--ease);
+}
+.dmap-node.kind-m circle {
+  fill: var(--surface);
+  stroke: var(--ink-muted);
+  stroke-width: 1.25;
+  transition:
+    fill var(--dur) var(--ease),
+    stroke var(--dur) var(--ease);
+}
+.dmap-node.kind-m .go {
+  fill: var(--ink-muted);
+  opacity: 0.45;
+  transition:
+    opacity var(--dur) var(--ease),
+    fill var(--dur) var(--ease);
+}
+.dmap-node.kind-m.is-hot text {
+  fill: var(--ink);
+}
+.dmap-node.kind-m.is-hot circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.dmap-node.kind-m a:hover rect.bg,
+.dmap-node.kind-m.is-origin rect.bg {
+  fill: var(--accent-soft);
+  stroke: none;
+}
+.dmap-node.kind-m a:focus-visible rect.bg {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.dmap-node.kind-m a:hover .go,
+.dmap-node.kind-m a:focus-visible .go,
+.dmap-node.kind-m.is-origin .go {
+  fill: var(--accent);
+  opacity: 1;
+}
+.dmap-link {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+  opacity: 0.34;
+  transition:
+    opacity var(--dur) var(--ease),
+    stroke var(--dur) var(--ease);
+}
+.dmap-link.is-all {
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  opacity: 0.2;
+}
+.dmap-link.is-hot {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 1;
+}
+.dmap-link.is-hot.is-all {
+  stroke-width: 1.25;
+  opacity: 0.8;
+}
+.dmap-link.is-dim {
+  opacity: 0.07;
+}
+.dmap-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+  margin-top: 8px;
+  padding: 8px 4px 0;
+  border-top: 1px solid var(--grid);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+/* narrow figures: the same map as a ruled list, one axis per row */
+.dmap-list {
+  display: grid;
+  padding: 0 4px;
+}
+.dmap-list-axis {
+  padding: 12px 0;
+  border-top: 1px solid var(--grid);
+}
+.dmap-list-axis:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+.dmap-list-axis h5 {
+  margin: 0 0 2px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.dmap-list-axis .serves {
+  margin-bottom: 6px;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.dmap-list-axis ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  columns: 2 150px;
+  column-gap: 20px;
+}
+.dmap-list-axis li {
+  margin: 0;
+  padding: 4px 0;
+  break-inside: avoid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dmap-node,
+  .dmap-node rect,
+  .dmap-node circle,
+  .dmap-node text,
+  .dmap-link {
+    transition: none;
+  }
+}
+/* diagram captions and indices at the 11px floor for chart text */
+.dmap-col-title,
+.dmap-node text.idx,
+.dmap-node tspan.idx {
+  font-size: 11px;
+}

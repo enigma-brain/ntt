@@ -1,0 +1,575 @@
+/* Home page. Edited in place on 2026-11-23: compact title block (title and mark, byline in small type,
+   lede beside the links), so that the first animation is in view on a laptop screen. Edited on 2026-12-01:
+   the overview figure follows the title block and is the only one that plays by itself; then the section
+   "NTT figure by figure" with one animated chapter per main figure of the paper. Figure names are centred
+   above their animations; the text under a name is a centred block with left-aligned lines.
+   Edited on 2026-12-03: the new NTT logo beside the title; the byline is the names with their shared-authorship
+   marks, the notes for those marks, and one row of institution logos (no numbered affiliations); the venue
+   logo sits at the left of the status line. */
+
+.shell[data-section="home"] .page {
+  padding-top: var(--space-6);
+}
+.home {
+  display: flex;
+  flex-direction: column;
+}
+.home > * + * {
+  margin-top: var(--space-8);
+}
+.home .home-arrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  transition: transform var(--dur) var(--ease);
+}
+
+/* 1. Title block ----------------------------------------------------------- */
+.home-head {
+  /* Logos of institutions and of the venue: their own colors on the light surface; in the dark theme one light
+     tone, because most of them carry black or dark lettering. */
+  --logo-filter: none;
+  --logo-opacity: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-head {
+    --logo-filter: brightness(0) invert(1);
+    --logo-opacity: 0.82;
+  }
+}
+:root[data-theme="dark"] .home-head {
+  --logo-filter: brightness(0) invert(1);
+  --logo-opacity: 0.82;
+}
+/* title and subtitle at the left, the logo at the right (the logo comes first in the markup, so that it can
+   float beside the title on small screens) */
+.home-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.home-head-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.home-title {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(2.25rem, 1.2rem + 2.9vw, var(--fs-5xl));
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.home-subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+/* publication status from data/authors.json, one small line under the subtitle, with the venue logo at its left */
+.home-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+.home-status-logo {
+  flex: none;
+  display: block;
+  width: auto;
+  height: 28px;
+  filter: var(--logo-filter);
+  opacity: var(--logo-opacity);
+}
+/* link boxes right below the status: paper, code, models */
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-links li {
+  margin: 0;
+}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+.home-link:hover {
+  border-color: var(--royal);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.home-link svg,
+.home-link-hf {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-link {
+    transition: none;
+  }
+}
+/* The NTT logo. Light theme: the colors of the logo file. Dark theme: the spikes take the ink color and the
+   token boxes a dark green, so that the three letters keep their contrast. Its letters arrive once, left to right. */
+.home-logo {
+  --nl-ink: #1a1a1a;
+  --nl-faint: #c9cfcc;
+  --nl-box: #d7ebe4;
+  order: 2;
+  flex: 0 0 auto;
+  display: block;
+  width: auto;
+  height: clamp(108px, 11.5vw, 152px);
+  aspect-ratio: 424 / 430;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-logo {
+    --nl-ink: var(--ink);
+    --nl-faint: color-mix(in srgb, var(--ink) 26%, transparent);
+    --nl-box: color-mix(in srgb, var(--royal) 34%, transparent);
+  }
+}
+:root[data-theme="dark"] .home-logo {
+  --nl-ink: var(--ink);
+  --nl-faint: color-mix(in srgb, var(--ink) 26%, transparent);
+  --nl-box: color-mix(in srgb, var(--royal) 34%, transparent);
+}
+.home-logo-faint {
+  fill: var(--nl-faint);
+}
+.home-logo-ink {
+  fill: var(--nl-ink);
+}
+.home-logo-box {
+  fill: var(--nl-box);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-logo-spike {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: home-logo-spike 0.45s var(--ease) both;
+    animation-delay: calc(var(--d) * 700ms + 100ms);
+  }
+  .home-logo-token {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: home-logo-token 0.4s var(--ease) both;
+    animation-delay: calc(var(--d) * 700ms + 160ms);
+  }
+}
+@keyframes home-logo-spike {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes home-logo-token {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* byline: the names, the notes for their shared-authorship marks in small type, then one row of logos */
+.home-authors {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+}
+.home-authors.is-loading {
+  min-height: 8.25rem;
+}
+.home-au-names,
+.home-au-notes,
+.home-au-logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-au-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.42em;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.home-au-names li {
+  margin: 0;
+  white-space: nowrap;
+}
+.home-au-names a {
+  color: inherit;
+}
+.home-au-names a:hover {
+  color: var(--accent);
+}
+.home-au-mark {
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 0;
+  color: var(--ink-muted);
+  vertical-align: super;
+  margin-left: 1px;
+}
+.home-au-notes {
+  margin-top: var(--space-1);
+  font-size: var(--fs-2xs);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+.home-au-notes li {
+  display: inline-block;
+  margin: 0 14px 0 0;
+  white-space: nowrap;
+}
+.home-au-note-mark {
+  margin-right: 3px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+/* Institution logos (colors: see .home-head). Each logo's height is the row's base height times its own factor
+   (authors.json "scale"): wordmarks sit lower than stacked logos, so that they look equal. */
+.home-au-logos {
+  --logo-h: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-7);
+  margin-top: var(--space-3);
+}
+.home-au-logos li {
+  display: flex;
+  margin: 0;
+}
+.home-au-logos img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: calc(var(--logo-h) * var(--s, 1));
+  filter: var(--logo-filter);
+  opacity: var(--logo-opacity);
+}
+
+/* the lede under the byline */
+.home-intro {
+  max-width: 47rem;
+  margin-top: var(--space-4);
+}
+.home-lede {
+  margin: 0;
+}
+.home-lede strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+/* small screens: the logo floats at the right of the title and subtitle; the links below take the full width */
+@media (max-width: 640px) {
+  .home-head-row {
+    display: block;
+  }
+  .home-head-row::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  .home-logo {
+    float: right;
+    height: 88px;
+    margin: 0 0 var(--space-2) var(--space-3);
+  }
+  .home-au-logos {
+    --logo-h: 24px;
+    gap: var(--space-3) var(--space-5);
+  }
+}
+
+/* 2. The figures: one chapter per main figure of the paper (no section heading above them) -------- */
+.home > .home-story {
+  margin-top: var(--space-8);
+}
+.home-story {
+  min-width: 0;
+}
+/* room between two figures: the same distance below one figure's timeline and above the next figure's name,
+   with the hairline in the middle. The first chapter follows the overview figure in the same way. */
+.home-chapter {
+  min-width: 0;
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--grid);
+}
+.home-chapter:last-child {
+  padding-bottom: 0;
+}
+/* figure names are centred above their animation */
+.home-chapter-head {
+  max-width: 76ch;
+  margin-inline: auto;
+  text-align: center;
+}
+/* the figure name */
+.home-chapter-titles {
+  display: grid;
+  justify-items: center;
+}
+.home-chapter-head h2 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.008em;
+  font-variant-numeric: lining-nums;
+}
+/* one small heading (h3) per stage when a figure has two (Figure 1) */
+.home-chapter-sub {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--ink-2);
+}
+/* a centred block whose lines stay left-aligned; a short text shrinks to its own width */
+.home-chapter-text {
+  width: fit-content;
+  max-width: 68ch;
+  margin: var(--space-2) auto 0;
+  text-align: left;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.home-chapter-stage {
+  min-width: 0;
+  margin-top: var(--space-3);
+}
+/* heading and text between two stages of one chapter */
+.home-chapter-more {
+  margin-top: var(--space-9);
+}
+.home-chapter-stage:empty {
+  display: none; /* a further stage whose scene is not registered */
+}
+.home-chapter-stage + .home-chapter-stage {
+  margin-top: var(--space-9);
+}
+/* same footprint as the animation while its module loads, so the page does not jump */
+.home-stage-fallback {
+  width: 100%;
+  aspect-ratio: 2.583 / 1; /* the first animation (HERO_ASPECT in ntt-hero-engine.js) */
+  margin-bottom: 76px; /* the controls: play row and scrubber */
+}
+.home-stage-fallback.is-story {
+  aspect-ratio: 2.35 / 1;
+}
+/* the paper's own figure, when a chapter has no animation: drawn for white paper, so the plate stays white */
+.home-plate {
+  margin: 0;
+}
+.home-plate a {
+  display: block;
+  padding: var(--space-5);
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-2);
+  background: #fff;
+}
+.home-plate img {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  margin-inline: auto;
+}
+.home-plate figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+/* the paper's figure, enlarged in a dialog with its caption */
+.home-figdialog {
+  width: min(1120px, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+.home-figdialog::backdrop {
+  background: var(--scrim);
+}
+.home-figdialog-body {
+  padding: var(--space-5);
+}
+.home-figdialog-plate {
+  padding: var(--space-4);
+  border-radius: var(--radius-2);
+  background: #fff;
+}
+.home-figdialog-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.home-figdialog-cap {
+  max-width: 96ch;
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.home-figdialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+@media (max-width: 687.98px) {
+  .home-stage-fallback {
+    aspect-ratio: 4 / 5;
+  }
+  .home-figdialog-body {
+    padding: var(--space-4);
+  }
+  .home-figdialog-plate {
+    padding: var(--space-2);
+  }
+  .home-plate a {
+    padding: var(--space-3);
+  }
+}
+
+/* 3. The overview figure: the whole project as one pipeline, right after the title block.
+      Placed before section 2 on the page; the line above it is in ntt-tokens.css. */
+.home > .home-overview {
+  margin-top: var(--space-6);
+}
+.home-overview {
+  min-width: 0;
+}
+.home-overview-fallback {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  margin-bottom: 76px; /* the controls: play row and scrubber */
+}
+@media (max-width: 687.98px) {
+  .home-overview-fallback {
+    aspect-ratio: 1 / 2;
+  }
+}
+
+/* 4. The way on: one large link per page of the site, at the end of the page ---------------- */
+.home > .home-pages {
+  margin-top: var(--space-9);
+}
+.home-pages ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-5) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-pages li {
+  margin: 0;
+  min-width: 0;
+}
+.home-page {
+  display: block;
+  height: 100%;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
+}
+.home-page-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.008em;
+  transition: color var(--dur) var(--ease);
+}
+.home-page-text {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+.home-page:hover {
+  border-top-color: var(--accent);
+}
+.home-page:hover .home-page-name {
+  color: var(--accent);
+}
+.home-page:hover .home-arrow {
+  transform: translateX(3px);
+}
+.home-page:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* 5. Small screens --------------------------------------------------------- */
+@media (max-width: 640px) {
+  .home > * + * {
+    margin-top: var(--space-7);
+  }
+  .home > .home-story {
+    margin-top: var(--space-7);
+  }
+  .home-chapter {
+    padding-block: var(--space-7);
+  }
+  .home-chapter-more,
+  .home-chapter-stage + .home-chapter-stage {
+    margin-top: var(--space-8);
+  }
+}

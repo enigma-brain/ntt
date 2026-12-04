@@ -1,0 +1,173 @@
+{
+ "_provenance": {
+  "source": "Camera-ready paper (neurips_2026.tex), appendix 'Additional Results Tables' :: tab:results-recon-pop-spike",
+  "status": "paper_table",
+  "note": "Values as printed in the paper (3 decimals).",
+  "exported_at": "2026-11-24"
+ },
+ "title": "Population-tokenizer reconstruction (10 ms bins)",
+ "caption": "LDNS-Perceiver outputs firing rates; metrics are computed on the decoded rates directly, without Poisson sampling. Columns: rate-matched Poisson floor (rates estimated from each session in 10 ms bins); LDNS-Perceiver. \"Raw\" columns report the raw metric value; \"Norm.\" columns are normalized scores (Poisson floor = 0, perfect-reconstruction ceiling = 1, higher is better in all cases; for firing_rate_err., 0 is instead every unit given the population's mean rate). Single-neuron-resolution metrics (spike-detection F1, temporal precision, ISI) are omitted: they need spike times, which a 10 ms rate output does not provide. Sessions: the 20 public test sessions (7 held-out-time, 13 held-out-data).",
+ "columns": [
+  {
+   "id": "poisson_raw",
+   "label": "Poisson",
+   "kind": "raw"
+  },
+  {
+   "id": "ldns_perceiver_raw",
+   "label": "LDNS-Perceiver",
+   "kind": "raw"
+  },
+  {
+   "id": "ldns_perceiver_norm",
+   "label": "LDNS-Perceiver",
+   "kind": "norm"
+  }
+ ],
+ "rows": [
+  {
+   "label": "binned_rate_diff. 10ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 7.177,
+    "ldns_perceiver_raw": 7.27,
+    "ldns_perceiver_norm": -0.013
+   }
+  },
+  {
+   "label": "binned_rate_diff. 50ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 5.592,
+    "ldns_perceiver_raw": 4.482,
+    "ldns_perceiver_norm": 0.199
+   }
+  },
+  {
+   "label": "smooth. SE 10ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 0.992,
+    "ldns_perceiver_raw": 0.817,
+    "ldns_perceiver_norm": 0.176
+   }
+  },
+  {
+   "label": "smooth. SE 50ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 0.993,
+    "ldns_perceiver_raw": 2.955,
+    "ldns_perceiver_norm": -1.976
+   }
+  },
+  {
+   "label": "smooth. SE 100ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 0.993,
+    "ldns_perceiver_raw": 5.427,
+    "ldns_perceiver_norm": -4.464
+   }
+  },
+  {
+   "label": "spike_count_corr. 10ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.69,
+    "ldns_perceiver_raw": 0.865,
+    "ldns_perceiver_norm": 0.564
+   }
+  },
+  {
+   "label": "spike_count_corr. 50ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.715,
+    "ldns_perceiver_raw": 0.864,
+    "ldns_perceiver_norm": 0.523
+   }
+  },
+  {
+   "label": "firing_rate_err.",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 0.102,
+    "ldns_perceiver_raw": 1.578,
+    "ldns_perceiver_norm": 0.782
+   }
+  },
+  {
+   "label": "acg_corr. 10ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.804,
+    "ldns_perceiver_raw": 0.879,
+    "ldns_perceiver_norm": 0.383
+   }
+  },
+  {
+   "label": "fano_err. 10ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 0.989,
+    "ldns_perceiver_raw": 0.418,
+    "ldns_perceiver_norm": 0.577
+   }
+  },
+  {
+   "label": "fano_err. 50ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 0.989,
+    "ldns_perceiver_raw": 0.528,
+    "ldns_perceiver_norm": 0.466
+   }
+  },
+  {
+   "label": "ccg_corr. 10ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.582,
+    "ldns_perceiver_raw": 0.812,
+    "ldns_perceiver_norm": 0.551
+   }
+  },
+  {
+   "label": "mut. info. 10ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.534,
+    "ldns_perceiver_raw": 0.686,
+    "ldns_perceiver_norm": 0.325
+   }
+  },
+  {
+   "label": "mut. info. 50ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.443,
+    "ldns_perceiver_raw": 0.645,
+    "ldns_perceiver_norm": 0.362
+   }
+  },
+  {
+   "label": "part. ratio err. 10ms",
+   "direction": "lower",
+   "values": {
+    "poisson_raw": 10.566,
+    "ldns_perceiver_raw": 10.15,
+    "ldns_perceiver_norm": 0.039
+   }
+  },
+  {
+   "label": "subspace overlap 10ms",
+   "direction": "higher",
+   "values": {
+    "poisson_raw": 0.691,
+    "ldns_perceiver_raw": 0.636,
+    "ldns_perceiver_norm": -0.181
+   }
+  }
+ ]
+}

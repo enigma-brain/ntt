@@ -1,0 +1,422 @@
+{
+ "_provenance": {
+  "source": "Camera-ready paper (neurips_2026.tex), appendix 'Additional Results Tables' :: tab:results-recon",
+  "status": "paper_table",
+  "note": "Values as printed in the paper (2 decimals; Fano error to 2 significant figures, shown in scientific notation). Bold = best in row; italic LR-ACG values as in the paper.",
+  "exported_at": "2026-11-24"
+ },
+ "table_id": "tokenizer:S6",
+ "title": "Reconstruction quality across generalization regimes",
+ "caption": "All tokenizers produce per-neuron tokens (some also attend across neurons). HR: convolutional tokenizers at one token per 100 ms; LR: Conv-VAE at one token per second (5× longer context). RFSQ/RLFQ: residual FSQ/LFQ; BSQ: binary spherical quantization. Tiers: xT = held-out time within session (7 sessions); xS = held-out session, same subject (6); xSub = held-out subject, same source (4); xSrc = held-out source (3). Pearson: spike-count correlation (1 ms bins). Italicized LR-ACG values are negative because one token per second cannot capture sub-second ISI structure. Bold: best in row.",
+ "tiers": [
+  "xT",
+  "xS",
+  "xSub",
+  "xSrc"
+ ],
+ "sci_metrics": [
+  "fano_factor_error"
+ ],
+ "columns": [
+  {
+   "tokenizer_id": "conv_vae_100",
+   "label": "Conv-VAE",
+   "resolution": "HR"
+  },
+  {
+   "tokenizer_id": "conv_rfsq_100",
+   "label": "Conv-RFSQ",
+   "resolution": "HR"
+  },
+  {
+   "tokenizer_id": "conv_rlfq_100",
+   "label": "Conv-RLFQ",
+   "resolution": "HR"
+  },
+  {
+   "tokenizer_id": "conv_fsq_100",
+   "label": "Conv-FSQ",
+   "resolution": "HR"
+  },
+  {
+   "tokenizer_id": "conv_bsq_100",
+   "label": "Conv-BSQ",
+   "resolution": "HR"
+  },
+  {
+   "tokenizer_id": "conv_vae_1000",
+   "label": "Conv-VAE",
+   "resolution": "LR"
+  }
+ ],
+ "rows": [
+  {
+   "metric_id": "spike_count_correlation",
+   "label": "Pearson",
+   "direction": "higher",
+   "tier": "xT",
+   "values": {
+    "conv_vae_100": 0.99,
+    "conv_rfsq_100": 0.93,
+    "conv_rlfq_100": 0.94,
+    "conv_fsq_100": 0.87,
+    "conv_bsq_100": 0.9,
+    "conv_vae_1000": 0.42
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_count_correlation",
+   "label": "Pearson",
+   "direction": "higher",
+   "tier": "xS",
+   "values": {
+    "conv_vae_100": 0.99,
+    "conv_rfsq_100": 0.93,
+    "conv_rlfq_100": 0.94,
+    "conv_fsq_100": 0.88,
+    "conv_bsq_100": 0.91,
+    "conv_vae_1000": 0.43
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_count_correlation",
+   "label": "Pearson",
+   "direction": "higher",
+   "tier": "xSub",
+   "values": {
+    "conv_vae_100": 0.99,
+    "conv_rfsq_100": 0.96,
+    "conv_rlfq_100": 0.97,
+    "conv_fsq_100": 0.92,
+    "conv_bsq_100": 0.94,
+    "conv_vae_1000": 0.46
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_count_correlation",
+   "label": "Pearson",
+   "direction": "higher",
+   "tier": "xSrc",
+   "values": {
+    "conv_vae_100": 0.98,
+    "conv_rfsq_100": 0.88,
+    "conv_rlfq_100": 0.9,
+    "conv_fsq_100": 0.8,
+    "conv_bsq_100": 0.85,
+    "conv_vae_1000": 0.39
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "acg_correlation",
+   "label": "ACG",
+   "direction": "higher",
+   "tier": "xT",
+   "values": {
+    "conv_vae_100": 0.98,
+    "conv_rfsq_100": 0.72,
+    "conv_rlfq_100": 0.87,
+    "conv_fsq_100": 0.61,
+    "conv_bsq_100": 0.77,
+    "conv_vae_1000": -0.17
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": [
+    "conv_vae_1000"
+   ]
+  },
+  {
+   "metric_id": "acg_correlation",
+   "label": "ACG",
+   "direction": "higher",
+   "tier": "xS",
+   "values": {
+    "conv_vae_100": 0.97,
+    "conv_rfsq_100": 0.71,
+    "conv_rlfq_100": 0.87,
+    "conv_fsq_100": 0.61,
+    "conv_bsq_100": 0.75,
+    "conv_vae_1000": -0.23
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": [
+    "conv_vae_1000"
+   ]
+  },
+  {
+   "metric_id": "acg_correlation",
+   "label": "ACG",
+   "direction": "higher",
+   "tier": "xSub",
+   "values": {
+    "conv_vae_100": 0.99,
+    "conv_rfsq_100": 0.83,
+    "conv_rlfq_100": 0.94,
+    "conv_fsq_100": 0.79,
+    "conv_bsq_100": 0.87,
+    "conv_vae_1000": -0.17
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": [
+    "conv_vae_1000"
+   ]
+  },
+  {
+   "metric_id": "acg_correlation",
+   "label": "ACG",
+   "direction": "higher",
+   "tier": "xSrc",
+   "values": {
+    "conv_vae_100": 0.99,
+    "conv_rfsq_100": 0.59,
+    "conv_rlfq_100": 0.89,
+    "conv_fsq_100": 0.51,
+    "conv_bsq_100": 0.74,
+    "conv_vae_1000": -0.27
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": [
+    "conv_vae_1000"
+   ]
+  },
+  {
+   "metric_id": "fano_factor_error",
+   "label": "Fano err.",
+   "direction": "lower",
+   "tier": "xT",
+   "values": {
+    "conv_vae_100": 0.00036,
+    "conv_rfsq_100": 0.0026,
+    "conv_rlfq_100": 0.002,
+    "conv_fsq_100": 0.0033,
+    "conv_bsq_100": 0.0016,
+    "conv_vae_1000": 0.0096
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "fano_factor_error",
+   "label": "Fano err.",
+   "direction": "lower",
+   "tier": "xS",
+   "values": {
+    "conv_vae_100": 0.0003,
+    "conv_rfsq_100": 0.0027,
+    "conv_rlfq_100": 0.002,
+    "conv_fsq_100": 0.0034,
+    "conv_bsq_100": 0.0017,
+    "conv_vae_1000": 0.0088
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "fano_factor_error",
+   "label": "Fano err.",
+   "direction": "lower",
+   "tier": "xSub",
+   "values": {
+    "conv_vae_100": 6.7e-05,
+    "conv_rfsq_100": 0.00085,
+    "conv_rlfq_100": 0.00062,
+    "conv_fsq_100": 0.0011,
+    "conv_bsq_100": 0.00052,
+    "conv_vae_1000": 0.0041
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "fano_factor_error",
+   "label": "Fano err.",
+   "direction": "lower",
+   "tier": "xSrc",
+   "values": {
+    "conv_vae_100": 0.00041,
+    "conv_rfsq_100": 0.0044,
+    "conv_rlfq_100": 0.0033,
+    "conv_fsq_100": 0.0056,
+    "conv_bsq_100": 0.0029,
+    "conv_vae_1000": 0.012
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_detection_f1",
+   "label": "Spk-F1",
+   "direction": "higher",
+   "tier": "xT",
+   "values": {
+    "conv_vae_100": 0.98,
+    "conv_rfsq_100": 0.91,
+    "conv_rlfq_100": 0.92,
+    "conv_fsq_100": 0.86,
+    "conv_bsq_100": 0.89,
+    "conv_vae_1000": 0.36
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_detection_f1",
+   "label": "Spk-F1",
+   "direction": "higher",
+   "tier": "xS",
+   "values": {
+    "conv_vae_100": 0.98,
+    "conv_rfsq_100": 0.93,
+    "conv_rlfq_100": 0.94,
+    "conv_fsq_100": 0.88,
+    "conv_bsq_100": 0.91,
+    "conv_vae_1000": 0.38
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_detection_f1",
+   "label": "Spk-F1",
+   "direction": "higher",
+   "tier": "xSub",
+   "values": {
+    "conv_vae_100": 0.99,
+    "conv_rfsq_100": 0.95,
+    "conv_rlfq_100": 0.96,
+    "conv_fsq_100": 0.92,
+    "conv_bsq_100": 0.94,
+    "conv_vae_1000": 0.42
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "spike_detection_f1",
+   "label": "Spk-F1",
+   "direction": "higher",
+   "tier": "xSrc",
+   "values": {
+    "conv_vae_100": 0.98,
+    "conv_rfsq_100": 0.88,
+    "conv_rlfq_100": 0.9,
+    "conv_fsq_100": 0.81,
+    "conv_bsq_100": 0.86,
+    "conv_vae_1000": 0.34
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "subspace_overlap",
+   "label": "Subsp. ov.",
+   "direction": "higher",
+   "tier": "xT",
+   "values": {
+    "conv_vae_100": 0.94,
+    "conv_rfsq_100": 0.73,
+    "conv_rlfq_100": 0.8,
+    "conv_fsq_100": 0.71,
+    "conv_bsq_100": 0.82,
+    "conv_vae_1000": 0.51
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "subspace_overlap",
+   "label": "Subsp. ov.",
+   "direction": "higher",
+   "tier": "xS",
+   "values": {
+    "conv_vae_100": 0.91,
+    "conv_rfsq_100": 0.79,
+    "conv_rlfq_100": 0.83,
+    "conv_fsq_100": 0.74,
+    "conv_bsq_100": 0.79,
+    "conv_vae_1000": 0.63
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "subspace_overlap",
+   "label": "Subsp. ov.",
+   "direction": "higher",
+   "tier": "xSub",
+   "values": {
+    "conv_vae_100": 0.94,
+    "conv_rfsq_100": 0.82,
+    "conv_rlfq_100": 0.83,
+    "conv_fsq_100": 0.82,
+    "conv_bsq_100": 0.85,
+    "conv_vae_1000": 0.76
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  },
+  {
+   "metric_id": "subspace_overlap",
+   "label": "Subsp. ov.",
+   "direction": "higher",
+   "tier": "xSrc",
+   "values": {
+    "conv_vae_100": 0.86,
+    "conv_rfsq_100": 0.77,
+    "conv_rlfq_100": 0.85,
+    "conv_fsq_100": 0.76,
+    "conv_bsq_100": 0.85,
+    "conv_vae_1000": 0.75
+   },
+   "bold": [
+    "conv_vae_100"
+   ],
+   "italic": []
+  }
+ ]
+}

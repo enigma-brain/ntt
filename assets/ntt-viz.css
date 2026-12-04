@@ -1,0 +1,668 @@
+/* Shared visualization layer: ECharts companion rules, architecture diagram (.arch-*), composite radar
+   (.radar-*), KaTeX and glossary-term wrappers. Loaded on every page after the foundation stylesheet.
+   Colours come from the foundation tokens; data colours come from the palette module. See docs/VIZ_GUIDE.md. */
+
+/* ---------- ECharts wrapper ---------- */
+/* Lora with tabular figures switched on. A canvas cannot take font-variant-numeric, so chart text asks for
+   this family by name (the wrapper falls back to plain Lora where the descriptor is not supported). */
+@font-face {
+  font-family: "Lora Num";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/lora-latin-wght-normal.woff2") format("woff2-variations");
+  font-feature-settings: "tnum" 1;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.echart {
+  position: relative;
+}
+/* ECharts creates its tooltip element with the chart and fills it on the first hover. Until then the
+   element is empty but already wears the .viz-tip box, so it must not be painted. */
+.echart-tip:empty {
+  display: none !important;
+}
+
+/* ---------- SVG plot primitives (colors-…js: line plot, bars, histogram, heatmap) ---------- */
+/* Each plot draws at the measured width of this box, so text stays 11px at every panel width. */
+.plot-wrap {
+  position: relative;
+  width: 100%;
+}
+.plot-wrap > .plot {
+  display: block;
+  overflow: visible;
+  font-family: var(--font-body);
+  touch-action: pan-y;
+}
+.plot .plot-grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.plot .plot-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.plot .plot-tick {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.plot .plot-label {
+  fill: var(--ink-2);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+.plot .plot-value {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.plot .plot-ref {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+.plot .plot-ref.is-dashed {
+  stroke-dasharray: 3 3;
+}
+.plot .plot-ref-label {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+/* labels that sit on top of gridlines, reference lines or data keep a surface halo */
+.plot .plot-value,
+.plot .plot-ref-label {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.plot .plot-dot {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.plot .plot-mark {
+  transition: opacity var(--dur) var(--ease);
+}
+.plot .plot-mark.is-dim {
+  opacity: 0.45;
+}
+.plot .plot-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.plot .plot-cross {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+.plot .plot-band {
+  fill: var(--ink);
+  opacity: 0.06;
+  pointer-events: none;
+}
+.plot .plot-cell-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.plot .plot-cell-ring.is-under {
+  stroke: var(--surface);
+  stroke-width: 4;
+}
+.plot-wrap > .plot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-1);
+}
+.plot-tip {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.plot-tip-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.plot-tip-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-muted);
+}
+.plot-tip-head b {
+  color: var(--ink);
+}
+.plot-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.plot-tip-row b {
+  margin-left: auto;
+  padding-left: 10px;
+}
+.plot-tip-name {
+  color: var(--ink-2);
+}
+.plot-tip-key {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 0;
+  border-top: 2px solid;
+}
+.plot-tip-key.is-dashed {
+  border-top-style: dashed;
+}
+.plot-tip-key.is-block {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 2px;
+}
+
+/* ---------- architecture diagram ---------- */
+.arch {
+  position: relative;
+}
+.arch svg {
+  font-family: var(--font-body);
+}
+/* nodes: hairline boxes; the kind is a restrained fill, never a heavier border */
+.arch-node {
+  cursor: pointer;
+}
+.arch-node-bg {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition:
+    stroke var(--dur) var(--ease),
+    stroke-width var(--dur) var(--ease);
+}
+.arch-kind-input .arch-node-bg,
+.arch-kind-output .arch-node-bg {
+  fill: var(--surface);
+}
+.arch-kind-block .arch-node-bg {
+  fill: var(--accent-soft);
+}
+.arch-kind-latent .arch-node-bg {
+  fill: color-mix(in srgb, var(--royal) 18%, var(--surface));
+  stroke: color-mix(in srgb, var(--royal) 60%, var(--line));
+}
+.arch-kind-loss .arch-node-bg {
+  fill: var(--gold-wash);
+  stroke: var(--gold-line);
+}
+.arch-kind-op .arch-node-bg {
+  fill: var(--surface-2);
+}
+.arch-kind-frozen .arch-node-bg {
+  fill: var(--surface-2);
+}
+.arch-hatch-line {
+  stroke: var(--hatch);
+  stroke-width: 1;
+}
+.arch-node:hover .arch-node-bg,
+.arch-node.is-active .arch-node-bg {
+  stroke: var(--accent);
+}
+.arch-node.is-selected .arch-node-bg {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+}
+.arch-node:focus-visible {
+  outline: none;
+}
+.arch-node:focus-visible .arch-node-bg {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.arch-label {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.003em;
+}
+.arch-sublabel {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+/* edges: one weight, small arrowheads, dashed for optional paths; the edges of the node in hand go to ink */
+.arch-edge path {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke var(--dur) var(--ease);
+}
+.arch-edge-dashed path {
+  stroke-dasharray: 4 4;
+}
+.arch-edge.is-on path {
+  stroke: var(--ink);
+}
+.arch-arrowhead {
+  fill: var(--ink-muted);
+}
+.arch-arrowhead.is-on {
+  fill: var(--ink);
+}
+.arch-edge-label {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+/* groups: a hairline frame with its name set into the top rule, like a fieldset */
+.arch-group rect {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.arch-group text {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+}
+/* hover note (the tensor shape): the shared .viz-tip box under the node */
+.arch .arch-tip {
+  transform: translate(-50%, 6px);
+  padding: 4px 8px;
+  z-index: 5;
+}
+/* parameter popover: the shared .pop look */
+.arch-pop {
+  position: absolute;
+  margin-top: 8px;
+  z-index: 40;
+  min-width: 232px;
+  max-width: min(340px, 92vw);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  padding: 12px 14px 12px 16px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.arch-pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.arch-pop-head strong {
+  font-weight: 600;
+}
+.arch-pop-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px -6px -4px 0;
+  border: 0;
+  border-radius: var(--radius-2);
+  background: none;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.arch-pop-close:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.arch-pop-shape {
+  margin-top: 1px;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.arch-pop-empty {
+  margin: 6px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+.arch-params {
+  display: grid;
+  gap: 0;
+  margin: 9px 0 0;
+  border-top: 1px solid var(--grid);
+}
+.arch-params > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--grid);
+  font-size: var(--fs-xs);
+}
+.arch-params > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.arch-params dt {
+  color: var(--ink-muted);
+}
+.arch-params dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- composite radar ---------- */
+.radar,
+.radar-stage {
+  position: relative;
+}
+.radar-plot {
+  width: 100%;
+  margin: 0 auto;
+}
+.radar svg {
+  overflow: visible;
+  font-family: var(--font-body);
+}
+.radar-ring {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.radar-ring-floor {
+  stroke: var(--ink-muted);
+  stroke-dasharray: 3 3;
+}
+.radar-ring-ceiling {
+  stroke: var(--line);
+}
+.radar-ring-outer {
+  stroke: var(--grid);
+}
+.radar-spoke {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.radar-axis-label {
+  fill: var(--ink-2);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+.radar-ring-labels {
+  pointer-events: none;
+}
+.radar-ring-label {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.radar-series {
+  transition: opacity var(--dur) var(--ease);
+  cursor: default;
+}
+.radar-series.is-dim {
+  opacity: 0.22;
+}
+.radar-series.is-front {
+  pointer-events: none;
+}
+.radar-fill {
+  pointer-events: none;
+}
+.radar-poly {
+  stroke-linejoin: round;
+  transition: stroke-width var(--dur) var(--ease);
+}
+.radar-hit {
+  pointer-events: stroke;
+}
+.radar-dot {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.radar-series:focus-visible {
+  outline: none;
+}
+.radar-series:focus-visible .radar-poly {
+  stroke-width: 3;
+}
+/* direct label: ink text outside the outer ring, tied to its outline by a hairline in the series colour */
+.radar-direct-label text {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.radar-leader {
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.radar-leader-dot {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+.radar-legend {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  justify-content: center;
+}
+.radar-legend li {
+  margin: 0;
+}
+.radar-legend .legend-item {
+  cursor: pointer;
+  background: none;
+  font-family: var(--font-body);
+}
+.radar-legend .legend-item:hover,
+.radar-legend .legend-item.is-active {
+  background: var(--surface-2);
+}
+.radar-legend .legend-item[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+/* read-out: the shared .viz-tip box, placed by the component */
+.radar .radar-tip {
+  min-width: 172px;
+  z-index: 30;
+}
+.radar-tip-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--grid);
+}
+.radar-tip dl {
+  margin: 0;
+  display: grid;
+  gap: 1px;
+}
+.radar-tip dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.radar-tip dt {
+  color: var(--ink-2);
+}
+.radar-tip dd {
+  margin: 0;
+  font-weight: 600;
+}
+.radar-grid {
+  display: grid;
+  /* 150px: two columns fit a 400px phone in any host (2 × 150 + 8 = 308px) */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 8px;
+}
+.radar-cell {
+  margin: 0;
+  padding: 6px 6px 8px;
+  border-radius: var(--radius-2);
+  border: 1px solid transparent;
+  text-align: center;
+  transition: border-color var(--dur) var(--ease);
+}
+.radar-cell svg {
+  display: block;
+  margin: 0 auto;
+}
+.radar-cell.is-active {
+  border-color: var(--line);
+}
+.radar-cell figcaption {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  text-align: center;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.radar-axes-key {
+  margin-top: 10px;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-series,
+  .radar-poly,
+  .radar-cell,
+  .plot .plot-mark,
+  .arch-node-bg,
+  .arch-edge path {
+    transition: none;
+  }
+}
+
+/* ---------- KaTeX wrappers ---------- */
+/* One margin, not two: KaTeX puts its own 1em margin on the inner block. */
+.math-display {
+  margin: 1.05em 0;
+  padding: 3px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.math-display > .katex-display {
+  margin: 0;
+}
+.math-display > .katex-display > .katex {
+  white-space: nowrap;
+}
+/* wider than its column: starts at the left edge, fades out on the right, scrolls by touch, wheel or keys */
+.math-display.is-scroll {
+  text-align: left;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+.math-display.is-scroll > .katex-display {
+  width: max-content;
+  padding-right: 28px;
+  text-align: left;
+}
+.math-display.is-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-1);
+}
+/* the raw TeX fallback only shows if KaTeX has not rendered after a moment */
+.math-raw {
+  animation: math-raw-in 1ms 600ms both;
+}
+.math-raw code {
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@keyframes math-raw-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- glossary term popover (inside the shared .pop) ---------- */
+.term-pop {
+  width: 324px;
+  max-width: calc(92vw - 34px);
+}
+.term-pop-head {
+  align-items: baseline;
+  margin-bottom: 7px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--grid);
+}
+.term-pop-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.term-pop-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.term-pop .term-pop-def {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.term-pop .term-pop-see {
+  margin: 7px 0 0;
+}
+@media (max-width: 640px) {
+  .term-pop {
+    width: auto;
+    max-width: none;
+  }
+}

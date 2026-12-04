@@ -1,0 +1,1945 @@
+{
+ "_provenance": {
+  "source": "derived from the built data files; Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex",
+  "status": "paper_table",
+  "note": "Headline numbers for <Num>. Each entry carries the file + query (or paper section) it was read from. Values transcribed from the paper are paper_table; viewer-derived counts are final. Entries under tokenizer.t2 are the printed values of the camera-ready paper's Table 2 (via table2.json). Entries under zoo.n_runs_viewer, zoo.viewer_family, generalization.median_retention and runs.* are computed from the camera-ready result export v3; runs.corr.* are site analyses, not in the paper.",
+  "exported_at": "2026-10-05"
+ },
+ "n_entries": 322,
+ "entries": {
+  "corpus.public_spikes": {
+   "value": 14192880000.0,
+   "unit": "spikes",
+   "digits": 1,
+   "source": "datasets_table1.json :: Table 1 totals",
+   "display": "14.2 B",
+   "note": "Sum of the Table 1 Spikes row (1.42e10); the text says 'over 14 billion spikes from public datasets' (tex L379). A further 5.5 billion spikes from proprietary unreleased datasets enter only the training of the Conv-VAE of Figure 1 and the largest training-data condition of Figure 3 (tex L379)."
+  },
+  "corpus.sessions": {
+   "value": 1104,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets_table1.json :: Table 1 totals; context/ntt/docs/public_dataset_creation.md total 1,104"
+  },
+  "corpus.units": {
+   "value": 266660,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets_table1.json :: Table 1 totals; public_dataset_creation.md total 266,660"
+  },
+  "corpus.hours": {
+   "value": 1563,
+   "unit": "hours",
+   "digits": 0,
+   "source": "datasets.json minutes (croissant.json) / 60; public_dataset_creation.md says ~1,566 h",
+   "display": "~1,563 h"
+  },
+  "corpus.n_datasets": {
+   "value": 10,
+   "unit": "datasets",
+   "digits": 0,
+   "source": "datasets.json length"
+  },
+  "corpus.n_species": {
+   "value": 3,
+   "unit": "species",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex contributions, tex L268: 'ten public datasets spanning three species' (mouse, macaque, ferret)"
+  },
+  "corpus.n_recording_modalities": {
+   "value": 3,
+   "unit": "modalities",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex contributions, tex L268: 'three recording technologies' (Neuropixels, Utah arrays, linear arrays; Table 1)"
+  },
+  "corpus.n_xsrc_datasets": {
+   "value": 3,
+   "unit": "datasets",
+   "digits": 0,
+   "source": "datasets.json held_out_role == xsource"
+  },
+  "corpus.processed_size_gb": {
+   "value": 297,
+   "unit": "GB",
+   "digits": 0,
+   "source": "context/ntt/docs/public_dataset_creation.md (~297 GB processed H5)"
+  },
+  "corpus.median_duration_range_min": {
+   "value": [
+    10,
+    170
+   ],
+   "unit": "min",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Section 4",
+   "display": "~10 to ~170 min"
+  },
+  "corpus.median_population_range": {
+   "value": [
+    5,
+    1000
+   ],
+   "unit": "units",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Section 4",
+   "display": "5 to ~1,000 units"
+  },
+  "corpus.median_rate_range_hz": {
+   "value": [
+    4,
+    38
+   ],
+   "unit": "Hz",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Section 4",
+   "display": "~4 to ~38 Hz"
+  },
+  "corpus.sparsity_1ms_range": {
+   "value": [
+    0.01,
+    0.85
+   ],
+   "unit": "fraction",
+   "digits": 2,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Section 4: '<1% in dense cortical recordings to >85% in cerebellar populations'"
+  },
+  "dataset.ibl_brainwide_2023.sessions": {
+   "value": 331,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[ibl_brainwide_2023].sessions (Table 1)"
+  },
+  "dataset.ibl_brainwide_2023.units": {
+   "value": 101557,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[ibl_brainwide_2023].units (Table 1)"
+  },
+  "dataset.ibl_brainwide_2023.spikes": {
+   "value": 2320000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[ibl_brainwide_2023].spikes (Table 1)"
+  },
+  "dataset.ibl_brainwide_2023.hours": {
+   "value": 446.6,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[ibl_brainwide_2023].hours (croissant minutes/60)"
+  },
+  "dataset.allen_visual_behaviour_neuropixels.sessions": {
+   "value": 103,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[allen_visual_behaviour_neuropixels].sessions (Table 1)"
+  },
+  "dataset.allen_visual_behaviour_neuropixels.units": {
+   "value": 82133,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[allen_visual_behaviour_neuropixels].units (Table 1)"
+  },
+  "dataset.allen_visual_behaviour_neuropixels.spikes": {
+   "value": 7010000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[allen_visual_behaviour_neuropixels].spikes (Table 1)"
+  },
+  "dataset.allen_visual_behaviour_neuropixels.hours": {
+   "value": 276.0,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[allen_visual_behaviour_neuropixels].hours (croissant minutes/60)"
+  },
+  "dataset.allen_visual_coding_neuropixels.sessions": {
+   "value": 58,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[allen_visual_coding_neuropixels].sessions (Table 1)"
+  },
+  "dataset.allen_visual_coding_neuropixels.units": {
+   "value": 40010,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[allen_visual_coding_neuropixels].units (Table 1)"
+  },
+  "dataset.allen_visual_coding_neuropixels.spikes": {
+   "value": 3080000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[allen_visual_coding_neuropixels].spikes (Table 1)"
+  },
+  "dataset.allen_visual_coding_neuropixels.hours": {
+   "value": 158.8,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[allen_visual_coding_neuropixels].hours (croissant minutes/60)"
+  },
+  "dataset.c4_dataset_cerebellum_2025.sessions": {
+   "value": 321,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[c4_dataset_cerebellum_2025].sessions (Table 1)"
+  },
+  "dataset.c4_dataset_cerebellum_2025.units": {
+   "value": 4960,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[c4_dataset_cerebellum_2025].units (Table 1)"
+  },
+  "dataset.c4_dataset_cerebellum_2025.spikes": {
+   "value": 507000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[c4_dataset_cerebellum_2025].spikes (Table 1)"
+  },
+  "dataset.c4_dataset_cerebellum_2025.hours": {
+   "value": 386.8,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[c4_dataset_cerebellum_2025].hours (croissant minutes/60)"
+  },
+  "dataset.churchland_shenoy_neural_2012.sessions": {
+   "value": 10,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[churchland_shenoy_neural_2012].sessions (Table 1)"
+  },
+  "dataset.churchland_shenoy_neural_2012.units": {
+   "value": 1911,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[churchland_shenoy_neural_2012].units (Table 1)"
+  },
+  "dataset.churchland_shenoy_neural_2012.spikes": {
+   "value": 739000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[churchland_shenoy_neural_2012].spikes (Table 1)"
+  },
+  "dataset.churchland_shenoy_neural_2012.hours": {
+   "value": 28.9,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[churchland_shenoy_neural_2012].hours (croissant minutes/60)"
+  },
+  "dataset.flint_slutzky_accurate_2012.sessions": {
+   "value": 5,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[flint_slutzky_accurate_2012].sessions (Table 1)"
+  },
+  "dataset.flint_slutzky_accurate_2012.units": {
+   "value": 957,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[flint_slutzky_accurate_2012].units (Table 1)"
+  },
+  "dataset.flint_slutzky_accurate_2012.spikes": {
+   "value": 7880000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[flint_slutzky_accurate_2012].spikes (Table 1)"
+  },
+  "dataset.flint_slutzky_accurate_2012.hours": {
+   "value": 0.9,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[flint_slutzky_accurate_2012].hours (croissant minutes/60)"
+  },
+  "dataset.odoherty_sabes_nonhuman_2017.sessions": {
+   "value": 47,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[odoherty_sabes_nonhuman_2017].sessions (Table 1)"
+  },
+  "dataset.odoherty_sabes_nonhuman_2017.units": {
+   "value": 16566,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[odoherty_sabes_nonhuman_2017].units (Table 1)"
+  },
+  "dataset.odoherty_sabes_nonhuman_2017.spikes": {
+   "value": 105000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[odoherty_sabes_nonhuman_2017].spikes (Table 1)"
+  },
+  "dataset.odoherty_sabes_nonhuman_2017.hours": {
+   "value": 13.9,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[odoherty_sabes_nonhuman_2017].hours (croissant minutes/60)"
+  },
+  "dataset.perich_miller_population_2018.sessions": {
+   "value": 111,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[perich_miller_population_2018].sessions (Table 1)"
+  },
+  "dataset.perich_miller_population_2018.units": {
+   "value": 10410,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[perich_miller_population_2018].units (Table 1)"
+  },
+  "dataset.perich_miller_population_2018.spikes": {
+   "value": 111000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[perich_miller_population_2018].spikes (Table 1)"
+  },
+  "dataset.perich_miller_population_2018.hours": {
+   "value": 43.0,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[perich_miller_population_2018].hours (croissant minutes/60)"
+  },
+  "dataset.cowley_v4_compact_2024.sessions": {
+   "value": 50,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[cowley_v4_compact_2024].sessions (Table 1)"
+  },
+  "dataset.cowley_v4_compact_2024.units": {
+   "value": 4774,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[cowley_v4_compact_2024].units (Table 1)"
+  },
+  "dataset.cowley_v4_compact_2024.spikes": {
+   "value": 210000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[cowley_v4_compact_2024].spikes (Table 1)"
+  },
+  "dataset.cowley_v4_compact_2024.hours": {
+   "value": 121.9,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[cowley_v4_compact_2024].hours (croissant minutes/60)"
+  },
+  "dataset.wingert_auditory_cortex_2026.sessions": {
+   "value": 68,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "datasets.json[wingert_auditory_cortex_2026].sessions (Table 1)"
+  },
+  "dataset.wingert_auditory_cortex_2026.units": {
+   "value": 3382,
+   "unit": "units",
+   "digits": 0,
+   "source": "datasets.json[wingert_auditory_cortex_2026].units (Table 1)"
+  },
+  "dataset.wingert_auditory_cortex_2026.spikes": {
+   "value": 103000000.0,
+   "unit": "spikes",
+   "digits": 2,
+   "source": "datasets.json[wingert_auditory_cortex_2026].spikes (Table 1)"
+  },
+  "dataset.wingert_auditory_cortex_2026.hours": {
+   "value": 86.3,
+   "unit": "hours",
+   "digits": 1,
+   "source": "datasets.json[wingert_auditory_cortex_2026].hours (croissant minutes/60)"
+  },
+  "framework.n_metrics": {
+   "value": 39,
+   "unit": "metrics",
+   "digits": 0,
+   "source": "metrics.json n_paper_metrics (tex L3139: 'In total, we evaluate 39 metrics')"
+  },
+  "framework.n_registry_entries": {
+   "value": 48,
+   "unit": "entries",
+   "digits": 0,
+   "source": "metrics.json length (one registry entry per metric family plus registered variants, task metrics, auxiliary metrics and 7 composites; the paper counts 39 metrics, see framework.n_metrics)"
+  },
+  "framework.n_axes": {
+   "value": 7,
+   "unit": "axes",
+   "digits": 0,
+   "source": "Table 2 columns; metrics.json axes"
+  },
+  "framework.n_desiderata": {
+   "value": 4,
+   "unit": "desiderata",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Section 2"
+  },
+  "framework.n_tiers": {
+   "value": 4,
+   "unit": "tiers",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Section 4 (xT, xS, xSub, xSrc)"
+  },
+  "framework.poisson_rate_bin_ms": {
+   "value": 10,
+   "unit": "ms",
+   "digits": 0,
+   "source": "ntt/config/tokenizer/contrib/poisson_baseline.yaml rate_estimation_bin_ms"
+  },
+  "framework.normalized_clip": {
+   "value": -1,
+   "unit": null,
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix B: per-metric normalized scores clipped at -1"
+  },
+  "framework.retention_epsilon": {
+   "value": 0.001,
+   "unit": null,
+   "digits": 3,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix A.6"
+  },
+  "framework.arithmetic_coding_reference": {
+   "value": 2.1,
+   "unit": "×",
+   "digits": 1,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix A.5 (~2.1x)"
+  },
+  "framework.pca_markers": {
+   "value": {
+    "50": 465,
+    "90": 879,
+    "99": 987
+   },
+   "unit": "components",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Figure S4 caption"
+  },
+  "framework.pca_top_component_share": {
+   "value": 0.028,
+   "unit": "fraction",
+   "digits": 3,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix 'Interpreting the PCA components'"
+  },
+  "zoo.n_runs_reported": {
+   "value": 100,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix compute: ~100 reported training runs (~10 families x ~10 variants)",
+   "display": "~100"
+  },
+  "zoo.n_families_reported": {
+   "value": 10,
+   "unit": "families",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix compute: ~10 tokenizer families",
+   "display": "~10"
+  },
+  "zoo.n_runs_viewer": {
+   "value": 47,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json n_runs (result export v3)"
+  },
+  "zoo.n_metric_columns_viewer": {
+   "value": 195,
+   "unit": "columns",
+   "digits": 0,
+   "source": "results_runs.json columns ({block}/{metric} means)"
+  },
+  "zoo.n_registry_tokenizers": {
+   "value": 34,
+   "unit": "entries",
+   "digits": 0,
+   "source": "tokenizers.json length"
+  },
+  "zoo.n_table2_rows": {
+   "value": 11,
+   "unit": "rows",
+   "digits": 0,
+   "source": "table2.json rows"
+  },
+  "zoo.n_eval_combinations": {
+   "value": 60,
+   "unit": "tokenizer/checkpoints",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix compute: ~60 tokenizer/checkpoint combinations evaluated",
+   "display": "~60"
+  },
+  "poyo.a.half.baseline": {
+   "value": 0.8234,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel a / Half-data test R² / baseline"
+  },
+  "poyo.a.half.single_unit": {
+   "value": 0.8024,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel a / Half-data test R² / single_unit"
+  },
+  "poyo.a.half.pop_level": {
+   "value": 0.7898,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel a / Half-data test R² / pop_level"
+  },
+  "poyo.a.full.baseline": {
+   "value": 0.8476,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel a / Full-data test R² / baseline"
+  },
+  "poyo.a.full.single_unit": {
+   "value": 0.8365,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel a / Full-data test R² / single_unit"
+  },
+  "poyo.a.full.pop_level": {
+   "value": 0.8261,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel a / Full-data test R² / pop_level"
+  },
+  "poyo.b.4.baseline": {
+   "value": 0.4618,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 4 trials / baseline"
+  },
+  "poyo.b.4.single_unit": {
+   "value": 0.4006,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 4 trials / single_unit"
+  },
+  "poyo.b.4.pop_level": {
+   "value": 0.4015,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 4 trials / pop_level"
+  },
+  "poyo.b.8.baseline": {
+   "value": 0.5911,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 8 trials / baseline"
+  },
+  "poyo.b.8.single_unit": {
+   "value": 0.5312,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 8 trials / single_unit"
+  },
+  "poyo.b.8.pop_level": {
+   "value": 0.5306,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 8 trials / pop_level"
+  },
+  "poyo.b.16.baseline": {
+   "value": 0.7002,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 16 trials / baseline"
+  },
+  "poyo.b.16.single_unit": {
+   "value": 0.665,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 16 trials / single_unit"
+  },
+  "poyo.b.16.pop_level": {
+   "value": 0.6752,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 16 trials / pop_level"
+  },
+  "poyo.b.32.baseline": {
+   "value": 0.7709,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 32 trials / baseline"
+  },
+  "poyo.b.32.single_unit": {
+   "value": 0.7417,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 32 trials / single_unit"
+  },
+  "poyo.b.32.pop_level": {
+   "value": 0.7512,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 32 trials / pop_level"
+  },
+  "poyo.b.86.baseline": {
+   "value": 0.8187,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 86 trials / baseline"
+  },
+  "poyo.b.86.single_unit": {
+   "value": 0.782,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 86 trials / single_unit"
+  },
+  "poyo.b.86.pop_level": {
+   "value": 0.7966,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel b / Finetune using 86 trials / pop_level"
+  },
+  "poyo.c.multi.baseline": {
+   "value": 0.8497,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel c / Multi-trial model validation R² / baseline"
+  },
+  "poyo.c.multi.single_unit": {
+   "value": 0.8654,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel c / Multi-trial model validation R² / single_unit"
+  },
+  "poyo.c.multi.pop_level": {
+   "value": 0.8397,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel c / Multi-trial model validation R² / pop_level"
+  },
+  "poyo.d.4.baseline": {
+   "value": 0.4549,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 4 trials / baseline"
+  },
+  "poyo.d.4.single_unit": {
+   "value": 0.4791,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 4 trials / single_unit"
+  },
+  "poyo.d.4.pop_level": {
+   "value": 0.4253,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 4 trials / pop_level"
+  },
+  "poyo.d.8.baseline": {
+   "value": 0.623,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 8 trials / baseline"
+  },
+  "poyo.d.8.single_unit": {
+   "value": 0.6214,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 8 trials / single_unit"
+  },
+  "poyo.d.8.pop_level": {
+   "value": 0.587,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 8 trials / pop_level"
+  },
+  "poyo.d.16.baseline": {
+   "value": 0.7215,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 16 trials / baseline"
+  },
+  "poyo.d.16.single_unit": {
+   "value": 0.7431,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 16 trials / single_unit"
+  },
+  "poyo.d.16.pop_level": {
+   "value": 0.6997,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 16 trials / pop_level"
+  },
+  "poyo.d.32.baseline": {
+   "value": 0.7745,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 32 trials / baseline"
+  },
+  "poyo.d.32.single_unit": {
+   "value": 0.7842,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 32 trials / single_unit"
+  },
+  "poyo.d.32.pop_level": {
+   "value": 0.7578,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 32 trials / pop_level"
+  },
+  "poyo.d.86.baseline": {
+   "value": 0.8184,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 86 trials / baseline"
+  },
+  "poyo.d.86.single_unit": {
+   "value": 0.8309,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 86 trials / single_unit"
+  },
+  "poyo.d.86.pop_level": {
+   "value": 0.7965,
+   "unit": "R²",
+   "digits": 4,
+   "source": "poyo_means.json :: panel d / Finetune using 86 trials / pop_level"
+  },
+  "poyo.tokens_per_s.baseline": {
+   "value": 329,
+   "unit": "tokens/s",
+   "digits": 0,
+   "source": "poyo_means.json methods (Table tab:poyo-tokenizer-inputs)",
+   "display": "~329"
+  },
+  "poyo.token_dim.baseline": {
+   "value": 64,
+   "unit": null,
+   "digits": 0,
+   "source": "poyo_means.json methods"
+  },
+  "poyo.tokens_per_s.single_unit": {
+   "value": 553,
+   "unit": "tokens/s",
+   "digits": 0,
+   "source": "poyo_means.json methods (Table tab:poyo-tokenizer-inputs)",
+   "display": "~553"
+  },
+  "poyo.token_dim.single_unit": {
+   "value": 16,
+   "unit": null,
+   "digits": 0,
+   "source": "poyo_means.json methods"
+  },
+  "poyo.tokens_per_s.pop_level": {
+   "value": 800,
+   "unit": "tokens/s",
+   "digits": 0,
+   "source": "poyo_means.json methods (Table tab:poyo-tokenizer-inputs)",
+   "display": "~800"
+  },
+  "poyo.token_dim.pop_level": {
+   "value": 8,
+   "unit": null,
+   "digits": 0,
+   "source": "poyo_means.json methods"
+  },
+  "poyo.params": {
+   "value": 1300000.0,
+   "unit": "parameters",
+   "digits": 1,
+   "source": "poyo_means.json protocol (1.3M, d = 64)",
+   "display": "1.3 M"
+  },
+  "poyo.n_single_sessions": {
+   "value": 8,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "poyo_means.json single_session_trials"
+  },
+  "poyo.n_decoding_sessions_table2": {
+   "value": 12,
+   "unit": "sessions",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex Appendix B Decoding: 12 held-out sessions (Chewie, T)"
+  },
+  "encoding.tokenizer_roundtrip_temporal_r.poisson_10ms": {
+   "value": 1.0,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip temporal correlation / poisson_10ms"
+  },
+  "encoding.tokenizer_roundtrip_temporal_r.conv_fsq_6": {
+   "value": 0.872,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip temporal correlation / conv_fsq_6"
+  },
+  "encoding.tokenizer_roundtrip_temporal_r.transformer_vq_100": {
+   "value": 0.749,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip temporal correlation / transformer_vq_100"
+  },
+  "encoding.tokenizer_roundtrip_temporal_r.compressed_sensing_100": {
+   "value": 0.965,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip temporal correlation / compressed_sensing_100"
+  },
+  "encoding.tokenizer_roundtrip_temporal_r.conv_vae_100": {
+   "value": 0.989,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip temporal correlation / conv_vae_100"
+  },
+  "encoding.tokenizer_roundtrip_temporal_r.perceiver_ldns": {
+   "value": 0.545,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip temporal correlation / perceiver_ldns"
+  },
+  "encoding.tokenizer_roundtrip_rate_r.poisson_10ms": {
+   "value": 1.0,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip rate correlation / poisson_10ms"
+  },
+  "encoding.tokenizer_roundtrip_rate_r.conv_fsq_6": {
+   "value": 0.95,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip rate correlation / conv_fsq_6"
+  },
+  "encoding.tokenizer_roundtrip_rate_r.transformer_vq_100": {
+   "value": 0.828,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip rate correlation / transformer_vq_100"
+  },
+  "encoding.tokenizer_roundtrip_rate_r.compressed_sensing_100": {
+   "value": 0.992,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip rate correlation / compressed_sensing_100"
+  },
+  "encoding.tokenizer_roundtrip_rate_r.conv_vae_100": {
+   "value": 0.994,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip rate correlation / conv_vae_100"
+  },
+  "encoding.tokenizer_roundtrip_rate_r.perceiver_ldns": {
+   "value": 0.566,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Roundtrip rate correlation / perceiver_ldns"
+  },
+  "encoding.encoding_temp_pearson_psth.poisson_10ms": {
+   "value": 0.462,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / poisson_10ms"
+  },
+  "encoding.encoding_temp_pearson_psth.conv_fsq_6": {
+   "value": 0.368,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / conv_fsq_6"
+  },
+  "encoding.encoding_temp_pearson_psth.transformer_vq_100": {
+   "value": 0.361,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / transformer_vq_100"
+  },
+  "encoding.encoding_temp_pearson_psth.compressed_sensing_100": {
+   "value": 0.369,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / compressed_sensing_100"
+  },
+  "encoding.encoding_temp_pearson_psth.conv_vae_100": {
+   "value": 0.323,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / conv_vae_100"
+  },
+  "encoding.encoding_temp_pearson_psth.conv_rfsq_100": {
+   "value": 0.187,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / conv_rfsq_100"
+  },
+  "encoding.encoding_temp_pearson_psth.wavelet_fsq": {
+   "value": 0.059,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / wavelet_fsq"
+  },
+  "encoding.encoding_temp_pearson_psth.wavelet_ae": {
+   "value": 0.086,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / wavelet_ae"
+  },
+  "encoding.encoding_temp_pearson_psth.ldns": {
+   "value": 0.268,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / ldns"
+  },
+  "encoding.encoding_temp_pearson_psth.perceiver_ldns": {
+   "value": 0.366,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH temporal correlation / perceiver_ldns"
+  },
+  "encoding.encoding_rate_pearson_psth.poisson_10ms": {
+   "value": 0.236,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / poisson_10ms"
+  },
+  "encoding.encoding_rate_pearson_psth.conv_fsq_6": {
+   "value": 0.005,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / conv_fsq_6"
+  },
+  "encoding.encoding_rate_pearson_psth.transformer_vq_100": {
+   "value": 0.315,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / transformer_vq_100"
+  },
+  "encoding.encoding_rate_pearson_psth.compressed_sensing_100": {
+   "value": 0.403,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / compressed_sensing_100"
+  },
+  "encoding.encoding_rate_pearson_psth.conv_vae_100": {
+   "value": 0.38,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / conv_vae_100"
+  },
+  "encoding.encoding_rate_pearson_psth.conv_rfsq_100": {
+   "value": 0.377,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / conv_rfsq_100"
+  },
+  "encoding.encoding_rate_pearson_psth.wavelet_fsq": {
+   "value": 0.201,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / wavelet_fsq"
+  },
+  "encoding.encoding_rate_pearson_psth.wavelet_ae": {
+   "value": 0.255,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / wavelet_ae"
+  },
+  "encoding.encoding_rate_pearson_psth.ldns": {
+   "value": -0.001,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / ldns"
+  },
+  "encoding.encoding_rate_pearson_psth.perceiver_ldns": {
+   "value": 0.198,
+   "unit": "Pearson r",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: PSTH rate correlation / perceiver_ldns"
+  },
+  "encoding.encoding_nc_r2.poisson_10ms": {
+   "value": 0.128,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / poisson_10ms"
+  },
+  "encoding.encoding_nc_r2.conv_fsq_6": {
+   "value": 0.01,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / conv_fsq_6"
+  },
+  "encoding.encoding_nc_r2.transformer_vq_100": {
+   "value": 0.205,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / transformer_vq_100"
+  },
+  "encoding.encoding_nc_r2.compressed_sensing_100": {
+   "value": 0.347,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / compressed_sensing_100"
+  },
+  "encoding.encoding_nc_r2.conv_vae_100": {
+   "value": 0.329,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / conv_vae_100"
+  },
+  "encoding.encoding_nc_r2.conv_rfsq_100": {
+   "value": 0.325,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / conv_rfsq_100"
+  },
+  "encoding.encoding_nc_r2.wavelet_fsq": {
+   "value": 0.137,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / wavelet_fsq"
+  },
+  "encoding.encoding_nc_r2.wavelet_ae": {
+   "value": 0.176,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / wavelet_ae"
+  },
+  "encoding.encoding_nc_r2.ldns": {
+   "value": 0.003,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / ldns"
+  },
+  "encoding.encoding_nc_r2.perceiver_ldns": {
+   "value": 0.117,
+   "unit": "R²_NC",
+   "digits": 3,
+   "source": "table_s5_encoding.json :: Noise-corrected response fit / perceiver_ldns"
+  },
+  "decoding.behavioral_regression_cursor_pos.conv_fsq_6": {
+   "value": 0.14,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / conv_fsq_6"
+  },
+  "decoding.behavioral_regression_cursor_pos.transformer_vq_100": {
+   "value": 0.19,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / transformer_vq_100"
+  },
+  "decoding.behavioral_regression_cursor_pos.compressed_sensing_100": {
+   "value": 0.0,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / compressed_sensing_100"
+  },
+  "decoding.behavioral_regression_cursor_pos.conv_vae_100": {
+   "value": 0.17,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / conv_vae_100"
+  },
+  "decoding.behavioral_regression_cursor_pos.wavelet_fsq": {
+   "value": 0.01,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / wavelet_fsq"
+  },
+  "decoding.behavioral_regression_cursor_pos.perceiver_ldns": {
+   "value": 0.05,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / perceiver_ldns"
+  },
+  "decoding.behavioral_regression_cursor_pos.conv_rfsq_100": {
+   "value": 0.16,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor position (probe) / conv_rfsq_100"
+  },
+  "decoding.behavioral_regression_cursor_vel.conv_fsq_6": {
+   "value": 0.22,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / conv_fsq_6"
+  },
+  "decoding.behavioral_regression_cursor_vel.transformer_vq_100": {
+   "value": 0.25,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / transformer_vq_100"
+  },
+  "decoding.behavioral_regression_cursor_vel.compressed_sensing_100": {
+   "value": 0.03,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / compressed_sensing_100"
+  },
+  "decoding.behavioral_regression_cursor_vel.conv_vae_100": {
+   "value": 0.26,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / conv_vae_100"
+  },
+  "decoding.behavioral_regression_cursor_vel.wavelet_fsq": {
+   "value": 0.05,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / wavelet_fsq"
+  },
+  "decoding.behavioral_regression_cursor_vel.perceiver_ldns": {
+   "value": 0.12,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / perceiver_ldns"
+  },
+  "decoding.behavioral_regression_cursor_vel.conv_rfsq_100": {
+   "value": 0.23,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (probe) / conv_rfsq_100"
+  },
+  "decoding.behavioral_classification_trial_target_id.conv_fsq_6": {
+   "value": 0.35,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / conv_fsq_6"
+  },
+  "decoding.behavioral_classification_trial_target_id.transformer_vq_100": {
+   "value": 0.35,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / transformer_vq_100"
+  },
+  "decoding.behavioral_classification_trial_target_id.compressed_sensing_100": {
+   "value": 0.2,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / compressed_sensing_100"
+  },
+  "decoding.behavioral_classification_trial_target_id.conv_vae_100": {
+   "value": 0.37,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / conv_vae_100"
+  },
+  "decoding.behavioral_classification_trial_target_id.wavelet_fsq": {
+   "value": 0.2,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / wavelet_fsq"
+  },
+  "decoding.behavioral_classification_trial_target_id.perceiver_ldns": {
+   "value": 0.23,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / perceiver_ldns"
+  },
+  "decoding.behavioral_classification_trial_target_id.conv_rfsq_100": {
+   "value": 0.37,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Trial target ID (probe) / conv_rfsq_100"
+  },
+  "decoding.behavioral_classification_movement_phase.conv_fsq_6": {
+   "value": 0.8,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / conv_fsq_6"
+  },
+  "decoding.behavioral_classification_movement_phase.transformer_vq_100": {
+   "value": 0.82,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / transformer_vq_100"
+  },
+  "decoding.behavioral_classification_movement_phase.compressed_sensing_100": {
+   "value": 0.69,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / compressed_sensing_100"
+  },
+  "decoding.behavioral_classification_movement_phase.conv_vae_100": {
+   "value": 0.82,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / conv_vae_100"
+  },
+  "decoding.behavioral_classification_movement_phase.wavelet_fsq": {
+   "value": 0.78,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / wavelet_fsq"
+  },
+  "decoding.behavioral_classification_movement_phase.perceiver_ldns": {
+   "value": 0.75,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / perceiver_ldns"
+  },
+  "decoding.behavioral_classification_movement_phase.conv_rfsq_100": {
+   "value": 0.81,
+   "unit": "acc.",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Movement-phase (probe) / conv_rfsq_100"
+  },
+  "decoding.poyo_r2.conv_fsq_6": {
+   "value": 0.84,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / conv_fsq_6"
+  },
+  "decoding.poyo_r2.transformer_vq_100": {
+   "value": 0.84,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / transformer_vq_100"
+  },
+  "decoding.poyo_r2.compressed_sensing_100": {
+   "value": 0.84,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / compressed_sensing_100"
+  },
+  "decoding.poyo_r2.conv_vae_100": {
+   "value": 0.85,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / conv_vae_100"
+  },
+  "decoding.poyo_r2.wavelet_fsq": {
+   "value": 0.71,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / wavelet_fsq"
+  },
+  "decoding.poyo_r2.perceiver_ldns": {
+   "value": 0.84,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / perceiver_ldns"
+  },
+  "decoding.poyo_r2.conv_rfsq_100": {
+   "value": 0.85,
+   "unit": "R²",
+   "digits": 2,
+   "source": "table_s4_decoding.json :: Cursor velocity (poyo) / conv_rfsq_100"
+  },
+  "tokenizer.conv_vae.token_dim": {
+   "value": 16,
+   "unit": null,
+   "digits": 0,
+   "source": "tokenizers.json conv_vae_100.latent_dim"
+  },
+  "tokenizer.conv_vae.token_ms": {
+   "value": 100,
+   "unit": "ms",
+   "digits": 0,
+   "source": "tokenizers.json conv_vae_100.token_bin_ms"
+  },
+  "tokenizer.conv_vae.train_steps": {
+   "value": 62500,
+   "unit": "steps",
+   "digits": 0,
+   "source": "tokenizers.json conv_vae_100.notes"
+  },
+  "tokenizer.conv_vae.batch": {
+   "value": 512,
+   "unit": "windows",
+   "digits": 0,
+   "source": "tokenizers.json conv_vae_100.notes"
+  },
+  "tokenizer.conv_vae.lr": {
+   "value": 0.0007,
+   "unit": null,
+   "digits": 4,
+   "source": "tokenizers.json conv_vae_100.notes"
+  },
+  "tokenizer.conv_vae.kl_weight": {
+   "value": 1e-06,
+   "unit": null,
+   "digits": 6,
+   "source": "tokenizers.json conv_vae_100.regularizers"
+  },
+  "tokenizer.conv_vae.sigreg_weight": {
+   "value": 0.01,
+   "unit": null,
+   "digits": 2,
+   "source": "tokenizers.json conv_vae_100.regularizers: sigreg (1e-2), the Table 2 run conv-vae-100to1 (export slug ..._sigreg_b1e_2)"
+  },
+  "tokenizer.wavelet_fsq.bits_per_position": {
+   "value": 10,
+   "unit": "bits",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (camera-ready), neurips_2026.tex Appendix Wavelet-FSQ, FSQ bottleneck and tab:cosmos-2d-settings (levels [32, 32], 1024 codes, 10 bits per latent position)",
+   "display": "10"
+  },
+  "tokenizer.wavelet_fsq.latent_positions": {
+   "value": 500,
+   "unit": "positions",
+   "digits": 0,
+   "source": "Table tab:cosmos-2d-settings latent shape [500, 1]"
+  },
+  "tokenizer.wavelet_fsq.neurons": {
+   "value": 32,
+   "unit": "neurons",
+   "digits": 0,
+   "source": "Table tab:cosmos-2d-settings"
+  },
+  "tokenizer.perceiver.latent_tokens": {
+   "value": 8,
+   "unit": "tokens",
+   "digits": 0,
+   "source": "Table tab:perceiver-ldns-settings"
+  },
+  "tokenizer.perceiver.bottleneck_dim": {
+   "value": 8,
+   "unit": null,
+   "digits": 0,
+   "source": "Table tab:perceiver-ldns-settings"
+  },
+  "tokenizer.perceiver.window_s": {
+   "value": 4.0,
+   "unit": "s",
+   "digits": 1,
+   "source": "Table tab:perceiver-ldns-settings"
+  },
+  "tokenizer.perceiver.bin_ms": {
+   "value": 10,
+   "unit": "ms",
+   "digits": 0,
+   "source": "Table tab:perceiver-ldns-settings"
+  },
+  "tokenizer.perceiver.neuron_masking": {
+   "value": 0.5,
+   "unit": "fraction",
+   "digits": 2,
+   "source": "Table tab:perceiver-ldns-settings (50% hidden)"
+  },
+  "tokenizer.perceiver.nuclr_dim": {
+   "value": 256,
+   "unit": null,
+   "digits": 0,
+   "source": "Table tab:perceiver-ldns-settings"
+  },
+  "tokenizer.perceiver.train_iterations": {
+   "value": 100000,
+   "unit": "iterations",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (camera-ready), neurips_2026.tex Appendix LDNS-Perceiver (100k iterations on a single A100)"
+  },
+  "tokenizer.cs.fista_iterations": {
+   "value": 500,
+   "unit": "iterations",
+   "digits": 0,
+   "source": "ntt/config/tokenizer/contrib/compressed_sensing.yaml fista_iterations; paper K = 500"
+  },
+  "tokenizer.cs.alpha": {
+   "value": 0.01,
+   "unit": null,
+   "digits": 2,
+   "source": "compressed_sensing.yaml fista_lambda; paper alpha = 0.01"
+  },
+  "tokenizer.pca.k_values": {
+   "value": [
+    1,
+    10
+   ],
+   "unit": null,
+   "digits": 0,
+   "source": "ntt/config/tokenizer/contrib/pca_baseline/k{1,10}.yaml"
+  },
+  "tokenizer.wanneural.base_compression": {
+   "value": 100,
+   "unit": "×",
+   "digits": 0,
+   "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex L1829: the 100 ms models use p = 25, s_down = 2 and two downsampled stages (c = 100); the 1 s Conv-VAE uses p = 125 and three stages (c = 1000)"
+  },
+  "tokenizer.t2.compressed_sensing_100.single_neuron_recon": {
+   "value": 0.93,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / single_neuron_recon (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_100.population_stats": {
+   "value": 0.53,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / population_stats (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_100.downstream_decoding": {
+   "value": 0.43,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / downstream_decoding (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_100.downstream_encoding": {
+   "value": 0.35,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / downstream_encoding (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_100.latent_robustness": {
+   "value": 0.4,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / latent_robustness (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_100.generalization": {
+   "value": 0.8,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / generalization (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_100.compression": {
+   "value": 0.31,
+   "unit": "×",
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (0.1 s) / compression (cs-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.single_neuron_recon": {
+   "value": 0.98,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / single_neuron_recon (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.population_stats": {
+   "value": 0.72,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / population_stats (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.downstream_decoding": {
+   "value": 0.53,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / downstream_decoding (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.downstream_encoding": {
+   "value": 0.33,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / downstream_encoding (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.latent_robustness": {
+   "value": 0.45,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / latent_robustness (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.generalization": {
+   "value": 0.88,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / generalization (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_100.compression": {
+   "value": 0.39,
+   "unit": "×",
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (0.1 s) / compression (conv-vae-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.single_neuron_recon": {
+   "value": 0.81,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / single_neuron_recon (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.population_stats": {
+   "value": 0.14,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / population_stats (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.downstream_decoding": {
+   "value": 0.52,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / downstream_decoding (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.downstream_encoding": {
+   "value": 0.32,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / downstream_encoding (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.latent_robustness": {
+   "value": 0.37,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / latent_robustness (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.generalization": {
+   "value": 0.81,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / generalization (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_rfsq_100.compression": {
+   "value": 2.5,
+   "unit": "×",
+   "digits": 1,
+   "source": "table2.json :: Conv-RFSQ (0.1 s) / compression (conv-rfsq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.single_neuron_recon": {
+   "value": 0.61,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / single_neuron_recon (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.population_stats": {
+   "value": 0.14,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / population_stats (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.downstream_decoding": {
+   "value": 0.53,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / downstream_decoding (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.downstream_encoding": {
+   "value": 0.21,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / downstream_encoding (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.latent_robustness": {
+   "value": 0.53,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / latent_robustness (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.generalization": {
+   "value": 0.83,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / generalization (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.transformer_vq_100.compression": {
+   "value": 9.1,
+   "unit": "×",
+   "digits": 1,
+   "source": "table2.json :: Transformer-VQ (0.1 s) / compression (transformer-vq-100to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.single_neuron_recon": {
+   "value": 0.8,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / single_neuron_recon (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.population_stats": {
+   "value": 0.12,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / population_stats (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.downstream_decoding": {
+   "value": 0.33,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / downstream_decoding (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.downstream_encoding": {
+   "value": null,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / downstream_encoding (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.latent_robustness": {
+   "value": 0.4,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / latent_robustness (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.generalization": {
+   "value": 0.81,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / generalization (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.compressed_sensing_1000.compression": {
+   "value": 0.62,
+   "unit": "×",
+   "digits": 2,
+   "source": "table2.json :: Compressed Sensing (1 s) / compression (cs-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.single_neuron_recon": {
+   "value": -0.12,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: PCA (1 s) / single_neuron_recon (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.population_stats": {
+   "value": -0.88,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: PCA (1 s) / population_stats (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.downstream_decoding": {
+   "value": 0.41,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: PCA (1 s) / downstream_decoding (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.downstream_encoding": {
+   "value": null,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: PCA (1 s) / downstream_encoding (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.latent_robustness": {
+   "value": 0.63,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: PCA (1 s) / latent_robustness (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.generalization": {
+   "value": 0.92,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: PCA (1 s) / generalization (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.pca_k1.compression": {
+   "value": 62,
+   "unit": "×",
+   "digits": 0,
+   "source": "table2.json :: PCA (1 s) / compression (pca-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.single_neuron_recon": {
+   "value": -0.01,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (1 s) / single_neuron_recon (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.population_stats": {
+   "value": -0.56,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (1 s) / population_stats (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.downstream_decoding": {
+   "value": 0.55,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (1 s) / downstream_decoding (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.downstream_encoding": {
+   "value": null,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (1 s) / downstream_encoding (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.latent_robustness": {
+   "value": 0.55,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (1 s) / latent_robustness (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.generalization": {
+   "value": 0.85,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Conv-VAE (1 s) / generalization (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.conv_vae_1000.compression": {
+   "value": 2.0,
+   "unit": "×",
+   "digits": 1,
+   "source": "table2.json :: Conv-VAE (1 s) / compression (conv-vae-1000to1, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.single_neuron_recon": {
+   "value": 0.22,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS / single_neuron_recon (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.population_stats": {
+   "value": 0.05,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS / population_stats (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.downstream_decoding": {
+   "value": 0.48,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS / downstream_decoding (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.downstream_encoding": {
+   "value": 0.0,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS / downstream_encoding (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.latent_robustness": {
+   "value": 0.53,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS / latent_robustness (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.generalization": {
+   "value": 0.84,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS / generalization (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.ldns.compression": {
+   "value": 0.86,
+   "unit": "×",
+   "digits": 2,
+   "source": "table2.json :: LDNS / compression (ldns, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.single_neuron_recon": {
+   "value": 0.9,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-FSQ / single_neuron_recon (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.population_stats": {
+   "value": 0.67,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-FSQ / population_stats (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.downstream_decoding": {
+   "value": 0.37,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-FSQ / downstream_decoding (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.downstream_encoding": {
+   "value": 0.14,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-FSQ / downstream_encoding (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.latent_robustness": {
+   "value": 0.51,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-FSQ / latent_robustness (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.generalization": {
+   "value": 0.86,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-FSQ / generalization (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_fsq.compression": {
+   "value": 3.2,
+   "unit": "×",
+   "digits": 1,
+   "source": "table2.json :: Wavelet-FSQ / compression (wavelet-fsq, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.single_neuron_recon": {
+   "value": 0.96,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / single_neuron_recon (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.population_stats": {
+   "value": 0.77,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / population_stats (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.downstream_decoding": {
+   "value": 0.44,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / downstream_decoding (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.downstream_encoding": {
+   "value": 0.18,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / downstream_encoding (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.latent_robustness": {
+   "value": 0.6,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / latent_robustness (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.generalization": {
+   "value": 0.93,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / generalization (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.wavelet_ae.compression": {
+   "value": 0.5,
+   "unit": "×",
+   "digits": 2,
+   "source": "table2.json :: Wavelet-AE / compression (wavelet-ae-4-channels, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.single_neuron_recon": {
+   "value": 0.35,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / single_neuron_recon (ldns-perceiver, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.population_stats": {
+   "value": 0.18,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / population_stats (ldns-perceiver, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.downstream_decoding": {
+   "value": 0.46,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / downstream_decoding (ldns-perceiver, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.downstream_encoding": {
+   "value": 0.12,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / downstream_encoding (ldns-perceiver, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.latent_robustness": {
+   "value": 0.74,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / latent_robustness (ldns-perceiver, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.generalization": {
+   "value": 0.86,
+   "unit": null,
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / generalization (ldns-perceiver, paper Table 2)"
+  },
+  "tokenizer.t2.perceiver_ldns.compression": {
+   "value": 0.86,
+   "unit": "×",
+   "digits": 2,
+   "source": "table2.json :: LDNS-Perceiver / compression (ldns-perceiver, paper Table 2)"
+  },
+  "zoo.viewer_family.wavelet": {
+   "value": 8,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.conv-vae": {
+   "value": 16,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.conv-mmd-vae": {
+   "value": 5,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.conv-bsq": {
+   "value": 3,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.conv-fsq": {
+   "value": 2,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.conv-vq": {
+   "value": 3,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.pca": {
+   "value": 2,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.cs": {
+   "value": 4,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.transformer-vq": {
+   "value": 2,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.ldns": {
+   "value": 1,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "zoo.viewer_family.ldns-perceiver": {
+   "value": 1,
+   "unit": "tokenizers",
+   "digits": 0,
+   "source": "results_runs.json rows grouped by family"
+  },
+  "generalization.median_retention.xS": {
+   "value": 0.9123,
+   "unit": null,
+   "digits": 2,
+   "display": "91%",
+   "source": "generalization_runs.json medians.all_runs.xS: median over the 47 runs of the retention on held-out sessions (result export v3)"
+  },
+  "generalization.median_retention.xSub": {
+   "value": 0.9287,
+   "unit": null,
+   "digits": 2,
+   "display": "93%",
+   "source": "generalization_runs.json medians.all_runs.xSub: median over the 47 runs of the retention on held-out subjects (result export v3)"
+  },
+  "generalization.median_retention.xSrc": {
+   "value": 0.844,
+   "unit": null,
+   "digits": 2,
+   "display": "84%",
+   "source": "generalization_runs.json medians.all_runs.xSrc: median over the 47 runs of the retention on held-out sources (result export v3)"
+  },
+  "runs.cs_100to1.ridge_cursor_vel": {
+   "value": 0.028,
+   "unit": "R²",
+   "digits": 3,
+   "source": "results_runs.json :: cs-100to1 / downstream_decoding/behavioral_regression_cursor_vel (result export v3)"
+  },
+  "runs.conv_vae_100to1.ridge_cursor_vel": {
+   "value": 0.256,
+   "unit": "R²",
+   "digits": 3,
+   "source": "results_runs.json :: conv-vae-100to1 / downstream_decoding/behavioral_regression_cursor_vel (result export v3)"
+  },
+  "runs.corr.recon_vs_encoding": {
+   "value": 0.37,
+   "unit": null,
+   "digits": 2,
+   "source": "results_runs.json: Pearson r across the 42 runs of the 200 ms cohort, single-neuron reconstruction score vs encoding nc_r2 (result export v3). Site analysis (not in the paper); recomputed 2026-11-24: Pearson, n = 42 (the 5 runs of the 1000 ms cohort lack these values)"
+  },
+  "runs.corr.recon_vs_ridge_vel": {
+   "value": -0.12,
+   "unit": null,
+   "digits": 2,
+   "source": "results_runs.json: Pearson r across the 42 runs of the 200 ms cohort, single-neuron reconstruction score vs ridge R² for cursor velocity (result export v3). Site analysis (not in the paper); recomputed 2026-11-24: Pearson, n = 42 (the 5 runs of the 1000 ms cohort lack these values)"
+  },
+  "runs.corr.popstruct_vs_ridge_vel": {
+   "value": 0.51,
+   "unit": null,
+   "digits": 2,
+   "source": "results_runs.json: Pearson r across the 42 runs of the 200 ms cohort, latent population structure preservation vs ridge R² for cursor velocity (result export v3). Site analysis (not in the paper); recomputed 2026-11-24: Pearson, n = 42 (the 5 runs of the 1000 ms cohort lack these values)"
+  },
+  "runs.n_cohort_200ms": {
+   "value": 42,
+   "unit": "tokenizers",
+   "digits": 0,
+
+   "source": "results_runs.json rows with cohort = 200 ms"
+  },
+  "generalization.mean_xsrc": {
+   "value": 0.84,
+   "unit": null,
+   "digits": 2,
+   "source": "tex L587: 'the generalization score, the retention on those datasets, averages 0.84 (s.d. 0.05) over 47 tokenizers'"
+  },
+  "generalization.sd_xsrc": {
+   "value": 0.05,
+   "unit": null,
+   "digits": 2,
+   "source": "tex L587: s.d. of the generalization score over 47 tokenizers"
+
+  }
+ }
+}

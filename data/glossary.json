@@ -1,0 +1,422 @@
+{
+ "_provenance": {
+  "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex; docs/viewer_glossary.md (suffix semantics)",
+  "status": "partial",
+  "note": "Glossary terms from docs/PLAN.md section 7.9 plus the result-browser glossary suffix semantics. Definitions paraphrase the paper.",
+  "exported_at": "2026-10-05"
+ },
+ "terms": [
+  {
+   "id": "token",
+   "term": "Token",
+   "definition": "The unit of a tokenizer's output: a continuous vector (e.g. 16 floats) or a discrete code index that stands for a patch of spiking activity (one neuron x 100 ms for the single-neuron Conv-VAE).",
+   "used_in": [
+    "tokenizers",
+    "evaluation"
+   ]
+  },
+  {
+   "id": "bin",
+   "term": "Bin",
+   "definition": "A fixed time interval in which we count spikes. The framework evaluates at 1 ms bins (binary); population tokenizers use 10 ms (LDNS, LDNS-Perceiver) or 1 ms (Wavelet) bins.",
+   "used_in": [
+    "datasets",
+    "evaluation"
+   ]
+  },
+  {
+   "id": "window",
+   "term": "Window",
+   "definition": "The stretch of time that a tokenizer encodes at once (100 ms to 5 s depending on the model); windows tile the recording without overlap.",
+   "used_in": [
+    "tokenizers"
+   ]
+  },
+  {
+   "id": "compression-level",
+   "term": "Token duration (100 ms, 1 s)",
+   "definition": "The stretch of one neuron's activity that a single-neuron tokenizer turns into one token: 100 ms or 1 s.",
+   "used_in": [
+    "tokenizers",
+    "results-compression"
+   ]
+  },
+  {
+   "id": "compression-rate",
+   "term": "Compression rate",
+   "definition": "Input bits over output bits per patch: U·T·log2(Δ+1) input bits against log2 V (discrete) or 16·D (continuous) output bits. Values above 1 compress.",
+   "used_in": [
+    "metrics-compression_rate",
+    "results-compression"
+   ]
+  },
+  {
+   "id": "arithmetic-coding-reference",
+   "term": "Arithmetic-coding reference (~2.1x)",
+   "definition": "The near-optimal lossless compression rate of a variable-length coder in the single-neuron 1 ms setting; we use it as the reference for the compression axis.",
+   "used_in": [
+    "results-compression"
+   ]
+  },
+  {
+   "id": "single-neuron-tokenizer",
+   "term": "Single-neuron tokenizer",
+   "definition": "Encodes one unit's 1-D spike sequence at a time with weights shared across units; it treats the neuron axis as a batch dimension.",
+   "used_in": [
+    "tokenizers"
+   ]
+  },
+  {
+   "id": "population-tokenizer",
+   "term": "Population tokenizer",
+   "definition": "Encodes the joint T x N activity of all simultaneously recorded neurons, gaining access to pairwise structure at the cost of handling variable neuron sets.",
+   "used_in": [
+    "tokenizers"
+   ]
+  },
+  {
+   "id": "bottleneck",
+   "term": "Bottleneck",
+   "definition": "The layer that constrains the latent: continuous (VAE, AE) or discrete quantizers (VQ, FSQ, BSQ, LFQ, RVQ and residual/grouped variants).",
+   "used_in": [
+    "tokenizers-bottlenecks"
+   ]
+  },
+  {
+   "id": "vq",
+   "term": "Vector quantization (VQ)",
+   "definition": "Snaps each latent vector to its nearest entry in a learned codebook and trains with commitment and codebook losses (van den Oord et al., 2017).",
+   "used_in": [
+    "tokenizers-bottlenecks"
+   ]
+  },
+  {
+   "id": "fsq",
+   "term": "Finite scalar quantization (FSQ)",
+   "definition": "Bounds each latent dimension with tanh and rounds it to one of L levels; the implicit codebook is the product of the levels and it needs no auxiliary loss (Mentzer et al., 2023).",
+   "used_in": [
+    "tokenizers-bottlenecks"
+   ]
+  },
+  {
+   "id": "rfsq",
+   "term": "Residual FSQ (rFSQ)",
+   "definition": "Sequential FSQ stages, each quantizing the residual of the previous one. Conv-RFSQ uses four stages with levels [8, 5, 5, 5] (1,000 codes each); Wavelet-RFSQ uses 2 or 4 stages.",
+   "used_in": [
+    "tokenizers-conv-discrete"
+   ]
+  },
+  {
+   "id": "bsq",
+   "term": "Binary spherical quantization (BSQ)",
+   "definition": "Projects latents onto the unit sphere and binarizes each coordinate, with an entropy penalty (Zhao et al., 2024).",
+   "used_in": [
+    "tokenizers-bottlenecks"
+   ]
+  },
+  {
+   "id": "lfq",
+   "term": "Lookup-free quantization (LFQ)",
+   "definition": "Quantizes each latent dimension to a sign bit so the code index is the binary word itself; it trains with an entropy loss (Yu et al., 2023).",
+   "used_in": [
+    "tokenizers-bottlenecks"
+   ]
+  },
+  {
+   "id": "rvq",
+   "term": "Residual vector quantization (RVQ)",
+   "definition": "A cascade of VQ codebooks each quantizing the residual of the previous stage (Zeghidour et al., 2021).",
+   "used_in": [
+    "tokenizers-bottlenecks"
+   ]
+  },
+  {
+   "id": "grouped-residual",
+   "term": "Grouped residual quantization (GRFSQ, GRLFQ, RLFQ)",
+   "definition": "Residual quantizers applied to groups of latent dimensions (GR-) or residual LFQ (RLFQ); RLFQ appears among the discrete variants of the single-neuron convolutional tokenizer in the appendix table of reconstruction quality across generalization regimes.",
+   "used_in": [
+    "results-reconstruction"
+   ]
+  },
+  {
+   "id": "vae-bottleneck",
+   "term": "VAE bottleneck",
+   "definition": "Diagonal Gaussian posterior with a KL penalty toward N(0, I); the Conv-VAE uses a tiny weight (1e-6, cyclically annealed) and uses the posterior mean at inference.",
+   "used_in": [
+    "tokenizers-conv-vae"
+   ]
+  },
+  {
+   "id": "sigreg",
+   "term": "SIGReg",
+   "definition": "Sliced Epps–Pulley latent regularizer from LeJEPA (Balestriero & LeCun, 2025) that pushes the pooled latent distribution toward an isotropic Gaussian; weight 1e-2 in the 100 ms Conv-VAE of Table 2, 1e-6 in LDNS-Perceiver.",
+   "used_in": [
+    "tokenizers-conv-vae"
+   ]
+  },
+  {
+   "id": "curvature-penalty",
+   "term": "Latent straightening / curvature penalty",
+   "definition": "Second-order penalty sum_t ||z_{t+2} - 2 z_{t+1} + z_t||^2 that discourages sharp bends in the latent trajectory (LDNS-Perceiver, weight 1e-4; 'curveloss' Conv-VAE variants).",
+   "used_in": [
+    "tokenizers-perceiver-ldns"
+   ]
+  },
+  {
+   "id": "poisson-floor",
+   "term": "Poisson floor",
+   "definition": "The score of a rate-matched Poisson tokenizer (rates at 10 ms, spikes redrawn) that keeps per-neuron firing rates and discards all other structure; normalized score 0.",
+   "used_in": [
+    "evaluation",
+    "tokenizers-poisson-baseline"
+   ]
+  },
+  {
+   "id": "perfect-ceiling",
+   "term": "Perfect-reconstruction ceiling",
+   "definition": "The value a metric takes when the reconstruction equals the input; normalized score 1.",
+   "used_in": [
+    "evaluation"
+   ]
+  },
+  {
+   "id": "poisson-normalized-score",
+   "term": "Poisson-normalized score",
+   "definition": "(m_model - m_Poisson) / (m_perfect - m_Poisson), clipped at -1 before averaging into the SN Recon and Pop. Stats axes.",
+   "used_in": [
+    "evaluation"
+   ]
+  },
+  {
+   "id": "xt",
+   "term": "xT (held-out time)",
+   "definition": "Within-session temporal split: held-out intervals of a session whose other intervals we used for training. The in-distribution reference tier.",
+   "used_in": [
+    "datasets",
+    "results-generalization"
+   ]
+  },
+  {
+   "id": "xs",
+   "term": "xS (held-out session)",
+   "definition": "Held-out sessions from subjects present in training.",
+   "used_in": [
+    "datasets",
+    "results-generalization"
+   ]
+  },
+  {
+   "id": "xsub",
+   "term": "xSub (held-out subject)",
+   "definition": "Held-out subjects from a dataset present in training.",
+   "used_in": [
+    "datasets",
+    "results-generalization"
+   ]
+  },
+  {
+   "id": "xsrc",
+   "term": "xSrc (held-out source)",
+   "definition": "Entire datasets that we withhold from training (C4, Cowley, Wingert), which can also withhold whole species or brain regions.",
+   "used_in": [
+    "datasets",
+    "results-generalization"
+   ]
+  },
+  {
+   "id": "retention-ratio",
+   "term": "Retention ratio",
+   "definition": "Direction-aware ratio of a metric on a held-out session to its mean over the held-out-time (xT) sessions of the same dataset (all xT sessions for xSrc), clipped to [0, 1]; 1 means no degradation.",
+   "used_in": [
+    "metrics-generalization_retention"
+   ]
+  },
+  {
+   "id": "geometric-mean-retention",
+   "term": "Geometric-mean retention (G)",
+   "definition": "exp of the mean log retention over the reconstruction metrics on the cross-source (xSrc) tier, with an ε = 1e-3 floor; penalizes severe degradation on any metric.",
+   "used_in": [
+    "metrics-generalization_retention"
+   ]
+  },
+  {
+   "id": "psth",
+   "term": "PSTH",
+   "definition": "Peri-stimulus time histogram: the repeat-averaged response time course to a stimulus; the conditional-mean target of encoding models.",
+   "used_in": [
+    "results-encoding"
+   ]
+  },
+  {
+   "id": "fano-factor",
+   "term": "Fano factor",
+   "definition": "Variance over mean of spike counts in a window; 1 for Poisson, above 1 for over-dispersed firing.",
+   "used_in": [
+    "metrics-fano_factor_error"
+   ]
+  },
+  {
+   "id": "acg",
+   "term": "Autocorrelogram (ACG)",
+   "definition": "Histogram of time lags between a neuron's own spikes (1 ms grid, zero lag excluded); shows refractoriness and bursting.",
+   "used_in": [
+    "metrics-acg_correlation"
+   ]
+  },
+  {
+   "id": "ccg",
+   "term": "Cross-correlogram (CCG)",
+   "definition": "Histogram of lags between spikes of two neurons (zero lag kept); shows fine-scale synchrony.",
+   "used_in": [
+    "metrics-ccg_correlation"
+   ]
+  },
+  {
+   "id": "functional-connectivity",
+   "term": "Functional connectivity",
+   "definition": "A unit pair counts as connected when its CCG has a peak with |z| > 3; the metric compares original and reconstruction by F1.",
+   "used_in": [
+    "metrics-connectivity_f1"
+   ]
+  },
+  {
+   "id": "participation-ratio",
+   "term": "Participation ratio",
+   "definition": "(sum λ)^2 / sum λ^2 of the population covariance eigenvalues: a continuous estimate of linear dimensionality.",
+   "used_in": [
+    "metrics-dimensionality_error"
+   ]
+  },
+  {
+   "id": "subspace-overlap",
+   "term": "Subspace overlap",
+   "definition": "Chordal overlap of the principal angles θ between top-K PCA subspaces of original and reconstruction: 1 − sqrt(mean sin²θ).",
+   "used_in": [
+    "metrics-subspace_overlap"
+   ]
+  },
+  {
+   "id": "population-coupling",
+   "term": "Population coupling",
+   "definition": "A neuron's correlation with the summed activity of all other neurons (Okun et al., 2015).",
+   "used_in": [
+    "metrics-population_coupling"
+   ]
+  },
+  {
+   "id": "rsa",
+   "term": "RSA / RDM",
+   "definition": "Representational similarity analysis: Spearman correlation between the upper triangles of representational dissimilarity matrices built in input and latent space.",
+   "used_in": [
+    "metrics-population_structure_preservation"
+   ]
+  },
+  {
+   "id": "knn-overlap",
+   "term": "k-NN neighborhood overlap",
+   "definition": "Fraction of nearest neighbors shared between the input and latent geometry as a function of k; diagnostic metadata of the RSA metric.",
+   "used_in": [
+    "metrics-knn_neighborhood_overlap"
+   ]
+  },
+  {
+   "id": "repeat-snr",
+   "term": "Repeat-trial SNR",
+   "definition": "Signal variance across stimulus means divided by noise variance across repeats in latent space, with a finite-repeat bias correction.",
+   "used_in": [
+    "metrics-repeats_snr"
+   ]
+  },
+  {
+   "id": "nuclr",
+   "term": "NuCLR embeddings",
+   "definition": "Neuron-embedding model (Arora et al., 2025), not a tokenizer. It trains with a two-view contrastive objective and outputs a 256-d vector per unit; LDNS-Perceiver uses frozen NuCLR embeddings for neuron identity and session context across variable populations.",
+   "used_in": [
+    "tokenizers-perceiver-ldns"
+   ]
+  },
+  {
+   "id": "perceiver",
+   "term": "Perceiver cross-attention",
+   "definition": "A fixed set of learned latent queries attends to a variable-size input set, compressing N neurons to M latent tokens per time bin.",
+   "used_in": [
+    "tokenizers-perceiver-ldns"
+   ]
+  },
+  {
+   "id": "s4",
+   "term": "S4 temporal mixer",
+   "definition": "Structured state-space sequence layer that LDNS and LDNS-Perceiver use to mix information along time.",
+   "used_in": [
+    "tokenizers-ldns"
+   ]
+  },
+  {
+   "id": "brainsets",
+   "term": "brainsets",
+   "definition": "The data-preparation framework (Azabou et al., 2023) whose pipelines convert each public dataset into standardized per-session HDF5 files.",
+   "used_in": [
+    "datasets",
+    "resources"
+   ]
+  },
+  {
+   "id": "tier-selection",
+   "term": "Selection config",
+   "definition": "YAML files under ntt/config/data listing which sessions form each train/val/test split and tier.",
+   "used_in": [
+    "datasets",
+    "resources"
+   ]
+  },
+  {
+   "id": "cross-session-mean",
+   "term": "Cross-session mean (::std, ::n, ::norm)",
+   "definition": "We report each metric as its mean over sessions; ::std is the sample standard deviation (ddof = 1, None if fewer than two sessions), ::n the count of finite session values, ::norm the Poisson-normalized value where a Poisson comparison exists (absent for encoding/*, decoding/test_r2, robustness/* and behavioral probes).",
+   "used_in": [
+    "explorer"
+   ]
+  },
+  {
+   "id": "composite-score",
+   "term": "Composite score (axis)",
+   "definition": "One of the seven axis scores (SN Recon, Pop. Stats, Decoding, Encoding, Latent Rob., Generalization, Compression), each a family-weighted mean of its member metrics in the axis's natural units: the bin-size variants of one metric together carry weight one.",
+   "used_in": [
+    "results",
+    "explorer"
+   ]
+  },
+  {
+   "id": "miller-madow",
+   "term": "Miller–Madow correction",
+   "definition": "Bias correction (K-1)/(2N) that we add to the plug-in entropy/MI estimate; we mark the estimate unreliable when the sample-to-occupied-cell ratio is below five.",
+   "used_in": [
+    "metrics-mutual_information"
+   ]
+  },
+  {
+   "id": "wasserstein",
+   "term": "1-Wasserstein distance",
+   "definition": "Earth mover's distance between two distributions; ISI divergence uses it.",
+   "used_in": [
+    "metrics-isi_divergence"
+   ]
+  },
+  {
+   "id": "hiera",
+   "term": "Hiera backbone",
+   "definition": "Hierarchical vision transformer (Hiera-tiny, 112 x 112 input) that we trained from scratch as the image feature extractor in the encoding evaluation.",
+   "used_in": [
+    "results-encoding"
+   ]
+  },
+  {
+   "id": "poyo",
+   "term": "POYO decoder",
+   "definition": "Spike-time transformer decoder (Azabou et al., 2023); the 1.3M-parameter d = 64 variant decodes cursor velocity from frozen tokens.",
+   "used_in": [
+    "results-decoding"
+   ]
+  }
+ ]
+}

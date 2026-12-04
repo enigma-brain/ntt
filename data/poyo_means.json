@@ -1,0 +1,354 @@
+{
+ "_provenance": {
+  "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex :: Table S-plotted-means (tab:poyo-plotted-means), Tables tab:poyo-single-session-trials, tab:poyo-fold-a, tab:poyo-tokenizer-inputs, tab:poyo-hyperparams; Appendix D.2",
+  "status": "paper_table",
+  "note": "Values of the appendix table of plotted POYO means (tab:poyo-plotted-means; the plotted means of Figure 4 panels A-D, whose camera-ready bars differ slightly), with the session lists, trial counts and decoder hyperparameters. Per-seed/per-session values are not in the paper.",
+  "exported_at": "2026-10-05"
+ },
+ "figure": "tokenizer/fig4_poyo_evals.png",
+ "methods": [
+  {
+   "id": "baseline",
+   "label": "Baseline (spike times)",
+   "tokenizer_id": null,
+   "token_dim": 64,
+   "input_tokens_per_s": 329,
+   "color_key": "poisson-baseline",
+   "note": "Native POYO event tokens with encoder cross-attention; 16 latent tokens per 0.125 s step."
+  },
+  {
+   "id": "single_unit",
+   "label": "Single-unit tokenizer",
+   "tokenizer_id": "conv_vae_100",
+   "token_dim": 16,
+   "input_tokens_per_s": 553,
+   "color_key": "conv-vae",
+   "note": "Frozen single-unit tokenizer (token dim 16); the paper does not name the checkpoint; we assume the 100 ms Conv-VAE."
+  },
+  {
+   "id": "pop_level",
+   "label": "Pop.-level tokenizer (LDNS-Perceiver)",
+   "tokenizer_id": "perceiver_ldns",
+   "token_dim": 8,
+   "input_tokens_per_s": 800,
+   "color_key": "perceiver-ldns",
+   "note": ""
+  }
+ ],
+ "panels": [
+  {
+   "id": "a",
+   "title": "Single-session scratch decoding",
+   "x_label": "data budget",
+   "y_label": "test R²",
+   "conditions": [
+    {
+     "label": "Half-data test R²",
+     "x": "half",
+     "values": {
+      "baseline": 0.8234,
+      "single_unit": 0.8024,
+      "pop_level": 0.7898
+     }
+    },
+    {
+     "label": "Full-data test R²",
+     "x": "full",
+     "values": {
+      "baseline": 0.8476,
+      "single_unit": 0.8365,
+      "pop_level": 0.8261
+     }
+    }
+   ],
+   "n_sessions": 8,
+   "seeds": [
+    42,
+    43
+   ],
+   "steps": 3400
+  },
+  {
+   "id": "b",
+   "title": "Single-session calibration (two base sessions → held-out sessions)",
+   "x_label": "target-session trials",
+   "y_label": "test R²",
+   "conditions": [
+    {
+     "label": "Finetune using 4 trials",
+     "x": 4,
+     "values": {
+      "baseline": 0.4618,
+      "single_unit": 0.4006,
+      "pop_level": 0.4015
+     }
+    },
+    {
+     "label": "Finetune using 8 trials",
+     "x": 8,
+     "values": {
+      "baseline": 0.5911,
+      "single_unit": 0.5312,
+      "pop_level": 0.5306
+     }
+    },
+    {
+     "label": "Finetune using 16 trials",
+     "x": 16,
+     "values": {
+      "baseline": 0.7002,
+      "single_unit": 0.665,
+      "pop_level": 0.6752
+     }
+    },
+    {
+     "label": "Finetune using 32 trials",
+     "x": 32,
+     "values": {
+      "baseline": 0.7709,
+      "single_unit": 0.7417,
+      "pop_level": 0.7512
+     }
+    },
+    {
+     "label": "Finetune using 86 trials",
+     "x": 86,
+     "values": {
+      "baseline": 0.8187,
+      "single_unit": 0.782,
+      "pop_level": 0.7966
+     }
+    }
+   ],
+   "steps": 800
+  },
+  {
+   "id": "c",
+   "title": "Multi-session training (four sessions)",
+   "x_label": "",
+   "y_label": "validation R²",
+   "conditions": [
+    {
+     "label": "Multi-session model validation R²",
+     "x": "multi",
+     "values": {
+      "baseline": 0.8497,
+      "single_unit": 0.8654,
+      "pop_level": 0.8397
+     }
+    }
+   ],
+   "n_sessions": 4,
+   "seeds": [
+    42,
+    43
+   ],
+   "steps": 6800
+  },
+  {
+   "id": "d",
+   "title": "Calibration of the multi-session model to held-out sessions",
+   "x_label": "target-session trials",
+   "y_label": "test R²",
+   "conditions": [
+    {
+     "label": "Finetune using 4 trials",
+     "x": 4,
+     "values": {
+      "baseline": 0.4549,
+      "single_unit": 0.4791,
+      "pop_level": 0.4253
+     }
+    },
+    {
+     "label": "Finetune using 8 trials",
+     "x": 8,
+     "values": {
+      "baseline": 0.623,
+      "single_unit": 0.6214,
+      "pop_level": 0.587
+     }
+    },
+    {
+     "label": "Finetune using 16 trials",
+     "x": 16,
+     "values": {
+      "baseline": 0.7215,
+      "single_unit": 0.7431,
+      "pop_level": 0.6997
+     }
+    },
+    {
+     "label": "Finetune using 32 trials",
+     "x": 32,
+     "values": {
+      "baseline": 0.7745,
+      "single_unit": 0.7842,
+      "pop_level": 0.7578
+     }
+    },
+    {
+     "label": "Finetune using 86 trials",
+     "x": 86,
+     "values": {
+      "baseline": 0.8184,
+      "single_unit": 0.8309,
+      "pop_level": 0.7965
+     }
+    }
+   ],
+   "steps": 800
+  }
+ ],
+ "single_session_trials": [
+  {
+   "session": "c_20131217_random_target_reaching",
+   "half_trials": 52,
+   "full_trials": 105
+  },
+  {
+   "session": "c_20151103_center_out_reaching",
+   "half_trials": 51,
+   "full_trials": 102
+  },
+  {
+   "session": "c_20151104_center_out_reaching",
+   "half_trials": 64,
+   "full_trials": 129
+  },
+  {
+   "session": "j_20160406_center_out_reaching",
+   "half_trials": 45,
+   "full_trials": 91
+  },
+  {
+   "session": "m_20140214_random_target_reaching",
+   "half_trials": 52,
+   "full_trials": 105
+  },
+  {
+   "session": "m_20150511_center_out_reaching",
+   "half_trials": 99,
+   "full_trials": 199
+  },
+  {
+   "session": "t_20130820_random_target_reaching",
+   "half_trials": 43,
+   "full_trials": 86
+  },
+  {
+   "session": "t_20130822_random_target_reaching",
+   "half_trials": 66,
+   "full_trials": 133
+  }
+ ],
+ "multi_session": {
+  "base_model_sessions": [
+   "c_20151103_center_out_reaching",
+   "m_20140214_random_target_reaching",
+   "c_20151104_center_out_reaching",
+   "t_20130820_random_target_reaching"
+  ],
+  "finetune_target_sessions": [
+   "c_20131217_random_target_reaching",
+   "m_20150511_center_out_reaching",
+   "j_20160406_center_out_reaching",
+   "t_20130822_random_target_reaching"
+  ]
+ },
+ "protocol": {
+  "dataset_id": "perich_miller_population_2018",
+  "target": "cursor velocity divided by 20 (a fixed scale, as in POYO)",
+  "loss": "MSE",
+  "metric": "stitched held-out R² averaged across sessions",
+  "optimizer": "SparseLamb, weight decay 1e-4, OneCycle cosine schedule, warmup fraction 0.05, initial/final LR divisors 25 and 40",
+  "steps": {
+   "single_session": 3400,
+   "multi_session": 6800,
+   "calibration": 800
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "parameters": "1.3M (d = 64)",
+  "note": "For tokenizer inputs the encoder cross-attention stage is removed and the decoder is trained directly on frozen tokenizer outputs through a lightweight adapter; the spike-time baseline keeps the standard POYO event-token interface."
+ },
+ "hyperparameters": [
+  {
+   "group": "General",
+   "setting": "Input window",
+   "value": "1.0 s"
+  },
+  {
+   "group": "General",
+   "setting": "Model dim",
+   "value": 64
+  },
+  {
+   "group": "General",
+   "setting": "Attention head dimension",
+   "value": 64
+  },
+  {
+   "group": "General",
+   "setting": "Cross-attention heads",
+   "value": 2
+  },
+  {
+   "group": "General",
+   "setting": "Self-attention heads",
+   "value": 8
+  },
+  {
+   "group": "General",
+   "setting": "Self-attention depth",
+   "value": 6
+  },
+  {
+   "group": "General",
+   "setting": "FFN dropout",
+   "value": 0.2
+  },
+  {
+   "group": "General",
+   "setting": "Linear dropout",
+   "value": 0.4
+  },
+  {
+   "group": "General",
+   "setting": "Attention dropout",
+   "value": 0.2
+  },
+  {
+   "group": "General",
+   "setting": "Embedding init scale",
+   "value": 0.02
+  },
+  {
+   "group": "General",
+   "setting": "Rotary t_min / t_max",
+   "value": "1e-4 s / 4.0 s"
+  },
+  {
+   "group": "Tokenizer",
+   "setting": "Cross-attention",
+   "value": "POYO Decoder only"
+  },
+  {
+   "group": "Spike-times baseline only",
+   "setting": "Cross-attention",
+   "value": "POYO Encoder & Decoder"
+  },
+  {
+   "group": "Spike-times baseline only",
+   "setting": "Latent tokens per step",
+   "value": 16
+  },
+  {
+   "group": "Spike-times baseline only",
+   "setting": "Latent step",
+   "value": "0.125 s (8 latent steps per window)"
+  }
+ ]
+}

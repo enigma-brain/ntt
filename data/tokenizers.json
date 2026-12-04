@@ -1,0 +1,1782 @@
+{
+ "_provenance": {
+  "source": "Evaluating Neural Data Tokenizers (NeurIPS 2026 Evaluations & Datasets Track, camera-ready), context/ntt_evals_and_datasets_paper/neurips_2026.tex; ntt configs under context/ntt/config/tokenizer/contrib; camera-ready result export v3 (ntt_camera_ready_results_v3, ntt commit 3d6b52cb), provisional",
+  "status": "partial",
+  "note": "Registry of every tokenizer label in Table 2 and the latent-metrics, population-reconstruction, decoding, encoding and reconstruction-regimes appendix tables (tags tokenizer:T2, S2, S3, S4, S5, S6 follow the table_id of each data file), plus the 47 runs of the camera-ready result export and the registered ntt kinds that are not in the paper. run_names name the runs of the export for each entry; primary_run is the run shown for a main-table row; aliases are other ids the appendix tables use for the same model. compression_ratio_bits are the export values for the main-table rows.",
+  "exported_at": "2026-10-05"
+ },
+ "family_slugs": [
+  "conv-vae",
+  "conv-discrete",
+  "transformer-vq",
+  "perceiver-ldns",
+  "wavelet-fsq",
+  "ldns",
+  "pca",
+  "compressed-sensing",
+  "poisson-baseline"
+ ],
+ "tokenizers": [
+  {
+   "id": "conv_vae_100",
+   "paper_label": "Conv-VAE",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "Conv-VAE ($100:1$)"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "Conv-VAE (100:1)"
+    },
+    {
+     "table": "tokenizer:S4",
+     "label": "Conv-VAE (100:1)"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Conv-VAE (100:1)"
+    },
+    {
+     "table": "tokenizer:S6",
+     "label": "Conv-VAE (HR)"
+    }
+   ],
+   "family_slug": "conv-vae",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": 0.391,
+   "latent_dim": 16,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-vae-100to1"
+   ],
+   "primary_run": "conv-vae-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml",
+    "ntt/config/experiment/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "kl (beta 1e-6, cyclical annealing)",
+    "sigreg (1e-2)"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S4",
+    "tokenizer:S5",
+    "tokenizer:S6"
+   ],
+   "viewer_family": "conv-vae",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "vae",
+   "color_key": "conv-vae",
+   "notes": "1 token per 100 ms. The table row is the run conv-vae-100to1: binary cross-entropy, depthwise convolutions over neurons with neuron kernel 1, a light decoder, non-causal temporal layers, KL annealed to 1e-6 and SIGReg weight 1e-2. base.yaml ships with temporal_patch_size 50 (200 ms tokens); the 100:1 runs use 25 ms patches x 2 downsamples = 100. Training window 1 s; 62,500 steps, batch 512, AdamW 7e-4.",
+   "hf_models": [
+    "conv-vae-100to1"
+   ]
+  },
+  {
+   "id": "conv_vae_1000",
+   "paper_label": "Conv-VAE (1 s)",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "Conv-VAE ($1000:1$)"
+    },
+    {
+     "table": "tokenizer:S6",
+     "label": "Conv-VAE (LR)"
+    }
+   ],
+   "family_slug": "conv-vae",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 1000,
+   "window_ms": 5000,
+   "compression_level": "1000:1",
+   "compression_ratio_bits": 1.953,
+   "latent_dim": 32,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-vae-1000to1"
+   ],
+   "primary_run": "conv-vae-1000to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml",
+    "ntt/config/experiment/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "kl",
+    "sigreg"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S6"
+   ],
+   "viewer_family": "conv-vae",
+   "regime_short": "per-neuron · 1000ms→1tok per neuron",
+   "variant": "vae",
+   "color_key": "conv-vae",
+   "notes": "1000:1 regime: 1 token per 1 s with 5x longer context (reconstruction-regimes appendix table). p = 125 and three downsampled stages on a 5 s window give 5 latent steps with d_z = 32, plus an attention block across neurons at the bottleneck resolution. In the result export this run is in the 1000 ms cohort, which is scored separately from the 200 ms cohort.",
+   "hf_models": [
+    "conv-vae-1000to1"
+   ]
+  },
+  {
+   "id": "conv_vae_viewer_variants",
+   "paper_label": "Conv-VAE zoo variants",
+   "paper_labels": [],
+   "family_slug": "conv-vae",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-vae-100to1-causal-kl-1e-7-straightening",
+    "conv-vae-100to1-z32-sigreg-1e-3",
+    "conv-vae-100to1-z32-sigreg-2e-3",
+    "conv-vae-100to1-causal-kl-1e-7-kernel-3-straightening",
+    "conv-vae-100to1-z32-sigreg-1e-3-input-jitter",
+    "conv-vae-100to1-sigreg-1e-3-medium-data",
+    "conv-vae-100to1-sigreg-1e-3-small-data",
+    "conv-vae-100to1-z8-sigreg-1e-3",
+    "conv-vae-100to1-causal-kl-1e-7-kernel-3",
+    "conv-vae-100to1-no-sigreg",
+    "conv-vae-100to1-z4-sigreg-1e-3",
+    "conv-vae-100to1-causal-kl-1e-6",
+    "conv-vae-100to1-sigreg-1e-3",
+    "conv-vae-100to1-sigreg-1e-3-full-data"
+   ],
+   "primary_run": "conv-vae-100to1-causal-kl-1e-7-straightening",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "kl",
+    "sigreg (some runs)",
+    "curvature/straightening penalty (curveloss runs)"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": "conv-vae",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "vae",
+   "color_key": "conv-vae",
+   "notes": "Latent-width (z4, z8, z16, z32), SIGReg-weight (1e-3, 2e-3), corpus-size (small, medium, full) and architecture (causal, no-SIGReg, straightening and kernel-3 variants, as named on the model cards) ablations of the Conv-VAE present in the result export only.",
+   "hf_models": [
+    "conv-vae-100to1-causal-kl-1e-7-straightening",
+    "conv-vae-100to1-z32-sigreg-1e-3",
+    "conv-vae-100to1-z32-sigreg-2e-3",
+    "conv-vae-100to1-causal-kl-1e-7-kernel-3-straightening",
+    "conv-vae-100to1-z32-sigreg-1e-3-input-jitter",
+    "conv-vae-100to1-sigreg-1e-3-medium-data",
+    "conv-vae-100to1-sigreg-1e-3-small-data",
+    "conv-vae-100to1-z8-sigreg-1e-3",
+    "conv-vae-100to1-causal-kl-1e-7-kernel-3",
+    "conv-vae-100to1-no-sigreg",
+    "conv-vae-100to1-z4-sigreg-1e-3",
+    "conv-vae-100to1-causal-kl-1e-6",
+    "conv-vae-100to1-sigreg-1e-3"
+   ]
+  },
+  {
+   "id": "conv_mmd_100",
+   "paper_label": "Conv-MMD",
+   "paper_labels": [],
+   "family_slug": "conv-vae",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-mmd-vae-100to1-z32-lambda-0.01-input-jitter",
+    "conv-mmd-vae-100to1-z32-lambda-0.01-sigreg-1e-3",
+    "conv-mmd-vae-100to1-z32-lambda-0.01-sigreg-1e-3-input-jitter",
+    "conv-mmd-vae-100to1-lambda-0.01",
+    "conv-mmd-vae-100to1-z32-lambda-0.1"
+   ],
+   "primary_run": "conv-mmd-vae-100to1-z32-lambda-0.01-input-jitter",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "mmd (lam 0.01 / 0.1)",
+    "sigreg (some runs)"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": "conv-mmd-vae",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "mmd",
+   "color_key": "conv-vae",
+   "notes": "Part of the paper's 47-tokenizer evaluation; not described in its appendix: WanNeural continuous bottleneck trained with a maximum-mean-discrepancy latent regularizer instead of KL (result-export family conv-mmd-vae).",
+   "hf_models": [
+    "conv-mmd-vae-100to1-z32-lambda-0.01-input-jitter",
+    "conv-mmd-vae-100to1-z32-lambda-0.01-sigreg-1e-3",
+    "conv-mmd-vae-100to1-z32-lambda-0.01-sigreg-1e-3-input-jitter",
+    "conv-mmd-vae-100to1-lambda-0.01",
+    "conv-mmd-vae-100to1-z32-lambda-0.1"
+   ]
+  },
+  {
+   "id": "conv_rfsq_100",
+   "paper_label": "Conv-RFSQ",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "Conv-RFSQ ($100:1$)"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "Conv-RFSQ (100:1)"
+    },
+    {
+     "table": "tokenizer:S4",
+     "label": "Conv-RFSQ (100:1)"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Conv-RFSQ (100:1)"
+    },
+    {
+     "table": "tokenizer:S6",
+     "label": "Conv-RFSQ (HR)"
+    }
+   ],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "rfsq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": 2.509,
+   "latent_dim": 16,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-rfsq-100to1"
+   ],
+   "primary_run": "conv-rfsq-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "none (straight-through FSQ, no commitment loss)"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S4",
+    "tokenizer:S5",
+    "tokenizer:S6"
+   ],
+   "viewer_family": "conv-vq",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "rfsq",
+   "color_key": "conv-discrete",
+   "notes": "Residual finite-scalar quantization via the vector-quantize-pytorch (VQPT) wrapper.",
+   "hf_models": [
+    "conv-rfsq-100to1"
+   ]
+  },
+  {
+   "id": "conv_vq_100",
+   "paper_label": "Conv-VQ",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "vq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "vq commitment loss"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "vq",
+   "color_key": "conv-discrete",
+   "notes": "Standard VQ codebook bottleneck (VQPT wrapper); not in the paper's tables. No run in the result export.",
+   "hf_models": []
+  },
+  {
+   "id": "conv_rlfq_100",
+   "paper_label": "Conv-RLFQ",
+   "paper_labels": [
+    {
+     "table": "tokenizer:S6",
+     "label": "Conv-RLFQ (HR)"
+    }
+   ],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "rlfq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-rlfq-100to1"
+   ],
+   "primary_run": "conv-rlfq-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "lfq entropy loss"
+   ],
+   "in_paper_tables": [
+    "tokenizer:S6"
+   ],
+   "viewer_family": "conv-vq",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "rlfq",
+   "color_key": "conv-discrete",
+   "notes": "Residual lookup-free quantization.",
+   "hf_models": [
+    "conv-rlfq-100to1"
+   ]
+  },
+  {
+   "id": "conv_fsq_100",
+   "paper_label": "Conv-FSQ (6 dims)",
+   "paper_labels": [
+    {
+     "table": "tokenizer:S4",
+     "label": "Conv-FSQ (100:1, 6 dims)"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Conv-FSQ (100:1, 6 dims)"
+    },
+    {
+     "table": "tokenizer:S6",
+     "label": "Conv-FSQ (HR)"
+    }
+   ],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "fsq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": 64000,
+   "n_params": null,
+   "run_names": [
+    "conv-fsq-100to1-6-dims"
+   ],
+   "primary_run": "conv-fsq-100to1-6-dims",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [
+    "tokenizer:S4",
+    "tokenizer:S5",
+    "tokenizer:S6"
+   ],
+   "viewer_family": "conv-vq",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "fsq",
+   "color_key": "conv-discrete",
+   "notes": "The paper's Conv-FSQ (100:1, 6 dims), run wanx_A_vqpt_fsq_bce_dw_k2_z16 (public name conv-fsq-100to1-6-dims): single-stage FSQ through the VQPT wrapper on a 16-dimensional latent, levels [8,8,8,5,5,5] (64K codes). The decoding and encoding appendix tables list it under the id conv_fsq_6 (an alias of this entry); the reconstruction-regimes table lists it as Conv-FSQ (HR). The native FSQ runs (z5, z8) are listed under conv_fsq_viewer_variants.",
+   "hf_models": [
+    "conv-fsq-100to1-6-dims"
+   ],
+   "aliases": [
+    "conv_fsq_6"
+   ]
+  },
+  {
+   "id": "conv_fsq_viewer_variants",
+   "paper_label": "Conv-FSQ native variants",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "fsq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-fsq-100to1",
+    "conv-fsq-100to1-5-dims"
+   ],
+   "primary_run": "conv-fsq-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": "conv-fsq",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "fsq",
+   "color_key": "conv-discrete",
+   "notes": "WanNeural native FSQ bottleneck runs (z5, z8 levels) present in the result export only.",
+   "hf_models": [
+    "conv-fsq-100to1",
+    "conv-fsq-100to1-5-dims"
+   ]
+  },
+  {
+   "id": "conv_bsq_100",
+   "paper_label": "Conv-BSQ",
+   "paper_labels": [
+    {
+     "table": "tokenizer:S6",
+     "label": "Conv-BSQ (HR)"
+    }
+   ],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "bsq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "conv-bsq-100to1",
+    "conv-bsq-100to1-16-bits",
+    "conv-bsq-100to1-8-bits"
+   ],
+   "primary_run": "conv-bsq-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "bsq entropy loss (zeta 0)"
+   ],
+   "in_paper_tables": [
+    "tokenizer:S6"
+   ],
+   "viewer_family": "conv-bsq",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "bsq",
+   "color_key": "conv-discrete",
+   "notes": "Binary spherical quantization runs (z8/z16/z32). Result export only.",
+   "hf_models": [
+    "conv-bsq-100to1",
+    "conv-bsq-100to1-16-bits",
+    "conv-bsq-100to1-8-bits"
+   ]
+  },
+  {
+   "id": "conv_grfsq_100",
+   "paper_label": "Conv-GRFSQ",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "grfsq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "grfsq",
+   "color_key": "conv-discrete",
+   "notes": "Additional runs (not in the paper): grouped residual FSQ. No run in the result export.",
+   "hf_models": []
+  },
+  {
+   "id": "conv_grlfq_100",
+   "paper_label": "Conv-GRLFQ",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "grlfq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "lfq entropy loss"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "grlfq",
+   "color_key": "conv-discrete",
+   "notes": "Additional runs (not in the paper): grouped residual LFQ. No run in the result export.",
+   "hf_models": []
+  },
+  {
+   "id": "conv_rvq_100",
+   "paper_label": "Conv-RVQ",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "rvq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (sigmoid probabilities)",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "vq commitment loss"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "rvq",
+   "color_key": "conv-discrete",
+   "notes": "Residual vector quantization (SoundStream-style); not in the paper's tables. No run in the result export.",
+   "hf_models": []
+  },
+  {
+   "id": "transformer_vq_100",
+   "paper_label": "Transformer-VQ",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "Transformer-VQ ($100:1$)"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "Transformer-VQ (100:1)"
+    },
+    {
+     "table": "tokenizer:S4",
+     "label": "Transformer-VQ (100:1)"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Transformer-VQ (100:1)"
+    }
+   ],
+   "family_slug": "transformer-vq",
+   "repo_kind": "calm",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "vq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes (Bernoulli)",
+   "token_bin_ms": 100,
+   "window_ms": null,
+   "compression_level": "100:1",
+   "compression_ratio_bits": 9.091,
+   "latent_dim": 256,
+   "vocab_size": 2048,
+   "n_params": null,
+   "run_names": [
+    "transformer-vq-100to1",
+    "transformer-vq-100to1-no-population-context"
+   ],
+   "primary_run": "transformer-vq-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/calm/spiking_1ms_cov100ms_variable_window.yaml",
+    "ntt/config/tokenizer/contrib/calm/base.yaml",
+    "ntt/config/tokenizer/contrib/calm/spiking.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/calm/calm_tokenizer.py"
+   ],
+   "losses": [
+    "bce (Bernoulli reconstruction)",
+    "autoregressive auxiliary loss (ar_weight)"
+   ],
+   "regularizers": [
+    "vq commitment",
+    "codebook entropy",
+    "codebook orthogonality"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S4",
+    "tokenizer:S5"
+   ],
+   "viewer_family": "transformer-vq",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "vq",
+   "color_key": "transformer-vq",
+   "notes": "CalM-style causal transformer with 100-bin patches (spiking_1ms_cov100ms_variable_window.yaml: 1 ms bins, patch_length 100, variable window 0.1-2 s, codebook 256). The 9.1x compression in Table 2 implies log2(V) = 11 bits per 100 ms token, i.e. V = 2048 for the reported run; the shipped config has codebook_size 256 (12.5x). transformer-vq-100to1 adds two attention layers across neurons after the per-neuron temporal stack (the paper's Transformer-VQ); transformer-vq-100to1-no-population-context is the single-neuron variant.",
+   "hf_models": [
+    "transformer-vq-100to1",
+    "transformer-vq-100to1-no-population-context"
+   ]
+  },
+  {
+   "id": "pca_k10",
+   "paper_label": "PCA (k = 10)",
+   "paper_labels": [],
+   "family_slug": "pca",
+   "repo_kind": "pca_baseline",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "pca",
+   "input_type": "rates (1 ms counts)",
+   "output_type": "rates (Poisson observation model)",
+   "token_bin_ms": 1000,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": 6.25,
+   "latent_dim": 10,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "pca-1000to1-10-components"
+   ],
+   "primary_run": "pca-1000to1-10-components",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/pca_baseline/k10.yaml",
+    "ntt/config/experiment/pca_baseline/k10.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/pca_baseline/pca_baseline.py"
+   ],
+   "losses": [
+    "none (closed-form eigendecomposition)"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": "pca",
+   "regime_short": "per-neuron · 1000ms→10tok per neuron",
+   "variant": "pca",
+   "color_key": "pca",
+   "notes": "k = 10 operating point (100x temporal compression). In the result export this run is in the 1000 ms cohort. Compression in the export: 6.25.",
+   "hf_models": [
+    "pca-1000to1-10-components"
+   ]
+  },
+  {
+   "id": "pca_k1",
+   "paper_label": "PCA (k = 1)",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "PCA"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "PCA (1000:1)"
+    }
+   ],
+   "family_slug": "pca",
+   "repo_kind": "pca_baseline",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "pca",
+   "input_type": "rates (1 ms counts)",
+   "output_type": "rates (Poisson observation model)",
+   "token_bin_ms": 1000,
+   "window_ms": 1000,
+   "compression_level": "1000:1",
+   "compression_ratio_bits": 62.5,
+   "latent_dim": 1,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "pca-1000to1"
+   ],
+   "primary_run": "pca-1000to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/pca_baseline/k1.yaml",
+    "ntt/config/experiment/pca_baseline/k1.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/pca_baseline/pca_baseline.py"
+   ],
+   "losses": [
+    "none (closed-form eigendecomposition)"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2"
+   ],
+   "viewer_family": "pca",
+   "regime_short": "per-neuron · 1000ms→1tok per neuron",
+   "variant": "pca",
+   "color_key": "pca",
+   "notes": "k = 1 operating point (1000x), the PCA row of the main table. In the result export this run is in the 1000 ms cohort. Compression in the export: 62.5.",
+   "hf_models": [
+    "pca-1000to1"
+   ]
+  },
+  {
+   "id": "compressed_sensing_100",
+   "paper_label": "Compressed Sensing (100 ms)",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "C.S."
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "C.S. (100:1)"
+    },
+    {
+     "table": "tokenizer:S4",
+     "label": "C.S. (100:1)"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "C.S. (100:1)"
+    }
+   ],
+   "family_slug": "compressed-sensing",
+   "repo_kind": "compressed_sensing",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "cs",
+   "input_type": "binary_spikes (1 ms counts)",
+   "output_type": "non-negative integer spike counts",
+   "token_bin_ms": 100,
+   "window_ms": 100,
+   "compression_level": "100:1",
+   "compression_ratio_bits": 0.312,
+   "latent_dim": 20,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "cs-100to1",
+    "cs-100to1-sinusoidal"
+   ],
+   "primary_run": "cs-100to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/compressed_sensing.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/compressed_sensing.py"
+   ],
+   "losses": [
+    "none (FISTA non-negative LASSO decoder, K = 500, alpha = 0.01)"
+   ],
+   "regularizers": [
+    "L1 sparsity (lambda = 0.01 * ||A^T y||_inf)"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S4",
+    "tokenizer:S5"
+   ],
+   "viewer_family": "cs",
+   "regime_short": "per-neuron · 100ms→1tok",
+   "variant": "cs",
+   "color_key": "compressed-sensing",
+   "notes": "Gaussian sensing matrix (A_ij ~ N(0, 1/m)) is the reported variant; the sinusoidal (Fourier-like) matrix is the deterministic alternative. The reported runs use m = 20 measurements per 100 ms window: 100 / (16 bits x 20) = 0.3125, the compression in Table 2 and the export (the code's default config has latent_dim 10).",
+   "hf_models": [
+    "cs-100to1",
+    "cs-100to1-sinusoidal"
+   ]
+  },
+  {
+   "id": "compressed_sensing_1000",
+   "paper_label": "Compressed Sensing (1 s)",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "C.S."
+    }
+   ],
+   "family_slug": "compressed-sensing",
+   "repo_kind": "compressed_sensing",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "cs",
+   "input_type": "binary_spikes (1 ms counts)",
+   "output_type": "non-negative integer spike counts",
+   "token_bin_ms": 1000,
+   "window_ms": 1000,
+   "compression_level": "1000:1",
+   "compression_ratio_bits": 0.625,
+   "latent_dim": 100,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "cs-1000to1",
+    "cs-1000to1-sinusoidal"
+   ],
+   "primary_run": "cs-1000to1",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/compressed_sensing.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/compressed_sensing.py"
+   ],
+   "losses": [
+    "none (FISTA non-negative LASSO decoder, K = 500, alpha = 0.01)"
+   ],
+   "regularizers": [
+    "L1 sparsity (lambda = 0.01 * ||A^T y||_inf)"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2"
+   ],
+   "viewer_family": "cs",
+   "regime_short": "per-neuron · 1000ms→1tok per neuron",
+   "variant": "cs",
+   "color_key": "compressed-sensing",
+   "notes": "Compressed sensing with one token per second, Gaussian and sinusoidal sensing matrices. In the result export these runs are in the 1000 ms cohort.",
+   "hf_models": [
+    "cs-1000to1",
+    "cs-1000to1-sinusoidal"
+   ]
+  },
+  {
+   "id": "poisson_10ms",
+   "paper_label": "Poisson @ 10 ms",
+   "paper_labels": [
+    {
+     "table": "tokenizer:S3",
+     "label": "Poisson"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Poisson @ 10 ms"
+    }
+   ],
+   "family_slug": "poisson-baseline",
+   "repo_kind": "poisson_baseline",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "poisson",
+   "input_type": "binary_spikes (1 ms counts)",
+   "output_type": "Poisson-sampled integer spikes",
+   "token_bin_ms": 10,
+   "window_ms": null,
+   "compression_level": "n/a",
+   "compression_ratio_bits": null,
+   "latent_dim": 1,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/poisson_baseline.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/poisson_baseline.py"
+   ],
+   "losses": [
+    "none"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [
+    "tokenizer:S3",
+    "tokenizer:S5"
+   ],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "poisson",
+   "color_key": "poisson-baseline",
+   "notes": "The normalization anchor: rates estimated at 10 ms, spikes redrawn from a Poisson process (seed 42). Poisson-normalized score 0 = this tokenizer.",
+   "hf_models": []
+  },
+  {
+   "id": "poisson_100ms",
+   "paper_label": "Poisson (100 ms)",
+   "paper_labels": [
+    {
+     "table": "tokenizer:S2",
+     "label": "Poisson (100 ms)"
+    }
+   ],
+   "family_slug": "poisson-baseline",
+   "repo_kind": "poisson_baseline",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "poisson",
+   "input_type": "binary_spikes (1 ms counts)",
+   "output_type": "Poisson-sampled integer spikes",
+   "token_bin_ms": 100,
+   "window_ms": null,
+   "compression_level": "n/a",
+   "compression_ratio_bits": null,
+   "latent_dim": 1,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/poisson_baseline.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/poisson_baseline.py"
+   ],
+   "losses": [
+    "none"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [
+    "tokenizer:S2"
+   ],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "poisson",
+   "color_key": "poisson-baseline",
+   "notes": "Rate-estimation bin 100 ms (latent-metrics appendix table row).",
+   "hf_models": []
+  },
+  {
+   "id": "ldns",
+   "paper_label": "LDNS",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "LDNS"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "LDNS"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "LDNS"
+    }
+   ],
+   "family_slug": "ldns",
+   "repo_kind": "ldns",
+   "scope": "population",
+   "latent_type": "continuous",
+   "bottleneck": "none",
+   "input_type": "rates (binned spike counts)",
+   "output_type": "Poisson rates",
+   "token_bin_ms": 10,
+   "window_ms": 2500,
+
+   "compression_level": "n/a",
+   "compression_ratio_bits": 0.865,
+   "latent_dim": 32,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "ldns"
+   ],
+   "primary_run": "ldns",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/ldns.yaml",
+    "ntt/config/tokenizer/contrib/ldns_sigreg.yaml",
+    "ntt/config/experiment/ldns_odoherty_sweep.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/ldns/ldns_tokenizer.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [
+    "latent L2",
+    "temporal-difference penalty"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S5"
+   ],
+   "viewer_family": "ldns",
+   "regime_short": "population · 10ms→1tok",
+   "variant": "ae",
+   "color_key": "ldns",
+   "notes": "Original LDNS autoencoder without its diffusion stage, a fixed-population baseline: 128 neurons, 2.5 s windows of spike counts in 10 ms bins, S4-based encoder (6 blocks, hidden width 256) to a 32-dimensional continuous latent per time bin, 2-block decoder predicting Poisson rates; trained with Poisson NLL plus an L2 and a temporal-difference penalty on the latents.",
+   "hf_models": [
+    "ldns"
+   ]
+  },
+  {
+   "id": "wavelet_fsq",
+   "paper_label": "Wavelet-FSQ",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "Wavelet-FSQ"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "Wavelet-FSQ"
+    },
+    {
+     "table": "tokenizer:S4",
+     "label": "Wavelet-FSQ"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Wavelet-FSQ"
+    }
+   ],
+   "family_slug": "wavelet-fsq",
+   "repo_kind": "cosmos_2d",
+   "scope": "population",
+   "latent_type": "discrete",
+   "bottleneck": "fsq",
+   "input_type": "rates (1 ms counts, 32 neurons)",
+   "output_type": "Poisson rates (softplus, floor 1e-8)",
+   "token_bin_ms": 2,
+   "window_ms": 1000,
+   "compression_level": "n/a",
+   "compression_ratio_bits": 3.181,
+   "latent_dim": 2,
+   "vocab_size": 1024,
+   "n_params": null,
+   "run_names": [
+    "wavelet-fsq"
+   ],
+   "primary_run": "wavelet-fsq",
+   "config_paths": [],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/cosmos/cosmos_2d.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [
+    "none (straight-through FSQ, no commitment loss)"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S4",
+    "tokenizer:S5"
+   ],
+   "viewer_family": "wavelet",
+   "regime_short": "population · 1000ms→500tok",
+   "variant": "fsq",
+   "color_key": "wavelet-fsq",
+   "notes": "db4 DWT patcher 4x2, channels [64,128,128], single-stage FSQ with two latent dimensions of 32 levels each (levels [32, 32], 1,024 codes, 10 bits per latent position), latent [500,1] per 1 s window of 32 neurons, about 5,000 bits per window against 32,000 input bins (paper appendix, tab:cosmos-2d-settings). Result export: cosmos_public_lc2_fsq. Table 2 reports 3.2× (export 3.181); the appendix's 500 positions × 10 bits arithmetic gives ~6.4×.",
+   "hf_models": [
+    "wavelet-fsq"
+   ]
+  },
+  {
+   "id": "wavelet_ae",
+   "paper_label": "Wavelet-AE",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "Wavelet-AE"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "Wavelet-AE"
+    }
+   ],
+   "family_slug": "wavelet-fsq",
+   "repo_kind": "cosmos_2d",
+   "scope": "population",
+   "latent_type": "continuous",
+   "bottleneck": "ae",
+   "input_type": "rates (1 ms counts, 32 neurons)",
+   "output_type": "Poisson rates",
+   "token_bin_ms": 2,
+   "window_ms": 1000,
+   "compression_level": "n/a",
+   "compression_ratio_bits": 0.497,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "wavelet-ae-4-channels"
+   ],
+   "primary_run": "wavelet-ae-4-channels",
+   "config_paths": [],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/cosmos/cosmos_2d.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S5"
+   ],
+   "viewer_family": "wavelet",
+   "regime_short": "population · 1000ms→500tok",
+   "variant": "ae",
+   "color_key": "wavelet-fsq",
+   "notes": "Continuous counterpart of Wavelet-FSQ: the same encoder and decoder with an unquantized bottleneck of 4 latent channels (result export: cosmos_public_lc4_ae, lc4 = 4 latent channels; db4 patcher h=4, w=2, temporal compression 2, 500 latent positions, 32 neurons, 1 s window).",
+   "hf_models": [
+    "wavelet-ae-4-channels"
+   ]
+  },
+  {
+   "id": "wavelet_fsq_viewer_variants",
+   "paper_label": "Wavelet (Cosmos-2D) bottleneck variants",
+   "paper_labels": [],
+   "family_slug": "wavelet-fsq",
+   "repo_kind": "cosmos_2d",
+   "scope": "population",
+   "latent_type": "mixed",
+   "bottleneck": "ae | vae | fsq | rfsq",
+   "input_type": "rates (1 ms counts, 32 neurons)",
+   "output_type": "Poisson rates",
+   "token_bin_ms": 2,
+   "window_ms": 1000,
+   "compression_level": "n/a",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "wavelet-rfsq-4-stages",
+    "wavelet-ae-2-channels",
+    "wavelet-vae-4-channels",
+    "wavelet-fsq-8-5-5-5-levels",
+    "wavelet-vae-2-channels",
+    "wavelet-rfsq-2-stages"
+   ],
+   "primary_run": "wavelet-rfsq-4-stages",
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/cosmos/public/lc2_rfsq.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/cosmos/cosmos_2d.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [
+    "vae: beta 1e-3 (vae runs)"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": "wavelet",
+   "regime_short": "population · 1000ms→500tok",
+   "variant": "ae/vae/fsq/rfsq",
+   "color_key": "wavelet-fsq",
+   "notes": "lc2 / lc4 name the size of the latent group in the export's sweep: latent channels for ae / vae (Wavelet-AE (2 / 4 channels)), FSQ dimensions for fsq (lc2_fsq is the paper's Wavelet-FSQ with levels [32, 32]; lc4_fsq uses levels [8,5,5,5]) and residual stages for rfsq (2 / 4 stages). Every variant keeps temporal compression 2 (500 latent positions per 1 s window). The paper's appendix describes only Wavelet-FSQ (levels [32, 32]) and Wavelet-AE (4 channels); the other variants here are part of the paper's 47-tokenizer evaluation; not described in its appendix. Result export only; latent_type per run is in results_runs.json.",
+   "hf_models": [
+    "wavelet-rfsq-4-stages",
+    "wavelet-ae-2-channels",
+    "wavelet-vae-4-channels",
+    "wavelet-fsq-8-5-5-5-levels",
+    "wavelet-vae-2-channels",
+    "wavelet-rfsq-2-stages"
+   ]
+  },
+  {
+   "id": "perceiver_ldns",
+   "paper_label": "LDNS-Perceiver",
+   "paper_labels": [
+    {
+     "table": "tokenizer:T2",
+     "label": "LDNS-Perceiver"
+    },
+    {
+     "table": "tokenizer:S2",
+     "label": "LDNS-Perceiver"
+    },
+    {
+     "table": "tokenizer:S3",
+     "label": "LDNS-Perceiver"
+    },
+    {
+     "table": "tokenizer:S4",
+     "label": "LDNS-Perceiver"
+    },
+    {
+     "table": "tokenizer:S5",
+     "label": "LDNS-Perceiver"
+    }
+   ],
+   "family_slug": "perceiver-ldns",
+   "repo_kind": "perceiver_s4",
+   "scope": "population",
+   "latent_type": "continuous",
+   "bottleneck": "none",
+   "input_type": "rates (10 ms spike counts) + frozen NuCLR neuron embeddings (256-d)",
+   "output_type": "Poisson rates (softplus), sampled to spikes",
+   "token_bin_ms": 10,
+   "window_ms": 4000,
+   "compression_level": "n/a",
+   "compression_ratio_bits": 0.865,
+   "latent_dim": 64,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [
+    "ldns-perceiver"
+   ],
+   "primary_run": "ldns-perceiver",
+   "config_paths": [],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/perceiver/perceiver_tokenizer.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [
+    "sigreg (1e-6)",
+    "second-order curvature penalty (1e-4, lag 1)",
+    "50% neuron masking"
+   ],
+   "in_paper_tables": [
+    "tokenizer:T2",
+    "tokenizer:S2",
+    "tokenizer:S3",
+    "tokenizer:S4",
+    "tokenizer:S5"
+   ],
+   "viewer_family": "ldns-perceiver",
+   "regime_short": "population · 10ms→1tok",
+   "variant": "perceiver",
+   "color_key": "perceiver-ldns",
+   "notes": "8 latent tokens x 8 dims per 10 ms bin (latent_dim = 64 values per bin), hidden 224, 7 heads, 3 neuron-space + 1 latent-space encoder blocks, 5 decoder blocks, bidirectional S4; 100k iterations on a single A100 GPU with an effective batch size of 3 (batch 1, gradient accumulation over 3 steps), AdamW 5e-4 after 1000 warm-up steps, cosine-decayed to 5e-5. No YAML config ships in context/ntt/config; the model lives in the perceiver code module.",
+   "hf_models": [
+    "ldns-perceiver"
+   ]
+  },
+  {
+   "id": "perceiver_ldns_r12",
+   "paper_label": "Perc-r12",
+   "paper_labels": [],
+   "family_slug": "perceiver-ldns",
+   "repo_kind": "perceiver_s4",
+   "scope": "population",
+   "latent_type": "continuous",
+   "bottleneck": "none",
+   "input_type": "rates (10 ms spike counts) + NuCLR embeddings",
+   "output_type": "Poisson rates, sampled to spikes",
+   "token_bin_ms": 10,
+   "window_ms": 4000,
+   "compression_level": "n/a",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/perceiver/perceiver_tokenizer.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [
+    "sigreg",
+    "curvature penalty"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "r12",
+   "color_key": "perceiver-ldns",
+   "notes": "LDNS-Perceiver checkpoint 'r12' of an earlier draft's population-reconstruction-across-tiers table, which the camera-ready paper no longer prints. The draft did not define what r12/r16 denote.",
+   "hf_models": []
+  },
+  {
+   "id": "perceiver_ldns_r16",
+   "paper_label": "Perc-r16",
+   "paper_labels": [],
+   "family_slug": "perceiver-ldns",
+   "repo_kind": "perceiver_s4",
+   "scope": "population",
+   "latent_type": "continuous",
+   "bottleneck": "none",
+   "input_type": "rates (10 ms spike counts) + NuCLR embeddings",
+   "output_type": "Poisson rates, sampled to spikes",
+   "token_bin_ms": 10,
+   "window_ms": 4000,
+   "compression_level": "n/a",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/perceiver/perceiver_tokenizer.py"
+   ],
+   "losses": [
+    "poisson_nll"
+   ],
+   "regularizers": [
+    "sigreg",
+    "curvature penalty"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "r16",
+   "color_key": "perceiver-ldns",
+   "notes": "LDNS-Perceiver checkpoint 'r16' of an earlier draft's population-reconstruction-across-tiers table, which the camera-ready paper no longer prints. The draft did not define what r12/r16 denote.",
+   "hf_models": []
+  },
+  {
+   "id": "conv_disc_high_s2",
+   "paper_label": "Conv. Disc. (High)",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "rfsq",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "discrete (HR)",
+   "color_key": "conv-discrete",
+   "notes": "Label from an earlier draft's latent-metrics table; 'High' = high resolution (1 tok / 100 ms). The camera-ready table lists Conv-RFSQ (100:1) instead. Kept as its own registry entry because the draft did not say which discrete bottleneck it was.",
+   "hf_models": []
+  },
+  {
+   "id": "conv_cont_I_high_s2",
+   "paper_label": "Conv. Cont. I (High)",
+   "paper_labels": [],
+   "family_slug": "conv-vae",
+   "repo_kind": "wanneural",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": "binary_spikes",
+   "output_type": "binary_spikes",
+   "token_bin_ms": 100,
+   "window_ms": 1000,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/wanneural/base.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/wanneural/wanneural.py"
+   ],
+   "losses": [
+    "bce"
+   ],
+   "regularizers": [
+    "kl",
+    "sigreg"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "continuous I (HR)",
+   "color_key": "conv-vae",
+   "notes": "Label from an earlier draft's latent-metrics table; 'High' = high resolution (1 tok / 100 ms), 'I' = first continuous variant. The camera-ready table lists Conv-VAE (100:1) instead. Kept as its own registry entry because the draft did not identify it.",
+   "hf_models": []
+  },
+  {
+   "id": "identity",
+   "paper_label": "Identity (pass-through)",
+   "paper_labels": [],
+   "family_slug": "poisson-baseline",
+   "repo_kind": "identity",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "none",
+   "input_type": "any",
+   "output_type": "input unchanged",
+   "token_bin_ms": null,
+   "window_ms": null,
+   "compression_level": "1:1",
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/identity_tokenizer.py"
+   ],
+   "losses": [
+    "none"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "identity",
+   "color_key": "poisson-baseline",
+   "notes": "Registered TokenizerSpecKind 'identity': returns the input as its latent; a debugging/ceiling reference. Grouped with the baselines in the zoo filter.",
+   "hf_models": []
+  },
+  {
+   "id": "simple_vae",
+   "paper_label": "Simple VAE (MLP)",
+   "paper_labels": [],
+   "family_slug": "conv-vae",
+   "repo_kind": "simple_vae",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": null,
+   "output_type": null,
+   "token_bin_ms": null,
+   "window_ms": null,
+   "compression_level": null,
+   "compression_ratio_bits": null,
+   "latent_dim": 8,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/simple_vae.yaml",
+    "ntt/config/experiment/simple_vae.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/simple_vae.py"
+   ],
+   "losses": [
+    "reconstruction (configurable)"
+   ],
+   "regularizers": [
+    "kl (beta 1.0)"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "vae",
+   "color_key": "conv-vae",
+   "notes": "Registered kind 'simple_vae': MLP VAE (hidden 64/32, latent 8). Template/example tokenizer, not in the paper.",
+   "hf_models": []
+  },
+  {
+   "id": "conv_vae_kind",
+   "paper_label": "Conv-VAE (reference implementation kind 'conv_vae')",
+   "paper_labels": [],
+   "family_slug": "conv-vae",
+   "repo_kind": "conv_vae",
+   "scope": "single_neuron",
+   "latent_type": "continuous",
+   "bottleneck": "vae",
+   "input_type": "rates (5 ms bins)",
+   "output_type": "rates",
+   "token_bin_ms": 500,
+   "window_ms": 500,
+   "compression_level": "100:1",
+   "compression_ratio_bits": null,
+   "latent_dim": 16,
+   "vocab_size": null,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/conv_vae.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/conv_vae.py"
+   ],
+   "losses": [
+    "poisson_nll / mse (configurable)"
+   ],
+   "regularizers": [
+    "kl (5e-3, cyclical)"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "vae",
+   "color_key": "conv-vae",
+   "notes": "Registered kind 'conv_vae': a simpler 1-D residual conv VAE (hidden 32, multipliers [1,2,4], downsample 10x10). Distinct from the WanNeural Conv-VAE reported in the paper.",
+   "hf_models": []
+  },
+  {
+   "id": "fsqffn",
+   "paper_label": "FSQ-FFN",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "fsqffn",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "fsq",
+   "input_type": null,
+   "output_type": null,
+   "token_bin_ms": null,
+   "window_ms": null,
+   "compression_level": null,
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": 1024,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/fsqffn.yaml",
+    "ntt/config/experiment/fsqffn.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/fsqffn/fsqffn.py"
+   ],
+   "losses": [
+    "reconstruction (configurable)"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "fsq",
+   "color_key": "conv-discrete",
+   "notes": "Registered kind 'fsqffn': feed-forward encoder with FSQ levels [7,5,5,5,5] (~1024 codes). Not in the paper; grouped with the discrete bottlenecks.",
+   "hf_models": []
+  },
+  {
+   "id": "frequency_based_lut",
+   "paper_label": "Frequency-based LUT",
+   "paper_labels": [],
+   "family_slug": "conv-discrete",
+   "repo_kind": "frequency_based_lut",
+   "scope": "single_neuron",
+   "latent_type": "discrete",
+   "bottleneck": "lut",
+   "input_type": null,
+   "output_type": null,
+   "token_bin_ms": 1000,
+   "window_ms": 1000,
+   "compression_level": null,
+   "compression_ratio_bits": null,
+   "latent_dim": null,
+   "vocab_size": 65536,
+   "n_params": null,
+   "run_names": [],
+   "primary_run": null,
+   "config_paths": [
+    "ntt/config/tokenizer/contrib/frequency_based_lut.yaml",
+    "ntt/config/experiment/frequency_based_lut/freq_lut_v65536_w1_b1.yaml"
+   ],
+   "code_paths": [
+    "ntt/src/ntt/contrib/tokenizer/frequency_based_lut.py"
+   ],
+   "losses": [
+    "none"
+   ],
+   "regularizers": [
+    "none"
+   ],
+   "in_paper_tables": [],
+   "viewer_family": null,
+   "regime_short": null,
+   "variant": "lut",
+   "color_key": "conv-discrete",
+   "notes": "Registered kind 'frequency_based_lut': non-learned lookup-table tokenizer indexing 1 s windows by frequency pattern (vocab 32k-262k variants). Not in the paper.",
+   "hf_models": []
+  }
+ ]
+}

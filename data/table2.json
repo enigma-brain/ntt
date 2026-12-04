@@ -1,0 +1,339 @@
+{
+ "_provenance": {
+  "source": "Camera-ready paper, Table 2 (tab:main_results); runs from the camera-ready result export v3 (ntt_camera_ready_results_v3, ntt commit 3d6b52cb)",
+  "status": "final",
+  "note": "Values are the paper's printed values (2 decimals; compression as printed). Full-precision export values are in results_runs.json. Row to run: Compressed Sensing (0.1 s) = cs-100to1; Conv-VAE (0.1 s) = conv-vae-100to1; Conv-RFSQ = conv-rfsq-100to1; Transformer-VQ = transformer-vq-100to1; Compressed Sensing (1 s) = cs-1000to1; PCA = pca-1000to1; Conv-VAE (1 s) = conv-vae-1000to1; LDNS = ldns; Wavelet-FSQ = wavelet-fsq; Wavelet-AE = wavelet-ae-4-channels; LDNS-Perceiver = ldns-perceiver. Bold = best value of its group, as printed in the paper. latent (continuous or discrete) and token (the time span of one token; token_ms the same in milliseconds) are the paper's two Design columns, cross-checked against latent_type and token_bin_ms of tokenizers.json. footnotes['1s_window'] marks the paper's dagger: 1 s tokens hold a whole decoding window, so their decoding score is not directly comparable. The decoding scores of LDNS, Wavelet-FSQ and Wavelet-AE are the paper's (0.48, 0.37, 0.44); the result export has 0.4856, 0.3917 and 0.4456 for these runs (provisional POYO re-run).",
+  "exported_at": "2026-11-24"
+ },
+ "table_id": "tokenizer:T2",
+ "title": "Composite scores on the seven evaluation axes",
+ "caption": "Composite scores of the eleven tokenizers of the paper's main table. We normalize reconstruction and population scores against a Poisson baseline (0 matches the baseline, 1 is perfect). Compression is the ratio of input bits to output bits. † 1 s tokens hold a whole decoding window, so their decoding score is not directly comparable.",
+ "groups": {
+  "single_neuron": "Single-neuron tokenizers",
+  "population": "Population tokenizers"
+ },
+ "footnotes": {
+  "1s_window": {
+   "mark": "†",
+   "text": "1 s tokens hold a whole decoding window, so their score is not directly comparable."
+  }
+ },
+ "columns": [
+  {
+   "id": "single_neuron_recon",
+   "label": "SN Recon",
+   "metric_id": "single_neuron_recon",
+   "direction": "higher",
+   "range": "(-inf, 1]",
+   "unit": "Poisson-normalized"
+  },
+  {
+   "id": "population_stats",
+   "label": "Pop. Stats",
+   "metric_id": "population_stats",
+   "direction": "higher",
+   "range": "(-inf, 1]",
+   "unit": "Poisson-normalized"
+  },
+  {
+   "id": "downstream_decoding",
+   "label": "Decoding",
+   "metric_id": "downstream_decoding",
+   "direction": "higher",
+   "range": "[0, 1]",
+   "unit": "R²"
+  },
+  {
+   "id": "downstream_encoding",
+   "label": "Encoding",
+   "metric_id": "downstream_encoding",
+   "direction": "higher",
+   "range": "[0, 1]",
+   "unit": "R²"
+  },
+  {
+   "id": "latent_robustness",
+   "label": "Latent Rob.",
+   "metric_id": "latent_robustness",
+   "direction": "higher",
+   "range": "[0, 1]",
+   "unit": "score"
+  },
+  {
+   "id": "generalization",
+   "label": "Generalization",
+   "metric_id": "generalization",
+   "direction": "higher",
+   "range": "[0, 1]",
+   "unit": "retention"
+  },
+  {
+   "id": "compression",
+   "label": "Compression",
+   "metric_id": "compression",
+   "direction": "higher",
+   "range": "[0, inf)",
+   "unit": "×"
+  }
+ ],
+ "rows": [
+  {
+   "tokenizer_id": "compressed_sensing_100",
+   "run": "cs-100to1",
+   "label": "Compressed Sensing",
+   "latent": "continuous",
+   "token": "0.1 s",
+   "token_ms": 100,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": 0.93,
+    "population_stats": 0.53,
+    "downstream_decoding": 0.43,
+    "downstream_encoding": 0.35,
+    "latent_robustness": 0.4,
+    "generalization": 0.8,
+    "compression": 0.31
+   },
+   "bold": [
+    "downstream_encoding"
+   ],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "conv_vae_100",
+   "run": "conv-vae-100to1",
+   "label": "Conv-VAE",
+   "latent": "continuous",
+   "token": "0.1 s",
+   "token_ms": 100,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": 0.98,
+    "population_stats": 0.72,
+    "downstream_decoding": 0.53,
+    "downstream_encoding": 0.33,
+    "latent_robustness": 0.45,
+    "generalization": 0.88,
+    "compression": 0.39
+   },
+   "bold": [
+    "single_neuron_recon",
+    "population_stats",
+    "downstream_decoding"
+   ],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "conv_rfsq_100",
+   "run": "conv-rfsq-100to1",
+   "label": "Conv-RFSQ",
+   "latent": "discrete",
+   "token": "0.1 s",
+   "token_ms": 100,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": 0.81,
+    "population_stats": 0.14,
+    "downstream_decoding": 0.52,
+    "downstream_encoding": 0.32,
+    "latent_robustness": 0.37,
+    "generalization": 0.81,
+    "compression": 2.5
+   },
+   "bold": [],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "transformer_vq_100",
+   "run": "transformer-vq-100to1",
+   "label": "Transformer-VQ",
+   "latent": "discrete",
+   "token": "0.1 s",
+   "token_ms": 100,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": 0.61,
+    "population_stats": 0.14,
+    "downstream_decoding": 0.53,
+    "downstream_encoding": 0.21,
+    "latent_robustness": 0.53,
+    "generalization": 0.83,
+    "compression": 9.1
+   },
+   "bold": [
+    "downstream_decoding"
+   ],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "compressed_sensing_1000",
+   "run": "cs-1000to1",
+   "label": "Compressed Sensing",
+   "latent": "continuous",
+   "token": "1 s",
+   "token_ms": 1000,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": 0.8,
+    "population_stats": 0.12,
+    "downstream_decoding": 0.33,
+    "downstream_encoding": null,
+    "latent_robustness": 0.4,
+    "generalization": 0.81,
+    "compression": 0.62
+   },
+   "bold": [],
+   "footnotes": {
+    "downstream_decoding": "1s_window"
+   },
+   "null_reasons": {
+    "downstream_encoding": "We did not evaluate encoding for tokenizers with 1 s tokens"
+   }
+  },
+  {
+   "tokenizer_id": "pca_k1",
+   "run": "pca-1000to1",
+   "label": "PCA",
+   "latent": "continuous",
+   "token": "1 s",
+   "token_ms": 1000,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": -0.12,
+    "population_stats": -0.88,
+    "downstream_decoding": 0.41,
+    "downstream_encoding": null,
+    "latent_robustness": 0.63,
+    "generalization": 0.92,
+    "compression": 62
+   },
+   "bold": [
+    "latent_robustness",
+    "generalization",
+    "compression"
+   ],
+   "footnotes": {
+    "downstream_decoding": "1s_window"
+   },
+   "null_reasons": {
+    "downstream_encoding": "We did not evaluate encoding for tokenizers with 1 s tokens"
+   }
+  },
+  {
+   "tokenizer_id": "conv_vae_1000",
+   "run": "conv-vae-1000to1",
+   "label": "Conv-VAE",
+   "latent": "continuous",
+   "token": "1 s",
+   "token_ms": 1000,
+   "group": "single_neuron",
+   "values": {
+    "single_neuron_recon": -0.01,
+    "population_stats": -0.56,
+    "downstream_decoding": 0.55,
+    "downstream_encoding": null,
+    "latent_robustness": 0.55,
+    "generalization": 0.85,
+    "compression": 2.0
+   },
+   "bold": [],
+   "footnotes": {
+    "downstream_decoding": "1s_window"
+   },
+   "null_reasons": {
+    "downstream_encoding": "We did not evaluate encoding for tokenizers with 1 s tokens"
+   }
+  },
+  {
+   "tokenizer_id": "ldns",
+   "run": "ldns",
+   "label": "LDNS",
+   "latent": "continuous",
+   "token": "10 ms",
+   "token_ms": 10,
+   "group": "population",
+   "values": {
+    "single_neuron_recon": 0.22,
+    "population_stats": 0.05,
+    "downstream_decoding": 0.48,
+    "downstream_encoding": 0.0,
+    "latent_robustness": 0.53,
+    "generalization": 0.84,
+    "compression": 0.86
+   },
+   "bold": [
+    "downstream_decoding"
+   ],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "wavelet_fsq",
+   "run": "wavelet-fsq",
+   "label": "Wavelet-FSQ",
+   "latent": "discrete",
+   "token": "2 ms",
+   "token_ms": 2,
+   "group": "population",
+   "values": {
+    "single_neuron_recon": 0.9,
+    "population_stats": 0.67,
+    "downstream_decoding": 0.37,
+    "downstream_encoding": 0.14,
+    "latent_robustness": 0.51,
+    "generalization": 0.86,
+    "compression": 3.2
+   },
+   "bold": [
+    "compression"
+   ],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "wavelet_ae",
+   "run": "wavelet-ae-4-channels",
+   "label": "Wavelet-AE",
+   "latent": "continuous",
+   "token": "2 ms",
+   "token_ms": 2,
+   "group": "population",
+   "values": {
+    "single_neuron_recon": 0.96,
+    "population_stats": 0.77,
+    "downstream_decoding": 0.44,
+    "downstream_encoding": 0.18,
+    "latent_robustness": 0.6,
+    "generalization": 0.93,
+    "compression": 0.5
+   },
+   "bold": [
+    "single_neuron_recon",
+    "population_stats",
+    "downstream_encoding",
+    "generalization"
+   ],
+   "null_reasons": {}
+  },
+  {
+   "tokenizer_id": "perceiver_ldns",
+   "run": "ldns-perceiver",
+   "label": "LDNS-Perceiver",
+   "latent": "continuous",
+   "token": "10 ms",
+   "token_ms": 10,
+   "group": "population",
+   "values": {
+    "single_neuron_recon": 0.35,
+    "population_stats": 0.18,
+    "downstream_decoding": 0.46,
+    "downstream_encoding": 0.12,
+    "latent_robustness": 0.74,
+    "generalization": 0.86,
+    "compression": 0.86
+   },
+   "bold": [
+    "latent_robustness"
+   ],
+   "null_reasons": {}
+  }
+ ]
+}
