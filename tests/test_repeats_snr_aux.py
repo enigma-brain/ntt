@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 
 from ntt.evaluation.core.intermediates import IntermediatesCache
-from ntt.evaluation.core.types import EvalData
+from ntt.evaluation.core.types import DataType, EvalData
+from ntt.evaluation.metrics.base import IntermediateRequest
 from ntt.evaluation.metrics.repeats import RepeatsSNR
 
 
@@ -111,3 +112,52 @@ def test_all_single_repeat_raises():
     inter = cache.get(req)
     with pytest.raises(ValueError, match=r"(?i)repeat"):
         metric.compute({"stimulus_grouped_latents": inter})
+
+
+def test_snr_pools_signal_and_noise_across_feature_blocks():
+    """A partial final block can contribute signal even when it has no noise."""
+    latents = np.zeros((5, 1, 1025))
+    latents[:, 0, 0] = [-1, 1, -2, 0, 2]
+    latents[:, 0, -1] = [0, 0, 6, 6, 6]
+    cache = _make_cache(latents, np.array([0, 0, 1, 1, 1]))
+    metric = RepeatsSNR()
+    req = metric.get_intermediate_requests(data_type=DataType.RATES)[0]
+    result = metric.compute({"stimulus_grouped_latents": cache.get(req)})
+
+    # The first feature has mean noise variance (2 + 4) / 2 = 3.
+    # The last has between-stimulus variance 18 and no debiasing correction.
+    assert result.raw_value == pytest.approx(6.0)
+    np.testing.assert_allclose(result.metadata["sigma2_noise"][[0, -1]], [3, 0])
+    np.testing.assert_allclose(result.metadata["sigma2_sig_debiased"][[0, -1]], [0, 18])
+
+
+def test_grouped_blocks_keep_repeat_order_across_token_boundaries():
+    """Read a slice spanning two tokens from interleaved, non-contiguous windows."""
+    latents = np.arange(5 * 513 * 2).reshape(5, 513, 2).transpose(0, 2, 1)
+    cache = _make_cache(latents, np.array([2, 1, 2, 1, 2]), tokens_per_window=2)
+    req = RepeatsSNR().get_intermediate_requests(data_type=DataType.RATES)[0]
+    grouped = cache.get(req)["latents"]
+
+    # Token 0 ends at 1024 and token 1 starts at 1, plus 1026 per window.
+    expected = np.array(
+        [
+            [[2050, 1027], [4102, 3079], [np.nan, np.nan]],
+            [[1024, 1], [3076, 2053], [5128, 4105]],
+        ]
+    )
+    np.testing.assert_array_equal(grouped.block(512, 514), expected)
+
+
+def test_single_block_snr_and_dense_requests_share_repeat_order():
+    """A small SNR request supports block reads alongside explicit dense indexing."""
+    latents = np.array([[[3, 4]], [[1, 2]], [[7, 8]], [[5, 6]]])
+    cache = _make_cache(latents, np.array([2, 1, 2, 1]))
+    req = RepeatsSNR().get_intermediate_requests(DataType.RATES)[0]
+    grouped = cache.get(req)["latents"]
+    dense_req = IntermediateRequest.from_dict(req.key, {"grouping_field": "image_id"})
+    dense = cache.get(dense_req)
+
+    np.testing.assert_array_equal(grouped.block(1, 2), [[[2], [6]], [[4], [8]]])
+    np.testing.assert_array_equal(
+        dense["latents"][dense["repeat_mask"]], [[1, 2], [5, 6], [3, 4], [7, 8]]
+    )

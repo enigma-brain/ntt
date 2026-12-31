@@ -15,6 +15,7 @@ from typing import Any
 
 import numpy as np
 
+from ..core.intermediates import GroupedLatents
 from ..core.types import (
     DataType,
     MetricCategory,
@@ -23,6 +24,8 @@ from ..core.types import (
     MetricResult,
 )
 from .base import BaseMetric, IntermediateRequest, register_metric
+
+_FEATURE_BLOCK_SIZE = 1024
 
 
 @register_metric
@@ -47,11 +50,11 @@ class RepeatsSNR(BaseMetric):
     preferred_data_type = DataType.RATES
 
     def get_intermediate_requests(self, data_type: DataType) -> list[IntermediateRequest]:
-        """Forward the grouping_field parameter to the intermediate cache."""
+        """Request grouped windows that can be read one feature block at a time."""
         return [
             IntermediateRequest.from_dict(
                 "stimulus_grouped_latents",
-                {"grouping_field": self.params["grouping_field"]},
+                {"grouping_field": self.params["grouping_field"], "blockwise": True},
             )
         ]
 
@@ -69,7 +72,7 @@ class RepeatsSNR(BaseMetric):
 
         """
         inter = intermediates["stimulus_grouped_latents"]
-        Z: np.ndarray = inter["latents"]  # [S, R_max, D]
+        Z: np.ndarray | GroupedLatents = inter["latents"]  # [S, R_max, D]
         M: np.ndarray = inter["repeat_mask"]  # [S, R_max]
         repeat_counts: np.ndarray = inter["repeat_counts"]  # [S]
         token_shape = inter["token_shape"]
@@ -95,30 +98,24 @@ class RepeatsSNR(BaseMetric):
                 f"within-stimulus (noise) variance; got min repeats = {min_reps}."
             )
 
-        # Masked array: mask is True where entry is INVALID (numpy convention).
-        # repeat_mask in the intermediate is True where VALID, so we invert.
-        invalid = ~M  # [S, R_max]
-        invalid_3d = np.broadcast_to(invalid[:, :, None], Z.shape)
-        Zm = np.ma.array(Z, mask=invalid_3d)
+        # Features are independent until the final trace ratio. Limit masked
+        # reduction temporaries to one block, keeping only per-feature statistics.
+        sigma2_sig_raw = np.empty(D)
+        sigma2_noise = np.empty(D)
+        sigma2_noise_std_per_dim = np.empty(D)
+        invalid = ~M[:, :, None]
+        for start in range(0, D, _FEATURE_BLOCK_SIZE):
+            stop = min(start + _FEATURE_BLOCK_SIZE, D)
+            cols = slice(start, stop)
+            block = Z.block(start, stop) if isinstance(Z, GroupedLatents) else Z[:, :, cols]
+            masked = np.ma.array(block, mask=np.broadcast_to(invalid, block.shape))
 
-        # Per-stimulus mean across repeats: shape [S, D]
-        mean_r = Zm.mean(axis=1)
-        # Unbiased per-stim within-repeat variance (ddof=1). We already require
-        # N_s >= 2 above, so this is well-defined for every stimulus.
-        var_r_per_stim = np.asarray(Zm.var(axis=1, ddof=1))  # [S, D]
-
-        # Sample variance across stimuli of per-stimulus means (ddof=1): [D]
-        # mean_r is fully populated (every stimulus has >= 2 valid repeats).
-        mean_r_arr = np.asarray(mean_r)  # unmask; no masked entries remain
-        sigma2_sig_raw = mean_r_arr.var(axis=0, ddof=1)
-
-        # A heteroscedastic bias correction (per-stimulus noise variance divided by
-        # its repeat count) is not used: the repeat noise is effectively
-        # homoscedastic and that variant has high variance at low N_s.
-
-        # Homoscedastic pooled noise-variance estimator: mean of per-stim variances
-        # across stimuli. This is sigma2_noise (the same one stored in metadata).
-        sigma2_noise = var_r_per_stim.mean(axis=0)  # [D]
+            # Every stimulus has at least two valid repeats.
+            mean_r = np.asarray(masked.mean(axis=1))
+            var_r_per_stim = np.asarray(masked.var(axis=1, ddof=1))
+            sigma2_sig_raw[cols] = mean_r.var(axis=0, ddof=1)
+            sigma2_noise[cols] = var_r_per_stim.mean(axis=0)
+            sigma2_noise_std_per_dim[cols] = var_r_per_stim.std(axis=0, ddof=1)
 
         # Under homoscedasticity the expected per-stim bias of V_sample(mean_r z_s)
         # is sigma2_noise / N_s, so the total bias averaged across stims is
@@ -133,7 +130,6 @@ class RepeatsSNR(BaseMetric):
         # Near 0 => homoscedastic; >> 1 => strongly heteroscedastic. Purely
         # informational — does not gate any branch in compute().
         eps_cv = 1e-12
-        sigma2_noise_std_per_dim = var_r_per_stim.std(axis=0, ddof=1)  # [D]
         heteroscedasticity_coeff_of_var_per_dim = sigma2_noise_std_per_dim / (
             sigma2_noise + eps_cv
         )

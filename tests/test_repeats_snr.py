@@ -323,7 +323,7 @@ def test_snr_integration_with_cache():
     req = metric.get_intermediate_requests(data_type=None)[0]
     assert isinstance(req, IntermediateRequest)
     assert req.key == "stimulus_grouped_latents"
-    assert req.params_dict == {"grouping_field": "image_id"}
+    assert req.params_dict["grouping_field"] == "image_id"
 
     inter = cache.get(req)
     # Cache hit on repeat call.
