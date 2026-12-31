@@ -20,6 +20,7 @@ from __future__ import annotations
 import copy
 import logging
 import warnings
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -74,6 +75,25 @@ _PASSTHROUGH_KEYS: set[str] = {
 _warned_bin_size_skip: bool = False
 _warned_correlogram_resolution: bool = False
 logger = logging.getLogger(__name__)
+
+
+@dataclass
+class GroupedLatents:
+    """Window references in stimulus and repeat order, with logical shape [S, R_max, D]."""
+
+    windows: list[list[np.ndarray]]
+    shape: tuple[int, int, int]
+
+    def block(self, start: int, stop: int) -> np.ndarray:
+        """Materialize only the requested flattened features, padding missing repeats."""
+        S, R_max, _ = self.shape
+        values = np.full((S, R_max, stop - start), np.nan, dtype=np.float64)
+        for s, repeats in enumerate(self.windows):
+            for r, window in enumerate(repeats):
+                # Use a view when possible. Reshaping a strided window can copy all D.
+                flat = window.reshape(-1) if window.flags.c_contiguous else window.flat
+                values[s, r] = flat[start:stop]
+        return values
 
 
 class IntermediatesCache:
@@ -473,7 +493,8 @@ class IntermediatesCache:
             # --- Repeats-based intermediate (parameterized) ---
             case "stimulus_grouped_latents":
                 return self._compute_stimulus_grouped_latents(
-                    grouping_field=params["grouping_field"]
+                    grouping_field=params["grouping_field"],
+                    blockwise=params.get("blockwise", False),
                 )
             case "stimulus_grouped_reconstructions":
                 self._require_reconstructed(key)
@@ -815,10 +836,12 @@ class IntermediatesCache:
             return latent.reshape(latent.shape[0], -1).astype(np.float64)
         return latent.astype(np.float64)
 
-    def _compute_stimulus_grouped_latents(self, grouping_field: str) -> dict[str, Any]:
+    def _compute_stimulus_grouped_latents(
+        self, grouping_field: str, *, blockwise: bool = False
+    ) -> dict[str, Any]:
         """Group per-window latents by stimulus label for repeats-based metrics.
 
-        Produces a dense, NaN-padded ``[S, R_max, D]`` tensor where each
+        Produces a NaN-padded ``[S, R_max, D]`` tensor where each
         ``(stimulus, repeat)`` slot holds the flattened latent vector for one
         logical evaluation window (one stimulus presentation, per the
         interval-windowing pipeline).
@@ -828,11 +851,14 @@ class IntermediatesCache:
         grouping_field : str
             Name of the behavioral field (in ``behavioral_data_token_res``) to
             use as the stimulus label. Must be constant within each window.
+        blockwise : bool
+            Keep window references for on-demand reads instead of materializing all features.
 
         Returns
         -------
         dict with keys:
-            - ``latents`` : np.ndarray[S, R_max, D], float64, NaN-padded.
+            - ``latents`` : np.ndarray[S, R_max, D], float64, NaN-padded,
+              or a reusable ``GroupedLatents`` for blockwise reads.
             - ``repeat_mask`` : np.ndarray[S, R_max], bool.
             - ``stimulus_ids`` : np.ndarray[S], original dtype preserved.
             - ``repeat_counts`` : np.ndarray[S], int.
@@ -842,10 +868,14 @@ class IntermediatesCache:
               the same token count; otherwise a dict describing the cut.
 
         """
-        return self._grouped_by_stimulus_from_latents(
+        result = self._grouped_by_stimulus_from_latents(
             grouping_field=grouping_field,
             output_values_key="latents",
         )
+        if not blockwise:
+            grouped = result["latents"]
+            result["latents"] = grouped.block(0, grouped.shape[-1])
+        return result
 
     def _compute_stimulus_grouped_reconstructions(self, grouping_field: str) -> dict[str, Any]:
         """Group per-window reconstructions by stimulus label.
@@ -924,9 +954,8 @@ class IntermediatesCache:
         counts for all per-window filtering so both intermediates agree on
         which windows (and which repeats) are kept.
 
-        When ``alt_per_window_values`` is None, the latent arrays are
-        grouped and flattened per window (original latent-version
-        behavior producing ``[S, R_max, D_flat]``). When given, those
+        When ``alt_per_window_values`` is None, ``GroupedLatents`` retains the
+        windows in stimulus and repeat order. When given, those
         arrays are grouped instead (must match latent N_windows and
         order); NaN-padding uses the full trailing shape of the first
         kept entry (producing ``[S, R_max, *trailing_shape]``).
@@ -1202,12 +1231,9 @@ class IntermediatesCache:
             )
 
         T_used = per_window_latents[0].shape[0]
-        # Flatten trailing dims (keep the token dim absorbed into D as per spec:
-        # "each window becomes (D,) where D = n_tokens_per_window * product_of_other_dims").
-        flat_per_window = np.stack([w.reshape(-1) for w in per_window_latents], axis=0).astype(
-            np.float64
-        )
-        D_flat = flat_per_window.shape[1]
+        D_flat = per_window_latents[0].size
+        if any(w.size != D_flat for w in per_window_latents):
+            raise ValueError("All retained latent windows must have the same flattened size.")
 
         # latent_dim (inner-most) is derivable as D_flat / T_used (integer).
         latent_dim = D_flat // T_used
@@ -1228,12 +1254,11 @@ class IntermediatesCache:
         R_max = int(repeat_counts.max())
 
         if _values_are_latents:
-            dense = np.full((S, R_max, D_flat), np.nan, dtype=np.float64)
-            mask = np.zeros((S, R_max), dtype=bool)
-            for s_idx, window_indices in enumerate(per_stim_window_idx):
-                for r_idx, w_idx in enumerate(window_indices):
-                    dense[s_idx, r_idx] = flat_per_window[w_idx]
-                    mask[s_idx, r_idx] = True
+            mask = np.arange(R_max) < repeat_counts[:, None]
+            values = GroupedLatents(
+                [[per_window_latents[i] for i in indices] for indices in per_stim_window_idx],
+                (S, R_max, D_flat),
+            )
         else:
             # Non-latent values: align trailing shape across windows. If
             # ragged along ``cut_trailing_axis``, cut-to-smallest there.
@@ -1267,6 +1292,7 @@ class IntermediatesCache:
                 for r_idx, w_idx in enumerate(window_indices):
                     dense[s_idx, r_idx] = per_window_values[w_idx]
                     mask[s_idx, r_idx] = True
+            values = dense
 
         tokens_dropped_info: dict | None = None
         n_nan_total = int(n_nan_dropped_per_window.sum()) if len(n_nan_dropped_per_window) else 0
@@ -1288,7 +1314,7 @@ class IntermediatesCache:
             }
 
         return {
-            output_values_key: dense,
+            output_values_key: values,
             "repeat_mask": mask,
             "stimulus_ids": unique_stimuli,
             "repeat_counts": repeat_counts,
